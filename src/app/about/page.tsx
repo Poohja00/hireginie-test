@@ -79,7 +79,7 @@ export default function About() {
       <section className="pb-12 pt-6 lg:pb-[64px] lg:pt-[32px]">
         <div className="pw grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-[88px]">
           <Reveal>
-            <div className="card rounded-[28px] border border-[#316B64]/10 p-6 lg:p-10" style={{ background: "linear-gradient(160deg,#f5faf9 0%,#e2f0ec 100%)" }}>
+            <div className="card rounded-[28px] border border-[#b93743]/10 p-6 lg:p-10" style={{ background: "linear-gradient(160deg,#ffffff 0%,#fdf0f1 100%)" }}>
               <StepsSlider fluid />
             </div>
           </Reveal>
