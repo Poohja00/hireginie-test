@@ -114,6 +114,8 @@ h1, h2, h3, h4 { letter-spacing: -0.025em; color: #2f3236; }
   /* section rhythm */
   .hm-sec { overflow-x: clip; padding-top: calc(72 * var(--u)) !important; padding-bottom: 0 !important; }
   .hm-end { padding-bottom: calc(56 * var(--u)) !important; }
+  .hm-sec.hm-gap { padding-top: calc(101 * var(--u)) !important; }
+  .hm-trusted.hm-gap { padding-top: calc(73 * var(--u)) !important; }
 
   /* services */
   .hm-svc-row { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: calc(16 * var(--u)) !important; padding: 0 calc(56 * var(--u)); margin-top: calc(40 * var(--u)) !important; }

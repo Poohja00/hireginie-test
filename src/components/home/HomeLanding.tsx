@@ -178,7 +178,7 @@ export default function HomeLanding() {
       </section>
 
       {/* Trusted by */}
-      <section className="hm-trusted bg-[#fffafa] pb-12 pt-20">
+      <section className="hm-trusted hm-gap bg-[#fffafa] pb-12 pt-20">
         <h2 className="text-center text-[clamp(16px,1.6vw,19px)] font-semibold"><span className="text-[#8a7a7e]">Trusted by growing businesses across India</span></h2>
         <div className="marquee marquee-mask mt-8 overflow-hidden">
           <div className="animate-marquee flex w-max">
@@ -196,7 +196,7 @@ export default function HomeLanding() {
       <HomeProof />
       <svg width="0" height="0" className="absolute" aria-hidden><defs><linearGradient id="indGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f2707f" /><stop offset="1" stopColor="#c9243f" /></linearGradient></defs></svg>
       {/* Industries */}
-      <section id="industries" className="hm-sec hm-ind bg-[#fbf9f9] pb-12 pt-12">
+      <section id="industries" className="hm-sec hm-gap hm-ind bg-[#fbf9f9] pb-12 pt-12">
         <div className="hm-wrap mx-auto max-w-[88rem] px-6 text-center pb-14 lg:px-0">
           <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#b93743]">Industries</p>
           <h2 style={{ ...hd, color: "#2f3236" }} className="hm-h2 mt-3 text-[clamp(26px,3vw,36px)] font-semibold">Where we hire</h2>

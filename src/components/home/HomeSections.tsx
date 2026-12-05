@@ -150,7 +150,7 @@ export function HomeProof() {
   }, [still]);
   const q = QUOTES[i];
   return (
-    <section className="hm-sec bg-white pb-20 pt-12">
+    <section className="hm-sec hm-gap bg-white pb-20 pt-12">
       <div className={WRAP}>
         <div className="mx-auto grid max-w-[1200px] gap-10 px-6 lg:grid-cols-2 lg:gap-14 lg:px-8">
           <div className="flex flex-col">

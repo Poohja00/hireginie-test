@@ -26,7 +26,7 @@ export function HomeInsights() {
   }, []);
 
   return (
-    <section className="hm-sec bg-white pb-12 pt-12">
+    <section className="hm-sec hm-gap bg-white pb-12 pt-12">
       <div className={WRAP}>
         <h2 style={{ ...hd, color: "#2f3236" }} className={TITLE}>Latest Hiring Insights</h2>
         <p className={SUB}>Short, practical reads for hiring teams and job seekers.</p>
