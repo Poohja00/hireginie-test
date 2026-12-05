@@ -23,10 +23,10 @@ const hd = { fontFamily: domine.style.fontFamily };
 const RED = "#b93743", GOLD = "#a8853f", TEAL = "#316B64", INK = "#3b252a", SOFT = "#6b5a5d";
 const TINT = { rose: "#fdeef0", gold: "#faf3e4", teal: "#e9f3f1" };
 
-const EYEBROW = "eb text-[12px] font-semibold uppercase tracking-[0.18em]";
+const EYEBROW = "eb text-[13px] font-semibold uppercase tracking-[0.18em]";
 const H2 = "ttl text-[30px] font-medium leading-[1.15] lg:text-[42px]";
-const SEC = "py-14 lg:py-[80px]";
-const SOFTBG = "bg-[radial-gradient(70%_60%_at_50%_0%,#fdf1f2_0%,rgba(253,241,242,0)_70%)] bg-[#fcfafa]";
+const SEC = "py-8 lg:py-[40px]";
+const SOFTBG = "bg-[#fdf6f7]";
 const CARD = "card rounded-[20px] border border-[#3b252a]/[0.07] bg-white";
 
 const DRIVES = [
@@ -109,9 +109,9 @@ export default function About() {
               <Reveal key={d.t} delay={i * 0.06} className="h-full">
                 <div className={`${CARD} relative h-full overflow-hidden p-7 lg:p-8`}>
                   <span aria-hidden className="absolute inset-x-0 top-0 h-[3px]" style={{ background: `linear-gradient(90deg,${d.c},transparent)` }} />
-                  <span style={{ ...hd, color: d.c }} className="text-[13px] tracking-[0.18em]">0{i + 1}</span>
+                  <span style={{ ...hd, color: d.c }} className="text-[14.5px] tracking-[0.18em]">0{i + 1}</span>
                   <h3 style={hd} className="ttl mt-4 text-[22px] font-medium">{d.t}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.6]" style={{ color: SOFT }}>{d.d}</p>
+                  <p className="mt-2 text-[16px] leading-[1.6]" style={{ color: SOFT }}>{d.d}</p>
                 </div>
               </Reveal>
             ))}
@@ -120,10 +120,10 @@ export default function About() {
             <div className="mt-8 flex flex-col items-center gap-5 text-center">
               <div className="flex flex-wrap justify-center gap-2">
                 {SERVICES.map((s) => (
-                  <span key={s} className="pm-chip rounded-full border border-[#3b252a]/[0.08] bg-white px-4 py-2 text-[14px] shadow-[0_1px_2px_rgba(59,37,42,.04)]">{s}</span>
+                  <span key={s} className="pm-chip rounded-full border border-[#3b252a]/[0.08] bg-white px-4 py-2 text-[15.5px] shadow-[0_1px_2px_rgba(59,37,42,.04)]">{s}</span>
                 ))}
               </div>
-              <Link href="/services" className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[#b93743]">Explore our solutions <span className="transition group-hover:translate-x-1">&rarr;</span></Link>
+              <Link href="/services" className="group inline-flex items-center gap-1.5 text-[16px] font-medium text-[#b93743]">Explore our solutions <span className="transition group-hover:translate-x-1">&rarr;</span></Link>
             </div>
           </Reveal>
         </div>
@@ -170,13 +170,12 @@ export default function About() {
         speaker={false}
         title="A team of 80+, working as one."
         sub=""
-        sideLeft={<p className="mt-3 text-[14px] leading-[22px] text-[#5f6877]">From big cities to small towns.</p>}
+        sideLeft={<p className="mt-3 text-[15.5px] leading-[22px] text-[#5f6877]">From big cities to small towns.</p>}
         footer={<p className="kw mt-5 text-center !text-[20px] lg:!text-[24px]">Connected by purpose, not proximity.</p>}
       />
 
       {/* Values */}
       <section className={`relative overflow-hidden ${SOFTBG} ${SEC}`}>
-        <span aria-hidden className="pm-blob right-[-120px] top-[10%] h-[300px] w-[380px] bg-[#f6e3bd] opacity-50" style={{ animationDelay: "-6s" }} />
         <div className="pw relative">
           <Reveal>
             <div className="mx-auto max-w-[860px] text-center">
@@ -192,7 +191,7 @@ export default function About() {
                   <div className="hair my-4 hidden lg:block" />
                   <div>
                     <h3 style={hd} className="ttl text-[17px] font-medium leading-[1.3] lg:text-[18px]">{v.t}</h3>
-                    <p className="mt-1 text-[14px] leading-[1.6] lg:mt-2" style={{ color: SOFT }}>{v.d}</p>
+                    <p className="mt-1 text-[15.5px] leading-[1.6] lg:mt-2" style={{ color: SOFT }}>{v.d}</p>
                   </div>
                 </div>
               </Reveal>
@@ -217,11 +216,11 @@ export default function About() {
                     <span aria-hidden className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full opacity-[0.12] transition duration-500 group-hover:scale-125" style={{ background: p.c }} />
                     <div className="flex items-center justify-between gap-2">
                       <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/80" style={{ color: p.c }}><HugeiconsIcon icon={p.icon} size={18} /></span>
-                      <span className="rounded-full bg-white/70 px-2.5 py-1 text-[11.5px] font-semibold" style={{ color: p.c }}>{p.tag}</span>
+                      <span className="rounded-full bg-white/70 px-2.5 py-1 text-[13px] font-semibold" style={{ color: p.c }}>{p.tag}</span>
                     </div>
                     <h3 style={hd} className="mt-3 text-[17px] font-medium">{p.t}</h3>
-                    <p className="mt-1 text-[13.5px] leading-[1.5]" style={{ color: SOFT }}>{p.d}</p>
-                    <Link href={`/programs#${p.id}`} className="mt-3 inline-flex items-center gap-1 self-start rounded-full px-3 py-1.5 text-[13px] font-medium text-white transition hover:brightness-110" style={{ background: p.c }}>
+                    <p className="mt-1 text-[15px] leading-[1.5]" style={{ color: SOFT }}>{p.d}</p>
+                    <Link href={`/programs#${p.id}`} className="mt-3 inline-flex items-center gap-1 self-start rounded-full px-3 py-1.5 text-[14.5px] font-medium text-white transition hover:brightness-110" style={{ background: p.c }}>
                       Know more <span className="transition group-hover:translate-x-1">&rarr;</span>
                     </Link>
                   </div>

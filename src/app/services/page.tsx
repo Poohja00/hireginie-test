@@ -26,10 +26,10 @@ const RED = "#b93743", WINE = "#b93743", INK = "#3b252a", SOFT = "#6b5a5d";
 const MAROON = "radial-gradient(45% 90% at 85% 40%,rgba(224,107,98,.45) 0%,rgba(224,107,98,0) 70%),radial-gradient(50% 90% at 10% 10%,rgba(185,55,67,.55) 0%,rgba(185,55,67,0) 70%),linear-gradient(135deg,#3b1020 0%,#5a1a2c 55%,#7a2434 100%)";
 
 // One quiet eyebrow style for every section: a short rule and small caps in the accent.
-const EYEBROW = "eb text-[12px] font-semibold uppercase tracking-[0.2em]";
+const EYEBROW = "eb text-[13px] font-semibold uppercase tracking-[0.2em]";
 const H2 = "ttl text-[28px] font-medium leading-[1.15] lg:text-[36px]";
-const SEC = "py-12 lg:py-[64px]";
-const SEC_LG = "py-16 lg:py-[96px]"; // only the seven solutions keep the big spacing
+const SEC = "py-8 lg:py-[40px]";
+const SEC_LG = "py-10 lg:py-[56px]";
 const LINE = "border-[#3b252a]/[0.08]";
 
 const NEEDS = [
@@ -134,9 +134,7 @@ export default function Solutions() {
       `}</style>
 
       {/* Hero: quiet, centred, generous whitespace */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#fbf5f5] to-white py-10 lg:py-[52px]">
-        <span aria-hidden className="sv-glow left-[8%] top-[-120px] h-[320px] w-[420px] bg-[#f3cfd4] opacity-70" />
-        <span aria-hidden className="sv-glow bottom-[-160px] right-[8%] h-[320px] w-[420px] bg-[#f6e3bd] opacity-70" style={{ animationDelay: "-7s" }} />
+      <section className="relative overflow-hidden bg-white py-8 lg:py-[36px]">
         <div className="pw relative text-center">
           <p className={`sv-in ${EYEBROW}`}>Our solutions</p>
           <h1 style={{ ...hd, animationDelay: ".1s" }} className="sv-in ttl mx-auto mt-4 max-w-[900px] text-[36px] font-medium leading-[1.08] lg:text-[54px]">
@@ -146,10 +144,10 @@ export default function Solutions() {
             Recruitment services for IT and non-IT hiring across India, from one critical hire to a whole new team.
           </p>
           <div style={{ animationDelay: ".3s" }} className="sv-in mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
-            <Link href="/contact" className="rounded-lg bg-[#b93743] px-7 py-3.5 text-[15px] font-medium text-white shadow-[0_12px_28px_-14px_rgba(185,55,67,.7)] transition hover:-translate-y-0.5 hover:bg-[#9c2d39]">Book a consultation</Link>
-            <a href="#solutions" className="group text-[15px] font-medium">See all solutions <span className="inline-block transition group-hover:translate-x-1">&rarr;</span></a>
+            <Link href="/contact" className="rounded-lg bg-[#b93743] px-7 py-3.5 text-[16px] font-medium text-white shadow-[0_12px_28px_-14px_rgba(185,55,67,.7)] transition hover:-translate-y-0.5 hover:bg-[#9c2d39]">Book a consultation</Link>
+            <a href="#solutions" className="group text-[16px] font-medium">See all solutions <span className="inline-block transition group-hover:translate-x-1">&rarr;</span></a>
           </div>
-          <p style={{ animationDelay: ".4s", color: SOFT }} className="sv-in mx-auto mt-6 flex max-w-[760px] flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[15px] leading-[1.8]">
+          <p style={{ animationDelay: ".4s", color: SOFT }} className="sv-in mx-auto mt-6 flex max-w-[760px] flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[16px] leading-[1.8]">
             <span style={hd} className="italic text-[#3b252a]">I need</span>
             {NEEDS.map((n, i) => (
               <span key={n.t} className="inline-flex items-center gap-3 whitespace-nowrap">
@@ -162,7 +160,7 @@ export default function Solutions() {
       </section>
 
       {/* Solutions explorer */}
-      <section id="solutions" className={`svc border-t ${LINE} bg-[#faf8f7] ${SEC_LG}`}>
+      <section id="solutions" className={`svc border-t ${LINE} bg-[#fdf6f7] ${SEC_LG}`}>
         <div className="pw">
           <Reveal>
             <div className="mb-12 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
@@ -175,7 +173,7 @@ export default function Solutions() {
           </Reveal>
           <SolutionExplorer hd={hd} />
           <Reveal>
-            <p className="mt-10 text-center text-[15px]" style={{ color: SOFT }}>
+            <p className="mt-10 text-center text-[16px]" style={{ color: SOFT }}>
               Not sure which fits? <Link href="/contact" className="font-medium text-[#b93743] hover:underline">Tell us the goal and we will suggest an approach &rarr;</Link>
             </p>
           </Reveal>
@@ -203,10 +201,10 @@ export default function Solutions() {
             <span aria-hidden className="pr-fill absolute left-[7%] top-[17.5px] hidden h-[2px] rounded-full bg-gradient-to-r from-[#c9a15a] to-[#ffd99a] shadow-[0_0_10px_rgba(255,217,154,.6)] lg:block" />
             {STEPS.map((s, i) => (
               <li key={s.t} className="relative flex items-center gap-4 lg:flex-col lg:items-center lg:text-center">
-                <span style={hd} className={`pr-dot pr-d${i} grid h-9 w-9 shrink-0 place-items-center rounded-full border text-[12px] tracking-wide`}>{String(i + 1).padStart(2, "0")}</span>
+                <span style={hd} className={`pr-dot pr-d${i} grid h-9 w-9 shrink-0 place-items-center rounded-full border text-[13px] tracking-wide`}>{String(i + 1).padStart(2, "0")}</span>
                 <div className="lg:mt-3">
                   <h3 style={{ ...hd, color: "#fff" }} className="ttl text-[16px] font-medium">{s.t}</h3>
-                  <p className="mt-0.5 text-[13px] leading-[1.5] text-[#f6d9de]/80">{s.d}</p>
+                  <p className="mt-0.5 text-[14.5px] leading-[1.5] text-[#f6d9de]/80">{s.d}</p>
                 </div>
               </li>
             ))}
@@ -243,7 +241,7 @@ export default function Solutions() {
                 <HugeiconsIcon icon={a.icon} size={110} strokeWidth={1.2} className="ad-mark" aria-hidden />
                 <span className="sv-num text-[28px] leading-none" style={hd}>{String(i + 1).padStart(2, "0")}</span>
                 <h3 style={hd} className="ttl relative mt-5 text-[19px] font-medium">{a.t}</h3>
-                <p className="relative mt-1.5 text-[14.5px] leading-[1.6]" style={{ color: SOFT }}>{a.d}</p>
+                <p className="relative mt-1.5 text-[16px] leading-[1.6]" style={{ color: SOFT }}>{a.d}</p>
               </div>
             </Reveal>
           ))}
@@ -259,7 +257,7 @@ export default function Solutions() {
               <div>
                 <p className={EYEBROW}>Every stage of growth</p>
                 <h2 style={hd} className={`${H2} mt-4`}>Wherever you are headed, <span className="kw">the right people take you further.</span></h2>
-                <p className="mt-4 max-w-[380px] text-[15px] leading-[1.7]" style={{ color: SOFT }}>From a first hire to a full department, we shape the search around where your business is today.</p>
+                <p className="mt-4 max-w-[380px] text-[16px] leading-[1.7]" style={{ color: SOFT }}>From a first hire to a full department, we shape the search around where your business is today.</p>
               </div>
             </Reveal>
             <div className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
@@ -269,7 +267,7 @@ export default function Solutions() {
                     <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full text-white" style={{ background: "linear-gradient(135deg,#d9b56f,#b08a45)" }}><HugeiconsIcon icon={Tick02Icon} size={14} strokeWidth={2.2} /></span>
                     <div>
                       <h3 style={hd} className="text-[17px] font-medium">{p.t}</h3>
-                      <p className="mt-1 text-[14px] leading-[1.55]" style={{ color: SOFT }}>{p.tag}</p>
+                      <p className="mt-1 text-[15.5px] leading-[1.55]" style={{ color: SOFT }}>{p.tag}</p>
                     </div>
                   </div>
                 </Reveal>
@@ -294,8 +292,8 @@ export default function Solutions() {
               <Reveal key={x.t} delay={i * 0.03}>
                 <div className="sv-chipi h-full rounded-2xl border border-[#b93743]/10 bg-white p-4 shadow-[0_1px_2px_rgba(59,37,42,.04)] lg:p-5">
                   <span className="sv-ci grid h-10 w-10 place-items-center rounded-xl bg-[#fbf0f1] text-[#b93743]"><HugeiconsIcon icon={x.icon} size={19} strokeWidth={1.6} /></span>
-                  <span className="mt-3 block text-[15px] font-medium leading-tight">{x.t}</span>
-                  <span className="mt-1 block text-[12.5px] leading-snug" style={{ color: SOFT }}>{x.d}</span>
+                  <span className="mt-3 block text-[16px] font-medium leading-tight">{x.t}</span>
+                  <span className="mt-1 block text-[14px] leading-snug" style={{ color: SOFT }}>{x.d}</span>
                 </div>
               </Reveal>
             ))}
@@ -304,7 +302,7 @@ export default function Solutions() {
       </section>
 
       {/* Trust. 95% retention stays hidden until confirmed. */}
-      <section className={`border-t ${LINE} ${SEC}`}>
+      <section className={`border-t ${LINE} bg-[#fdf6f7] ${SEC}`}>
         <div className="pw">
           <div className="mx-auto max-w-[860px] text-center">
             <p className={EYEBROW}>Trusted across industries</p>

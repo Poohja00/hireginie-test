@@ -71,7 +71,7 @@ export default function SolutionExplorer({ hd }: { hd: React.CSSProperties }) {
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl transition" style={{ background: i === a ? "#b93743" : "#fbf0f1", color: i === a ? "#fff" : RED, boxShadow: i === a ? "0 8px 18px -8px rgba(185,55,67,.6)" : "none" }}>
               <HugeiconsIcon icon={x.icon} size={18} strokeWidth={1.6} />
             </span>
-            <span className={`whitespace-nowrap text-[15px] lg:whitespace-normal ${i === a ? "font-semibold" : "font-medium text-[#3b252a]/75"}`}>{x.t}</span>
+            <span className={`whitespace-nowrap text-[16px] lg:whitespace-normal ${i === a ? "font-semibold" : "font-medium text-[#3b252a]/75"}`}>{x.t}</span>
             <span className={`ml-auto hidden text-[#b08a45] transition lg:block ${i === a ? "opacity-100" : "opacity-0 group-hover:opacity-40"}`}>&rarr;</span>
           </button>
         ))}
@@ -83,7 +83,7 @@ export default function SolutionExplorer({ hd }: { hd: React.CSSProperties }) {
         <span aria-hidden style={{ ...hd, background: "linear-gradient(180deg,#e3c27f,#b08a45)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }} className="pointer-events-none absolute right-7 top-4 text-[90px] leading-none opacity-25 lg:right-12 lg:text-[130px]">{String(a + 1).padStart(2, "0")}</span>
         <div className="relative flex items-center gap-4">
           <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-white" style={{ background: "#b93743", boxShadow: "0 14px 28px -12px rgba(185,55,67,.6)" }}><HugeiconsIcon icon={s.icon} size={26} strokeWidth={1.6} /></span>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#b08a45]">Solution {String(a + 1).padStart(2, "0")} of {SOLUTIONS.length}</p>
+          <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#b08a45]">Solution {String(a + 1).padStart(2, "0")} of {SOLUTIONS.length}</p>
         </div>
         <h3 style={hd} className="relative mt-5 text-[28px] font-medium leading-[1.15] tracking-[-0.015em] lg:text-[38px]">{s.t}</h3>
         <p style={{ ...hd, color: "#b93743" }} className="mt-2 text-[18px] italic lg:text-[20px]">{s.tag}</p>
@@ -91,7 +91,7 @@ export default function SolutionExplorer({ hd }: { hd: React.CSSProperties }) {
         {s.caps.length > 0 && (
           <ul className="mt-6 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
             {s.caps.map((c) => (
-              <li key={c} className="flex items-start gap-2.5 text-[15px]">
+              <li key={c} className="flex items-start gap-2.5 text-[16px]">
                 <span className="mt-[1px] grid h-5 w-5 shrink-0 place-items-center rounded-full" style={{ background: "linear-gradient(135deg,#d9b56f,#b08a45)", color: "#fff" }}><HugeiconsIcon icon={Tick02Icon} size={12} strokeWidth={2.2} /></span>
                 {c}
               </li>
@@ -99,8 +99,8 @@ export default function SolutionExplorer({ hd }: { hd: React.CSSProperties }) {
           </ul>
         )}
         <div className="mt-8 flex flex-col gap-4 border-t border-[#3b252a]/[0.07] pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-[420px] text-[14px] leading-[1.6]" style={{ color: SOFT }}><b className="font-semibold text-[#3b252a]">Ideal for:</b> {s.ideal}</p>
-          <Link href="/contact" className="shrink-0 self-start rounded-lg bg-[#b93743] px-5 py-3 text-[14px] font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#9c2d39] sm:self-center">{s.cta}</Link>
+          <p className="max-w-[420px] text-[15.5px] leading-[1.6]" style={{ color: SOFT }}><b className="font-semibold text-[#3b252a]">Ideal for:</b> {s.ideal}</p>
+          <Link href="/contact" className="shrink-0 self-start rounded-lg bg-[#b93743] px-5 py-3 text-[15.5px] font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#9c2d39] sm:self-center">{s.cta}</Link>
         </div>
       </div>
     </div>

@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import SitePage, { wrap } from "@/components/SitePage";
 import Reveal from "@/components/Reveal";
 import { supabase, type Post } from "@/lib/supabase";
 import { SAMPLE_POSTS, complete } from "@/data/posts";
 import { readTime } from "@/lib/reading";
+
+const INFO = new Set(["ai-reshaping-recruitment","building-teams-beyond-bias","scaling-10-to-100","great-executive-search","candidate-experience","india-talent-outlook-2026"]);
 
 export default function Blogs() {
   const [posts, setPosts] = useState<Post[]>(SAMPLE_POSTS);
@@ -45,6 +48,13 @@ export default function Blogs() {
                   href={`/blogs/${p.slug}`}
                   className="pm-tile group block h-full overflow-hidden rounded-2xl"
                 >
+                  {INFO.has(p.slug) || p.image_url ? (
+                    <div className="relative aspect-video">
+                      <Image src={INFO.has(p.slug) ? `/blog/${p.slug}.svg` : p.image_url!} alt={p.image_alt || p.title} fill className="object-cover" unoptimized />
+                    </div>
+                  ) : (
+                    <div className="aspect-video" style={{ background: "radial-gradient(60% 70% at 85% 15%,rgba(255,217,154,.55) 0%,rgba(255,217,154,0) 60%),linear-gradient(135deg,#fcd9df,#fdf1f0)" }} />
+                  )}
                   <div className="p-6">
                     <span className="text-xs font-semibold text-accent uppercase tracking-wide">{p.tag ?? "Insights"}</span>
                     <h3 className="text-[20px] font-medium leading-[30px] mt-2 mb-2">{p.title}</h3>

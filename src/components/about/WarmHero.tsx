@@ -48,7 +48,7 @@ export default function WarmHero({
   }, [words.length]);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#fdf1f2] to-white py-12 lg:py-[64px]">
+    <section className="relative overflow-hidden bg-white py-8 lg:py-[40px]">
       <style>{`
         .wh-blob{position:absolute;border-radius:9999px;filter:blur(70px);opacity:.55;animation:wh-drift 14s ease-in-out infinite alternate}
         @keyframes wh-drift{to{transform:translate(40px,30px) scale(1.12)}}
@@ -64,12 +64,10 @@ export default function WarmHero({
         .wh-tile:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(59,37,42,.35)}
         @media (prefers-reduced-motion:reduce){.wh-blob,.wh-in,.wh-word,.wh-line,.wh-dot{animation:none;opacity:1;transform:none}.wh-line{background-size:100% 3px}}
       `}</style>
-      <span className="wh-blob left-[-80px] top-[-60px] h-[280px] w-[280px]" style={{ background: "#cfe5e0" }} />
-      <span className="wh-blob bottom-[-100px] right-[10%] h-[300px] w-[300px]" style={{ background: "#f3e2bd", animationDelay: "-6s" }} />
 
       <div className="pw relative grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-[72px]">
         <div>
-          <span className="wh-in inline-flex items-center gap-2 rounded-full border border-[#b93743]/20 bg-white/70 px-3.5 py-1.5 text-[13px] font-medium" style={{ color: RED }}>
+          <span className="wh-in inline-flex items-center gap-2 rounded-full border border-[#b93743]/20 bg-white/70 px-3.5 py-1.5 text-[14.5px] font-medium" style={{ color: RED }}>
             <span className="wh-dot h-2 w-2 rounded-full" style={{ background: RED }} /> {eyebrow}
           </span>
           <h1 style={{ ...hd, animationDelay: ".1s" }} className="wh-in mt-5 text-[38px] font-medium leading-[1.1] lg:text-[56px]">
@@ -82,8 +80,8 @@ export default function WarmHero({
             {sub}
           </p>
           <div style={{ animationDelay: ".4s" }} className="wh-in mt-7 flex flex-wrap gap-3">
-            <Link href={primary.href} className="rounded-lg bg-[#b93743] px-6 py-3 text-[15px] font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#9c2d39]">{primary.label}</Link>
-            <Link href={secondary.href} className="rounded-lg border border-[#3b252a]/20 bg-white px-6 py-3 text-[15px] font-medium transition hover:-translate-y-0.5 hover:border-[#b93743] hover:text-[#b93743]">{secondary.label}</Link>
+            <Link href={primary.href} className="rounded-lg bg-[#b93743] px-6 py-3 text-[16px] font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#9c2d39]">{primary.label}</Link>
+            <Link href={secondary.href} className="rounded-lg border border-[#3b252a]/20 bg-white px-6 py-3 text-[16px] font-medium transition hover:-translate-y-0.5 hover:border-[#b93743] hover:text-[#b93743]">{secondary.label}</Link>
           </div>
         </div>
 
@@ -93,7 +91,7 @@ export default function WarmHero({
               <p style={{ ...hd, color: t.c }} className="text-[30px] font-medium leading-none tabular-nums lg:text-[38px]">
                 {"to" in t ? Math.round(t.from + (t.to - t.from) * p) + t.s : t.text}
               </p>
-              <p className="mt-2 text-[14px]" style={{ color: SOFT }}>{t.l}</p>
+              <p className="mt-2 text-[15.5px]" style={{ color: SOFT }}>{t.l}</p>
             </div>
           ))}
         </div>
