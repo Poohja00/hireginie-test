@@ -153,7 +153,7 @@ export default function HomeLanding() {
             We help startups and enterprises across India hire for IT, non-IT, leadership and volume roles, with recruiters who know your industry.
           </motion.p>
           <motion.div variants={rise} custom={3} initial="hidden" animate="show" className="mt-8 flex flex-wrap gap-3">
-            <Link href="/contact" className="rounded-full px-8 py-4 text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(185,55,67,.7)] transition-transform hover:-translate-y-0.5 lg:text-[16px]" style={{ background: "linear-gradient(135deg,#b93743,#e06b62)" }}>Start Hiring</Link>
+            <Link href="/contact" className="rounded-full px-8 py-4 text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(185,55,67,.7)] transition-transform hover:-translate-y-0.5 lg:text-[16px]" style={{ background: "#b93743" }}>Start Hiring</Link>
             <Link href="/contact?for=join" className="rounded-full border border-[#b93743]/40 bg-white/60 px-8 py-4 text-[15px] font-semibold text-[#b93743] transition-colors hover:border-[#b93743] hover:bg-white lg:text-[16px]">Join Us</Link>
           </motion.div>
           </div>

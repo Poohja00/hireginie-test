@@ -68,7 +68,7 @@ export default function SolutionExplorer({ hd }: { hd: React.CSSProperties }) {
             onClick={() => { setA(i); history.replaceState(null, "", `#${x.id}`); }}
             className={`group flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-left transition lg:rounded-2xl lg:py-3.5 border ${i === a ? "border-[#c9a15a]/45 bg-white shadow-[0_1px_2px_rgba(59,37,42,.05),0_14px_30px_-16px_rgba(185,55,67,.35)]" : "border-transparent hover:bg-white/70"}`}
           >
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl transition" style={{ background: i === a ? "linear-gradient(135deg,#b93743,#e06b62)" : "#fbf0f1", color: i === a ? "#fff" : RED, boxShadow: i === a ? "0 8px 18px -8px rgba(185,55,67,.6)" : "none" }}>
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl transition" style={{ background: i === a ? "#b93743" : "#fbf0f1", color: i === a ? "#fff" : RED, boxShadow: i === a ? "0 8px 18px -8px rgba(185,55,67,.6)" : "none" }}>
               <HugeiconsIcon icon={x.icon} size={18} strokeWidth={1.6} />
             </span>
             <span className={`whitespace-nowrap text-[15px] lg:whitespace-normal ${i === a ? "font-semibold" : "font-medium text-[#3b252a]/75"}`}>{x.t}</span>
@@ -82,7 +82,7 @@ export default function SolutionExplorer({ hd }: { hd: React.CSSProperties }) {
         <span aria-hidden className="absolute inset-x-0 top-0 h-[3px]" style={{ background: "linear-gradient(90deg,#c9a15a,#ffd99a,#c9a15a)", backgroundSize: "200% 100%", animation: "se-shine 4s linear infinite" }} />
         <span aria-hidden style={{ ...hd, background: "linear-gradient(180deg,#e3c27f,#b08a45)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }} className="pointer-events-none absolute right-7 top-4 text-[90px] leading-none opacity-25 lg:right-12 lg:text-[130px]">{String(a + 1).padStart(2, "0")}</span>
         <div className="relative flex items-center gap-4">
-          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-white" style={{ background: "linear-gradient(135deg,#b93743,#e06b62)", boxShadow: "0 14px 28px -12px rgba(185,55,67,.6)" }}><HugeiconsIcon icon={s.icon} size={26} strokeWidth={1.6} /></span>
+          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-white" style={{ background: "#b93743", boxShadow: "0 14px 28px -12px rgba(185,55,67,.6)" }}><HugeiconsIcon icon={s.icon} size={26} strokeWidth={1.6} /></span>
           <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#b08a45]">Solution {String(a + 1).padStart(2, "0")} of {SOLUTIONS.length}</p>
         </div>
         <h3 style={hd} className="relative mt-5 text-[28px] font-medium leading-[1.15] tracking-[-0.015em] lg:text-[38px]">{s.t}</h3>

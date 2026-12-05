@@ -121,7 +121,7 @@ export default function Solutions() {
         @keyframes sv-shine{to{background-position:-200% 0}}
         .sv-line{background:linear-gradient(${RED},${RED}) no-repeat 0 100%/0 2px;animation:sv-line 1.1s .6s ease forwards}
         @keyframes sv-line{to{background-size:100% 2px}}
-        .sv-ico{background:linear-gradient(135deg,#b93743,#e06b62);color:#fff;box-shadow:0 10px 22px -10px rgba(185,55,67,.6);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+        .sv-ico{background:#b93743;color:#fff;box-shadow:0 10px 22px -10px rgba(185,55,67,.6);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
         .sv-tile{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#fffafa 100%);border:1px solid rgba(185,55,67,.10);box-shadow:0 1px 2px rgba(59,37,42,.04),0 14px 30px -22px rgba(59,37,42,.25);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease,border-color .45s ease}
         .sv-tile::before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,#c9a15a,#ffd99a);transition:width .6s cubic-bezier(.2,.7,.2,1)}
         .sv-tile:hover{transform:translateY(-5px);border-color:rgba(201,161,90,.45);box-shadow:0 1px 2px rgba(59,37,42,.04),0 26px 50px -26px rgba(185,55,67,.38)}
@@ -129,7 +129,7 @@ export default function Solutions() {
         .sv-num{font-family:${domine.style.fontFamily};background:linear-gradient(180deg,#d9b56f,#b08a45);-webkit-background-clip:text;background-clip:text;color:transparent}
         .sv-chipi{transition:all .35s ease}.sv-chipi .sv-ci{transition:all .35s ease}
         .sv-chipi:hover{transform:translateY(-3px);border-color:rgba(185,55,67,.3);box-shadow:0 16px 30px -20px rgba(185,55,67,.45);color:${RED}}
-        .sv-chipi:hover .sv-ci{background:linear-gradient(135deg,#b93743,#e06b62);color:#fff}
+        .sv-chipi:hover .sv-ci{background:#b93743;color:#fff}
         @media (prefers-reduced-motion:reduce){.sv-in,.sv-glow,.sv-gold{animation:none;opacity:1;transform:none}.sv-line{animation:none;background-size:100% 2px}}
       `}</style>
 

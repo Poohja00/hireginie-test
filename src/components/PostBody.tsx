@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Post } from "@/lib/supabase";
 import SitePage from "@/components/SitePage";
 import { readTime } from "@/lib/reading";
@@ -16,13 +15,6 @@ export default function PostBody({ post, backHref = "/blogs", more = [] }: { pos
         {post.created_at ? ` · ${new Date(post.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}` : ""}
         {` · ${readTime(post.content)}`}
       </p>
-      {post.image_url ? (
-        <div className="relative aspect-video rounded-[18px] overflow-hidden mb-9">
-          <Image src={post.image_url} alt={post.image_alt || post.title} fill className="object-cover" unoptimized />
-        </div>
-      ) : (
-        <div className="aspect-[16/8] rounded-[18px] mb-9" style={{ background: "radial-gradient(60% 70% at 85% 15%,rgba(255,217,154,.55) 0%,rgba(255,217,154,0) 60%),linear-gradient(135deg,#fcd9df,#fdf1f0)" }} />
-      )}
       <Body text={post.content ?? ""} />
       {more.length > 0 && (
         <aside className="mt-14 border-t border-black/10 pt-10">
