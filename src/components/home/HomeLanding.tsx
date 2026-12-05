@@ -8,7 +8,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   BankIcon, Building03Icon, Car01Icon, CogIcon, Coins01Icon, ComputerProgramming01Icon, CorporateIcon, CrownIcon, Diamond02Icon, Factory02Icon, FlashIcon, Home01Icon, Hospital01Icon, Hotel01Icon, Location01Icon, MoneyBag02Icon, Package01Icon, PerfumeIcon, Rocket01Icon, Shield01Icon, ShoppingBag01Icon, ShoppingCart02Icon, StethoscopeIcon, TShirtIcon, TruckDeliveryIcon, UserCheck01Icon, UserGroupIcon, Wallet01Icon,
 } from "@hugeicons/core-free-icons";
-import { HomeServices, HomeSteps, HomeProof, HomePrograms } from "@/components/home/HomeSections";
+import { HomeServices, HomeProof, HomePrograms } from "@/components/home/HomeSections";
 import { HomeInsights, HomeFaqs } from "@/components/home/HomeMore";
 import CountUp from "@/components/CountUp";
 
@@ -193,7 +193,6 @@ export default function HomeLanding() {
       </section>
 
       <HomeServices />
-      <HomeSteps />
       <HomeProof />
       <svg width="0" height="0" className="absolute" aria-hidden><defs><linearGradient id="indGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f2707f" /><stop offset="1" stopColor="#c9243f" /></linearGradient></defs></svg>
       {/* Industries */}
