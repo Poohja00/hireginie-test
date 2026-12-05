@@ -179,7 +179,7 @@ export default function HomeLanding() {
 
       {/* Trusted by */}
       <section className="hm-trusted bg-[#fffafa] pb-12 pt-20">
-        <h2 className="text-center text-[clamp(16px,1.6vw,19px)] font-semibold"><span className="pm-num">Trusted by growing businesses across India</span></h2>
+        <h2 className="text-center text-[clamp(16px,1.6vw,19px)] font-semibold"><span className="text-[#8a7a7e]">Trusted by growing businesses across India</span></h2>
         <div className="marquee marquee-mask mt-8 overflow-hidden">
           <div className="animate-marquee flex w-max">
             {[...LOGOS, ...LOGOS].map((f, i) => (
