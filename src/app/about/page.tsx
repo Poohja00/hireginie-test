@@ -1,4 +1,3 @@
-import { HomeFaqs } from "@/components/home/HomeMore";
 import Link from "next/link";
 import { Domine } from "next/font/google";
 import Reveal from "@/components/Reveal";
@@ -242,7 +241,6 @@ export default function About() {
         </div>
       </section>
 
-      <HomeFaqs items={FAQ} />
     </div>
   );
 }

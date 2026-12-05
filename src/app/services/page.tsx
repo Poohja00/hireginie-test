@@ -1,4 +1,3 @@
-import { HomeFaqs } from "@/components/home/HomeMore";
 import Link from "next/link";
 import { Domine } from "next/font/google";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -312,7 +311,6 @@ export default function Solutions() {
         </div>
       </section>
 
-      <HomeFaqs items={FAQ} />
     </div>
   );
 }
