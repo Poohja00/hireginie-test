@@ -9,7 +9,7 @@ import {
   BankIcon, Building03Icon, Car01Icon, CogIcon, Coins01Icon, ComputerProgramming01Icon, CorporateIcon, CrownIcon, Diamond02Icon, Factory02Icon, FlashIcon, Home01Icon, Hospital01Icon, Hotel01Icon, Location01Icon, MoneyBag02Icon, Package01Icon, PerfumeIcon, Rocket01Icon, Shield01Icon, ShoppingBag01Icon, ShoppingCart02Icon, StethoscopeIcon, TShirtIcon, TruckDeliveryIcon, UserCheck01Icon, UserGroupIcon, Wallet01Icon,
 } from "@hugeicons/core-free-icons";
 import { HomeServices, HomeProof, HomePrograms } from "@/components/home/HomeSections";
-import { HomeInsights, HomeFaqs } from "@/components/home/HomeMore";
+import { HomeInsights } from "@/components/home/HomeMore";
 import CountUp from "@/components/CountUp";
 
 const domine = Domine({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -213,7 +213,6 @@ export default function HomeLanding() {
 
       <HomePrograms />
       <HomeInsights />
-      <HomeFaqs />
     </main>
   );
 }
