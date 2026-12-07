@@ -153,8 +153,8 @@ export default function HomeLanding() {
             We help startups and enterprises across India hire for IT, non-IT, leadership and volume roles, with recruiters who know your industry.
           </motion.p>
           <motion.div initial={false} className="mt-8 flex flex-wrap gap-3">
-            <Link href="/contact" className="rounded-lg bg-[#b93743] px-8 py-4 text-[16px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#9c2d39]">Start Hiring</Link>
-            <Link href="/contact?for=join" className="rounded-lg border border-[#b93743] bg-transparent px-8 py-4 text-[16px] font-semibold text-[#b93743] transition hover:-translate-y-0.5 hover:bg-white">Join Us</Link>
+            <Link href="/contact" className="rounded-lg bg-[#b93743] px-14 py-2 text-[16px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#9c2d39]">Start Hiring</Link>
+            <Link href="/contact?for=join" className="rounded-lg border border-[#b93743] bg-transparent px-14 py-2 text-[16px] font-semibold text-[#b93743] transition hover:-translate-y-0.5 hover:bg-white">Join Us</Link>
           </motion.div>
           </div>
           <div className="relative ml-auto aspect-[816/673] w-full lg:h-[clamp(380px,calc(100svh-260px),660px)] lg:w-auto" style={{ maskImage: "linear-gradient(90deg,transparent,#000 22%,#000 80%,transparent),linear-gradient(transparent,#000 18%,#000 82%,transparent)", maskComposite: "intersect", WebkitMaskComposite: "source-in" }}><Image src="/hero-illustration-red-v4.webp" alt="Hiring across India: matched candidates, shortlists, placements and a live hiring pipeline" fill priority unoptimized className="object-cover mix-blend-multiply" /></div>
