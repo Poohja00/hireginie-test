@@ -1,5 +1,6 @@
 "use client";
 
+import ProgramQuiz from "./ProgramQuiz";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -106,53 +107,16 @@ export default function ProgramTabs() {
           </ul>
           <p className="mt-5 text-center text-[17px] italic text-[#6b5b5f]" style={{ fontFamily: "var(--font-domine), Georgia, serif" }}>{p.tag}</p>
 
-          <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-12">
-            {/* left: syllabus */}
-            <div>
-              <h3 id="program-journey" className="scroll-mt-[100px] text-[22px] font-semibold lg:text-[26px]">Your journey, step by step</h3>
-              <ol className="mt-5 space-y-3">
-                {p.steps.map((s, i) => (
-                  <li key={s.t}>
-                    <details name={p.id} open={i === 0} className="group rounded-xl border border-[#efe6e8] bg-white px-5 open:border-[#e8c7cc] open:shadow-[0_12px_34px_rgba(120,30,50,0.08)]">
-                      <summary className="flex cursor-pointer list-none items-center gap-4 py-4 [&::-webkit-details-marker]:hidden">
-                        <span className="pm-ico grid h-9 w-9 shrink-0 place-items-center rounded-full text-[15px] font-bold">{i + 1}</span>
-                        <span className="flex-1">
-                          <span className="block text-[12px] font-bold uppercase tracking-wide text-accent">{s.when}</span>
-                          <span className="block text-[17px] font-semibold text-dark">{s.t}</span>
-                        </span>
-                        <span className="shrink-0 text-accent transition-transform duration-300 group-open:rotate-45" aria-hidden><HugeiconsIcon icon={Add01Icon} size={20} /></span>
-                      </summary>
-                      <p className="pb-5 pl-[52px] text-[15px] leading-[24px] text-[#4a3a3d]">{s.d}</p>
-                    </details>
-                  </li>
-                ))}
-              </ol>
-
-              <div className="mt-8 grid gap-5 md:grid-cols-2">
-                {p.extras.map((e) => (
-                  <div key={e.h} className="pm-tile rounded-2xl p-6">
-                    <h3 className="text-[18px] font-semibold">{e.h}</h3>
-                    <ul className="mt-3 space-y-2.5">
-                      {e.list.map((t) => (
-                        <li key={t} className="flex gap-2.5 text-[15px] leading-[23px] text-[#4a3a3d]">
-                          <span className="pm-tick mt-[2px] grid h-5 w-5 shrink-0 place-items-center rounded-full"><HugeiconsIcon icon={Tick02Icon} size={12} strokeWidth={2.4} /></span>
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
-
+          <div className="mx-auto mt-10 grid max-w-[1100px] items-stretch gap-6 lg:grid-cols-2">
+            <ProgramQuiz />
             {/* right: who + apply, stays in view while reading */}
-            <aside className="lg:sticky lg:top-[100px] lg:mt-[59px] lg:self-start">
+            <aside>
               <div className="pm-tile rounded-2xl p-6 shadow-[0_24px_50px_-34px_rgba(120,30,50,0.35)]">
                 <h3 className="text-[19px] font-semibold">Who can join</h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {p.who.map((w) => <li key={w} className="rounded-full bg-[#fceced] px-3.5 py-1.5 text-[14px] font-medium text-accent">{w}</li>)}
                 </ul>
-                <Link href="/contact?for=job" className="mt-6 flex h-[50px] items-center justify-center gap-2 rounded-xl bg-accent text-[16px] font-bold text-white transition-transform hover:-translate-y-0.5">
+                <Link href="/contact?for=join" className="mt-6 flex h-[50px] items-center justify-center gap-2 rounded-xl bg-accent text-[16px] font-bold text-white transition-transform hover:-translate-y-0.5">
                   {p.cta} <HugeiconsIcon icon={ArrowRight02Icon} size={18} aria-hidden />
                 </Link>
                 <p className="mt-3 text-center text-[13px] text-[#8a7a7e]">A recruiter from our team replies within one working day.</p>

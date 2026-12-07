@@ -4,8 +4,8 @@ export default function TalentVenn() {
   return (
     <svg viewBox="0 0 500 420" role="img" aria-label="Hireginie sits where business, human potential and technology meet" className="mx-auto h-auto w-full max-w-[520px]">
       <circle cx={250} cy={135} r="130" fill="#b93743" fillOpacity="0.1" stroke="#b93743" strokeOpacity="0.55" strokeWidth="1.5" />
-      <circle cx={168} cy={275} r="130" fill="#b89a60" fillOpacity="0.16" stroke="#b89a60" strokeOpacity="0.8" strokeWidth="1.5" />
-      <circle cx={332} cy={275} r="130" fill="#316B64" fillOpacity="0.12" stroke="#316B64" strokeOpacity="0.6" strokeWidth="1.5" />
+      <circle cx={168} cy={275} r="130" fill="#b93743" fillOpacity="0.16" stroke="#b93743" strokeOpacity="0.8" strokeWidth="1.5" />
+      <circle cx={332} cy={275} r="130" fill="#4b4548" fillOpacity="0.12" stroke="#4b4548" strokeOpacity="0.6" strokeWidth="1.5" />
       <g textAnchor="middle" fill={t} fontSize="22" fontWeight="600">
         <text x="250" y="88">Business</text>
         <text x="250" y="114">excellence</text>

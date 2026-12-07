@@ -35,7 +35,7 @@ export default function StatsStrip({ hd }: { hd: React.CSSProperties }) {
 
   return (
     <div ref={ref} className="mt-8 rounded-[20px] border border-[#efe6e8] bg-[#fffdfb] px-4 py-7 shadow-[0_20px_40px_-28px_rgba(185,55,67,0.35)] lg:px-8">
-      <p className="text-center font-mono text-[12px] uppercase tracking-[0.16em] text-[#b89a60]">Our journey at a glance</p>
+      <p className="text-center font-mono text-[12px] uppercase tracking-[0.16em] text-[#b93743]">Our journey at a glance</p>
       <div className="mt-5 grid grid-cols-2 gap-y-6 lg:grid-cols-4 lg:gap-y-0">
         {STATS.map((s, i) => (
           <div key={i} className={`px-4 text-center ${i > 0 ? "lg:border-l lg:border-[#b93743]/20" : ""} ${i === 2 ? "max-lg:border-t-0" : ""}`}>

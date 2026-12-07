@@ -30,7 +30,7 @@ export default function SitePage({
           <div aria-hidden className="pt-10" />
           <section className={`${wrap} relative pt-5 text-center`}>
             <Reveal>
-              <h1 className="mx-auto max-w-[820px] text-[36px] font-semibold leading-[1.08] tracking-[-0.035em] lg:text-[52px]">{title}</h1>
+              <h1 className="mx-auto max-w-[820px] text-[42px] font-semibold leading-[1.08] tracking-[-0.035em] lg:text-[68px]">{title}</h1>
               {intro && <p className="mx-auto mt-5 max-w-[620px] text-[17px] leading-[1.6] text-[#6b5b5f] lg:text-[18px]">{intro}</p>}
             </Reveal>
           </section>

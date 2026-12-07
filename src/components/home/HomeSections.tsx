@@ -79,16 +79,18 @@ export function HomeServices() {
         <p className="text-center text-[13px] font-medium uppercase tracking-[0.14em] text-[#b93743]">What we do</p>
         <h2 style={{ ...hd, color: "#2f3236" }} className={`${TITLE} mt-3`}>One team for every kind of hire</h2>
         <p className={SUB}>Pick a service, or tell us the role and we will suggest the right way to hire it.</p>
-        <div className="hm-pad mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="hm-pad mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
             <motion.div key={s.t} {...rise(i)}>
-              <Link href="/services" className="pm-tile pm-glow group block h-full rounded-2xl p-7">
-                <span className="pm-ico grid h-11 w-11 place-items-center rounded-xl" aria-hidden><HugeiconsIcon icon={s.i} size={22} strokeWidth={1.6} /></span>
-                <h3 style={hd} className="mt-5 flex items-center justify-between text-[19px] font-semibold tracking-[-0.01em] text-[#3b252a]">
-                  {s.t}
-                  <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="text-[#b93743] opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
-                </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#6b5b5f]">{s.d}</p>
+              <Link href="/services" className="group flex h-full items-stretch gap-4 rounded-xl border border-[#efe6e8] bg-white p-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#e8c7cc] hover:shadow-[0_24px_50px_-30px_rgba(120,30,50,0.35)]">
+                <span className="grid w-[72px] shrink-0 place-items-center self-stretch rounded-lg bg-[#fff1f3] text-[#b93743]" aria-hidden><HugeiconsIcon icon={s.i} size={28} /></span>
+                <div className="flex-1 py-1 pr-2">
+                  <h3 style={hd} className="flex items-center justify-between text-[19px] font-semibold tracking-[-0.01em] text-[#3b252a]">
+                    {s.t}
+                    <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="text-[#b93743] opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
+                  </h3>
+                  <p className="mt-1.5 text-[15px] leading-snug text-[#6b5b5f]">{s.d}</p>
+                </div>
               </Link>
             </motion.div>
           ))}
@@ -219,11 +221,12 @@ export function HomePrograms() {
           {PROGRAMS.map((p, i) => (
             <motion.div key={p.tag} {...rise(i)}>
               <div className={`hm-prog-card flex h-full overflow-hidden ${CARD}`}>
-                {/* TODO-CLEANUP: icon panel until there is a real photo for each program */}
-                <div className="hm-prog-img hidden w-[38%] place-items-center rounded-xl bg-gradient-to-br from-[#fcd9df] to-[#fdf1f0] text-[#b93743] sm:grid" aria-hidden><HugeiconsIcon icon={p.i} size={56} /></div>
+                <div className="hm-prog-img hidden w-[38%] shrink-0 sm:block">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/programs/${p.id}.png`} alt="" className="h-full w-full object-cover object-[50%_75%]" />
+                </div>
                 <div className="hm-prog-txt flex flex-1 flex-col justify-center p-7">
-                  <h3 style={hd} className="text-[24px] font-medium text-[#3b252a]">{p.tag}</h3>
-                  <p className="hm-prog-t mt-5 text-[16px] font-bold text-[#3b252a]">{p.t}</p>
+                  <h3 style={hd} className="text-[24px] font-medium text-[#3b252a]">{p.t}</h3>
                   <p className="hm-prog-d mt-3 text-[14px] leading-relaxed text-[#333]">{p.d}</p>
                   {/* plain link so the programs page opens at this section */}
                   <a href={`/programs#${p.id}`} style={{ color: RED }} className="hm-prog-a mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium transition-all hover:gap-3">

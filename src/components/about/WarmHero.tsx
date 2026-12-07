@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useLayoutEffect, useState } from "react";
 
-const RED = "#b93743", GOLD = "#a8853f", TEAL = "#316B64", SOFT = "#6b5a5d";
+const RED = "#b93743", GOLD = "#b93743", TEAL = "#b93743", SOFT = "#6b5a5d";
 const WORDS = ["a small town.", "a career break.", "a home office.", "every corner of India."];
 export type Tile = { l: string; bg: string; c: string } & ({ to: number; from: number; s: string } | { text: string });
 const TILES: Tile[] = [
   { to: 2021, from: 2000, s: "", l: "Founded", bg: "#fdeef0", c: RED },
-  { to: 80, from: 0, s: "+", l: "Recruiters and specialists", bg: "#faf3e4", c: GOLD },
-  { to: 100, from: 0, s: "%", l: "Remote, always", bg: "#e9f3f1", c: TEAL },
+  { to: 80, from: 0, s: "+", l: "Recruiters and specialists", bg: "#fdeef0", c: GOLD },
+  { to: 100, from: 0, s: "%", l: "Remote, always", bg: "#fdeef0", c: TEAL },
   { text: "Pan India", l: "Hiring reach", bg: "#ffffff", c: RED },
 ];
 const ABOUT = {
@@ -65,27 +65,21 @@ export default function WarmHero({
         @media (prefers-reduced-motion:reduce){.wh-blob,.wh-in,.wh-word,.wh-line,.wh-dot{animation:none;opacity:1;transform:none}.wh-line{background-size:100% 3px}}
       `}</style>
 
-      <div className="pw relative grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-[72px]">
-        <div>
-          <span className="wh-in inline-flex items-center gap-2 rounded-full border border-[#b93743]/20 bg-white/70 px-3.5 py-1.5 text-[14.5px] font-medium" style={{ color: RED }}>
-            <span className="wh-dot h-2 w-2 rounded-full" style={{ background: RED }} /> {eyebrow}
-          </span>
-          <h1 style={{ ...hd, animationDelay: ".1s" }} className="wh-in mt-5 text-[38px] font-medium leading-[1.1] lg:text-[56px]">
-            {title ?? <>Talent has no single <span className="kw wh-line">address.</span></>}
+      <div className="pw relative grid items-center gap-10 text-center">
+        <div className="mx-auto max-w-[1300px]">
+          <h1 style={{ ...hd, animationDelay: ".1s" }} className="wh-in text-[42px] font-medium leading-[1.08] lg:text-[68px]">
+            {title ?? <>Talent has no single <span className="kw">address.</span></>}
           </h1>
-          <p style={{ color: SOFT, animationDelay: ".2s" }} className="wh-in mt-4 text-[19px] lg:text-[22px]">
-            {lead} <span key={w} className="wh-word font-medium" style={{ color: TEAL }}>{words[w]}</span>
-          </p>
-          <p style={{ color: SOFT, animationDelay: ".3s" }} className="wh-in mt-4 max-w-[520px] text-[16px] leading-[1.7] lg:text-[17px]">
+          <p style={{ color: SOFT, animationDelay: ".3s" }} className="wh-in mx-auto mt-5 max-w-[1200px] text-[19px] leading-[1.7] lg:text-[22px]">
             {sub}
           </p>
-          <div style={{ animationDelay: ".4s" }} className="wh-in mt-7 flex flex-wrap gap-3">
-            <Link href={primary.href} className="rounded-lg bg-[#b93743] px-6 py-3 text-[16px] font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#9c2d39]">{primary.label}</Link>
-            <Link href={secondary.href} className="rounded-lg border border-[#3b252a]/20 bg-white px-6 py-3 text-[16px] font-medium transition hover:-translate-y-0.5 hover:border-[#b93743] hover:text-[#b93743]">{secondary.label}</Link>
+          <div style={{ animationDelay: ".4s" }} className="wh-in mt-8 flex flex-wrap justify-center gap-3">
+            <Link href={primary.href} className="rounded-lg bg-[#b93743] px-7 py-3.5 text-[17px] font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#9c2d39]">{primary.label}</Link>
+            <Link href={secondary.href} className="rounded-lg border border-[#3b252a]/20 bg-white px-7 py-3.5 text-[17px] font-medium transition hover:-translate-y-0.5 hover:border-[#b93743] hover:text-[#b93743]">{secondary.label}</Link>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        {tiles.length > 0 && <div className="grid grid-cols-2 gap-3">
           {tiles.map((t, i) => (
             <div key={t.l} style={{ background: t.bg, animationDelay: `${0.2 + i * 0.1}s` }} className="wh-in wh-tile rounded-2xl border border-[#3b252a]/[0.06] p-5 lg:p-6">
               <p style={{ ...hd, color: t.c }} className="text-[30px] font-medium leading-none tabular-nums lg:text-[38px]">
@@ -94,7 +88,7 @@ export default function WarmHero({
               <p className="mt-2 text-[15.5px]" style={{ color: SOFT }}>{t.l}</p>
             </div>
           ))}
-        </div>
+        </div>}
       </div>
     </section>
   );

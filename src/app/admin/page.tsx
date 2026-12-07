@@ -148,7 +148,7 @@ export default function Admin() {
   if (!SUPABASE_READY) {
     return (
       <div className="max-w-[680px] mx-auto px-6 py-24">
-        <div className="bg-[#fff8e6] border border-[#f0d98a] text-[#8a6d1b] rounded-[10px] px-4 py-3 text-sm">
+        <div className="bg-[#fdf6f7] border border-[#efd5d8] text-[#8a3a44] rounded-[10px] px-4 py-3 text-sm">
           Supabase isn&apos;t configured. Add keys to <b>.env.local</b> and run the SQL setup, then create an admin user.
         </div>
       </div>

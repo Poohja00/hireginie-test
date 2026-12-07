@@ -37,7 +37,7 @@ export default function StayBar() {
           <div className="h-[76px] md:hidden" />
           <div className={`fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-black/5 bg-white/95 px-4 py-3 backdrop-blur transition-transform duration-300 md:hidden ${down ? "translate-y-0" : "translate-y-full"}`}>
             <Link href="/contact?for=hire" tabIndex={down ? 0 : -1} className="flex-1 rounded-lg bg-[#b93743] py-3 text-center text-[15px] font-bold text-white">Start Hiring</Link>
-            <Link href="/contact?for=job" tabIndex={down ? 0 : -1} className="flex-1 rounded-lg border-[1.5px] border-[#b93743] py-3 text-center text-[15px] font-bold text-[#b93743]">Find a Job</Link>
+            <Link href="/contact?for=join" tabIndex={down ? 0 : -1} className="flex-1 rounded-lg border-[1.5px] border-[#b93743] py-3 text-center text-[15px] font-bold text-[#b93743]">Join Us</Link>
           </div>
         </>
       )}

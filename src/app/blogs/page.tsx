@@ -32,7 +32,6 @@ export default function Blogs() {
   return (
     <SitePage crumb="Insights" title="Hiring Insights and Recruitment Guides" intro="Practical reading on IT and non-IT hiring, leadership search, inclusive hiring and careers after a break.">
       <section className="relative overflow-hidden pb-24 pt-14 lg:pt-[48px]">
-        <span aria-hidden className="pm-blob right-[-140px] top-[-60px] h-[320px] w-[460px] bg-[#f6e3bd] opacity-50" />
         <div className={`${wrap} relative`}>
           <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter articles by topic">
             {topics.map((t) => (
@@ -53,7 +52,7 @@ export default function Blogs() {
                       <Image src={INFO.has(p.slug) ? `/blog/${p.slug}.svg` : p.image_url!} alt={p.image_alt || p.title} fill className="object-cover" unoptimized />
                     </div>
                   ) : (
-                    <div className="aspect-video" style={{ background: "radial-gradient(60% 70% at 85% 15%,rgba(255,217,154,.55) 0%,rgba(255,217,154,0) 60%),linear-gradient(135deg,#fcd9df,#fdf1f0)" }} />
+                    <div className="aspect-video" style={{ background: "radial-gradient(60% 70% at 85% 15%,rgba(185,55,67,.55) 0%,rgba(185,55,67,0) 60%),linear-gradient(135deg,#fcd9df,#fdf1f0)" }} />
                   )}
                   <div className="p-6">
                     <span className="text-xs font-semibold text-accent uppercase tracking-wide">{p.tag ?? "Insights"}</span>

@@ -34,21 +34,20 @@ const PATHS = {
     ] as Field[],
   },
   job: {
-    tab: "Find a job",
+    tab: "Partner with us",
     primary: 4,
-    hint: "Share your profile. We read every one that fits our openings.",
-    button: "Share my profile",
-    done: "We have received your CV. If your profile matches a role, someone from our team will contact you personally.",
+    hint: "Freelance recruiter or sourcing partner? Tell us how you would like to work with us.",
+    button: "Share my details",
+    done: "Thank you. We have your details, and someone from our team will contact you about partnering.",
     cv: true,
     fields: [
       NAME,
       EMAIL,
       PHONE,
-      { name: "looking_for", label: "Role you want", need: true },
-      { name: "current", label: "Current role" },
-      { name: "experience", label: "Years of experience" },
-      { name: "city", label: "Preferred city" },
-      { name: "notice", label: "Notice period" },
+      { name: "looking_for", label: "Your focus (roles or domains you recruit for)", need: true },
+      { name: "current", label: "Current work or agency" },
+      { name: "experience", label: "Years of recruitment experience" },
+      { name: "city", label: "City or remote" },
       { name: "linkedin", label: "LinkedIn link" },
     ] as Field[],
   },
@@ -144,7 +143,7 @@ export default function EnquiryForm({ onPath }: { onPath?: (p: "hire" | "job" | 
   return (
     <form onSubmit={submit} className="rounded-2xl border border-[#efe6e8] bg-white p-7 shadow-[0_28px_70px_-28px_rgba(120,30,50,0.30)] lg:p-9">
       <div className="grid grid-cols-3 gap-1 rounded-xl bg-[#f7f1f2] p-1.5" role="group" aria-label="Choose what you need">
-        {(Object.keys(PATHS) as Path[]).map((k) => (
+        {(["hire", "join", "job"] as Path[]).map((k) => (
           <button
             key={k}
             type="button"

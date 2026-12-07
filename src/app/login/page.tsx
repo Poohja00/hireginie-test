@@ -81,7 +81,7 @@ export default function Login() {
         <p className="text-muted text-sm mb-6">Sign in to the Hireginie workspace.</p>
 
         {!SUPABASE_READY && (
-          <div className="bg-[#fff8e6] border border-[#f0d98a] text-[#8a6d1b] rounded-[10px] px-3.5 py-2.5 text-[13px] mb-4">
+          <div className="bg-[#fdf6f7] border border-[#efd5d8] text-[#8a3a44] rounded-[10px] px-3.5 py-2.5 text-[13px] mb-4">
             Supabase isn&apos;t configured yet. Add keys to <b>.env.local</b> and run the SQL setup. Until then, login is disabled.
           </div>
         )}

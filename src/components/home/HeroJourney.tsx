@@ -23,8 +23,8 @@ export default function HeroJourney() {
       `}</style>
       <defs>
         <linearGradient id="hj-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#e06b62" /><stop offset="1" stopColor="#c4414e" /></linearGradient>
-        <linearGradient id="hj-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f3d899" /><stop offset=".5" stopColor="#d9b56f" /><stop offset="1" stopColor="#b08a45" /></linearGradient>
-        <radialGradient id="hj-glow"><stop offset="0" stopColor="#ffe7b0" /><stop offset="1" stopColor="#ffe7b0" stopOpacity="0" /></radialGradient>
+        <linearGradient id="hj-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#b93743" /><stop offset=".5" stopColor="#b93743" /><stop offset="1" stopColor="#b93743" /></linearGradient>
+        <radialGradient id="hj-glow"><stop offset="0" stopColor="#fcd9df" /><stop offset="1" stopColor="#fcd9df" stopOpacity="0" /></radialGradient>
         <radialGradient id="hj-shadow"><stop offset="0" stopColor="#b93743" stopOpacity=".22" /><stop offset="1" stopColor="#b93743" stopOpacity="0" /></radialGradient>
         <filter id="hj-soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" floodColor="#8f2633" floodOpacity=".25" /></filter>
       </defs>
@@ -38,15 +38,15 @@ export default function HeroJourney() {
             <polygon points={right(x, y)} fill="#b2333f" stroke="#b2333f" />
             <polygon points={top(x, y)} fill="url(#hj-top)" stroke="url(#hj-top)" />
           </g>
-          <polygon points={top(x, y)} fill="none" stroke="#ffd99a" strokeWidth="2.5" strokeLinejoin="round" className={`hj-on${i}`} style={{ filter: "drop-shadow(0 0 6px #ffd99a)" }} />
-          <text x={x - W + 4} y={y + H + T + 30} fontSize="12" fontWeight="700" fill="#b08a45" letterSpacing="1.5">0{i + 1}</text>
+          <polygon points={top(x, y)} fill="none" stroke="#fff" strokeWidth="2.5" strokeLinejoin="round" className={`hj-on${i}`} />
+          <text x={x - W + 4} y={y + H + T + 30} fontSize="12" fontWeight="700" fill="#b93743" letterSpacing="1.5">0{i + 1}</text>
           <text x={x - W + 26} y={y + H + T + 30} fontSize="14" fontWeight="600" fill="#3b252a">{STAGES[i]}</text>
         </g>
       ))}
 
       {/* gold line linking the stages, drawn as the walker climbs */}
-      <path d={LINE} fill="none" stroke="#ead1a0" strokeWidth="2" strokeDasharray="3 6" opacity=".7" />
-      <path d={LINE} pathLength={1} fill="none" stroke="url(#hj-gold)" strokeWidth="3" strokeLinecap="round" className="hj-draw" style={{ filter: "drop-shadow(0 0 5px #ffd99a)" }} />
+      <path d={LINE} fill="none" stroke="#e8c7cc" strokeWidth="2" strokeDasharray="3 6" opacity=".7" />
+      <path d={LINE} pathLength={1} fill="none" stroke="url(#hj-gold)" strokeWidth="3" strokeLinecap="round" className="hj-draw"  />
 
       {/* 1 brief */}
       <g className="hj-bob">
@@ -71,7 +71,7 @@ export default function HeroJourney() {
       {/* 4 the golden door */}
       <ellipse cx={P[3][0] + 6} cy={P[3][1] - 36} rx="54" ry="56" fill="url(#hj-glow)" className="hj-light" />
       <rect x={P[3][0] - 14} y={P[3][1] - 80} width="40" height="70" rx="3" fill="url(#hj-gold)" />
-      <rect x={P[3][0] - 9} y={P[3][1] - 75} width="30" height="65" fill="#fff4d6" className="hj-light" />
+      <rect x={P[3][0] - 9} y={P[3][1] - 75} width="30" height="65" fill="#fdeef0" className="hj-light" />
       <rect x={P[3][0] - 9} y={P[3][1] - 75} width="30" height="65" fill="url(#hj-gold)" className="hj-door" />
 
       {/* the walker, climbs the path then steps through the door */}

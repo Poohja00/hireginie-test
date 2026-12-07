@@ -11,7 +11,7 @@ function Cap({ r }: { r: (typeof RATINGS)[number] }) {
         <Image src={`/logo/brands/${r.n}.png`} alt="" width={18} height={18} className="h-[18px] w-[18px]" />
         <b className="font-bold">{r.t}</b>
         <b className="font-bold">{r.v}</b>
-        {r.star && <span className="text-[#f5b301]" aria-hidden>★</span>}
+        {r.star && <span className="text-[#b93743]" aria-hidden>★</span>}
       </span>
       {r.l && <span className="text-[#8a7a7e]">{r.l}</span>}
     </a>

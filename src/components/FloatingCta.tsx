@@ -25,7 +25,7 @@ export default function FloatingCta() {
       aria-hidden={!show}
       className={`fixed bottom-6 left-1/2 z-40 hidden -translate-x-1/2 items-center gap-5 rounded-2xl bg-[#b93743] py-2.5 pl-6 pr-2.5 text-white shadow-[0_18px_40px_-12px_rgba(120,20,35,0.55)] transition-all duration-500 md:flex ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-24 opacity-0"}`}
     >
-      <span className="text-[16px] font-medium">Great teams aren&apos;t found. <b className="font-semibold text-[#ffe3b8]">They&apos;re built.</b></span>
+      <span className="text-[16px] font-medium">Great teams aren&apos;t found. <b className="font-semibold text-[#ffffff]">They&apos;re built.</b></span>
       <Link href="/contact?for=hire" tabIndex={show ? 0 : -1} className="rounded-xl bg-white px-6 py-2.5 text-[15px] font-semibold text-[#b93743] transition-colors hover:bg-[#ffe9ed]">Start hiring</Link>
     </div>
   );

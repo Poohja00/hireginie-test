@@ -3,7 +3,6 @@ import { Certificate01Icon, Home01Icon, Rocket01Icon, UserGroup02Icon, UserMulti
 import SitePage, { wrap } from "@/components/SitePage";
 import Reveal from "@/components/Reveal";
 import ProgramTabs from "./ProgramTabs";
-import ProgramQuiz from "./ProgramQuiz";
 
 export const metadata = {
   title: "Women Returnship and Recruiter Training Programs | Hireginie",
@@ -24,21 +23,18 @@ export default function Programs() {
     <SitePage crumb="Programs">
       {/* hero: headline on the left, the quick quiz beside it so the programs stay in view */}
       <div className="relative overflow-hidden">
-        {/* deep maroon hero with a warm glow behind the quiz */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_90%_at_85%_40%,rgba(224,107,98,0.45)_0%,rgba(224,107,98,0)_70%),radial-gradient(50%_90%_at_10%_10%,rgba(185,55,67,0.55)_0%,rgba(185,55,67,0)_70%),linear-gradient(135deg,#3b1020_0%,#5a1a2c_55%,#7a2434_100%)]" />
-        <section className={`${wrap} relative grid items-center gap-8 pb-8 pt-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14 lg:pb-9 lg:pt-10`}>
+        <section className={`${wrap} relative grid items-center gap-8 pb-8 pt-8 lg:grid-cols-1 lg:gap-14 text-center lg:pb-9 lg:pt-10`}>
           <Reveal>
-            <h1 style={{ color: "#ffffff" }} className="text-[36px] font-semibold leading-[1.08] tracking-[-0.035em] lg:text-[52px]">A <span style={{ color: "#ffc9a8" }}>career in recruitment</span>, built around <span style={{ color: "#ffc9a8" }}>your life</span></h1>
-            <p className="mt-5 max-w-[600px] text-[19px] leading-[1.55] text-[#f6d9de] lg:text-[22px]">Hireginie Recruiter Academy trains people left out of the job market to build careers in recruitment, fully from home.</p>
+            <h1 style={{ color: "#3b252a" }} className="text-[42px] font-semibold leading-[1.08] tracking-[-0.035em] lg:text-[68px]">A <span className="italic text-[#b93743]">career in recruitment</span>, built around <span className="italic text-[#b93743]">your life</span></h1>
+            <p className="mx-auto mt-5 max-w-[700px] text-[19px] leading-[1.55] text-[#6b5a5d] lg:text-[22px]">Hireginie Recruiter Academy trains people left out of the job market to build careers in recruitment, fully from home.</p>
+            <p className="mx-auto mt-3 max-w-[700px] text-[19px] leading-[1.55] text-[#6b5a5d] lg:text-[22px]"><span className="italic text-[#b93743]">Value what you value more.</span> We value your priorities.</p>
           </Reveal>
-          <Reveal delay={0.1}><ProgramQuiz /></Reveal>
         </section>
       </div>
 
       <ProgramTabs />
 
-      <section className="relative overflow-hidden bg-[#fbf9f9] py-10 lg:py-12">
-        <span aria-hidden className="pm-blob right-[-120px] top-[-80px] h-[300px] w-[420px] bg-[#f6e3bd] opacity-50" />
+      <section className="relative overflow-hidden bg-white py-10 lg:py-12">
         <div className={`${wrap} relative`}>
           <h2 className="text-center text-[26px] font-semibold leading-tight lg:text-[32px]">What you get with us</h2>
           <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

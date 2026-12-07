@@ -1,12 +1,8 @@
 import Link from "next/link";
 import { Domine } from "next/font/google";
 import Reveal from "@/components/Reveal";
-import TeamMeeting from "@/components/about/TeamMeeting";
 import Leaders from "@/components/about/Leaders";
-import StepsSlider from "@/components/about/StepsSlider";
 import LogoMarquee from "@/components/LogoMarquee";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { Home01Icon, Rocket01Icon } from "@hugeicons/core-free-icons";
 import WarmHero from "@/components/about/WarmHero";
 
 export const metadata = {
@@ -19,22 +15,21 @@ const domine = Domine({ subsets: ["latin"], weight: ["400", "500", "600"] });
 const hd = { fontFamily: domine.style.fontFamily };
 
 // Brand crimson, with gold and teal as its warm complements. Tints keep it soft.
-const RED = "#b93743", GOLD = "#a8853f", TEAL = "#316B64", INK = "#3b252a", SOFT = "#6b5a5d";
-const TINT = { rose: "#fdeef0", gold: "#faf3e4", teal: "#e9f3f1" };
+const RED = "#b93743", GOLD = "#b93743", TEAL = "#b93743", INK = "#3b252a", SOFT = "#6b5a5d";
+const TINT = { rose: "#fdeef0", gold: "#fdeef0", teal: "#fdeef0" };
 
-const EYEBROW = "eb text-[13px] font-semibold uppercase tracking-[0.18em]";
-const H2 = "ttl text-[30px] font-medium leading-[1.15] lg:text-[42px]";
+const EYEBROW = "eb text-[15px] font-semibold uppercase tracking-[0.18em]";
+const SUB = "mx-auto mt-5 max-w-[1200px] text-[19px] leading-[1.7] lg:text-[22px]";
+const H2 = "ttl text-[34px] font-medium leading-[1.15] lg:text-[50px]";
 const SEC = "py-8 lg:py-[40px]";
-const SOFTBG = "bg-[#fdf6f7]";
+const SOFTBG = "bg-white";
 const CARD = "card rounded-[20px] border border-[#3b252a]/[0.07] bg-white";
 
-const DRIVES = [
-  { t: "Business excellence", d: "Lasting value through strategic talent solutions and trusted partnerships.", c: RED, bg: TINT.rose },
-  { t: "Human potential", d: "Seeing capability beyond conventional backgrounds and career paths.", c: GOLD, bg: TINT.gold },
-  { t: "Intelligent recruitment", d: "Technology, industry knowledge and human judgement, working together.", c: TEAL, bg: TINT.teal },
+const MISSION = [
+  { t: "Business excellence", d: "To deliver strategic, high-impact talent solutions that empower organizations to achieve sustainable growth, by combining deep market insights, trusted advisory, and a relentless focus on quality." },
+  { t: "Intelligent recruitment", d: "To revolutionize talent acquisition through an AI-first marketplace, connecting businesses, talent, and partners in real time for unmatched speed, precision, and quality in hiring." },
+  { t: "Human potential", d: "To enable and empower underrepresented talent, including women, the specially abled, and those impacted by bias or personal circumstances, through skills, opportunities, and pathways to lasting careers." },
 ];
-
-const SERVICES = ["Talent Acquisition", "Executive Search", "Volume Hiring", "Recruiter on Demand", "Employer of Record", "Reference Checks", "POSH Compliance"];
 
 const VALUES = [
   { t: "Candidates are people.", d: "Every candidate deserves respect, clarity and consideration.", c: RED },
@@ -45,8 +40,8 @@ const VALUES = [
 ];
 
 const PROGRAMS = [
-  { id: "beyond-bias", icon: Home01Icon, tag: "Free · 3 months", t: "Beyond Bias Program", d: "Free remote training for homemakers, career returners and freshers. Then work from home.", bg: "linear-gradient(150deg,#fff8ea 0%,#f6e3bb 100%)", c: GOLD },
-  { id: "accelerator", icon: Rocket01Icon, tag: "Mentored · 6 months", t: "Accelerator Program", d: "Six mentored months with live mandates, and a path to a full-time remote role.", bg: "linear-gradient(150deg,#f1faf7 0%,#cfe8e1 100%)", c: TEAL },
+  { id: "beyond-bias", tag: "Free · 3 months", t: "Beyond Bias Program", d: "Free remote training for homemakers, career returners and freshers. Then work from home.", bg: "#fdeef0", c: GOLD },
+  { id: "accelerator", tag: "Mentored · 6 months", t: "Accelerator Program", d: "Six mentored months with live mandates, and a path to a full-time remote role.", bg: "#fdf6f7", c: TEAL },
 ];
 
 const FAQ = [
@@ -70,22 +65,16 @@ export default function About() {
   return (
     <div className="page-scale bg-white" style={{ fontFamily: "Satoshi, sans-serif", color: INK }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <style>{`.lift,.card{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease}.card{box-shadow:0 1px 2px rgba(59,37,42,.04),0 10px 30px -18px rgba(59,37,42,.16)}.lift:hover,.card:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(59,37,42,.05),0 24px 44px -22px rgba(59,37,42,.28)}.ttl{letter-spacing:-.015em}.eb{display:inline-flex;align-items:center;gap:10px}.hair{height:1px;background:linear-gradient(90deg,transparent,rgba(59,37,42,.12),transparent)}.kw{font-family:${domine.style.fontFamily} !important;font-style:italic;color:${RED};font-weight:400}`}</style>
+      <style>{`.lift,.card{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease}.card{box-shadow:0 1px 2px rgba(59,37,42,.04),0 10px 30px -18px rgba(59,37,42,.16)}.lift:hover,.card:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(59,37,42,.05),0 24px 44px -22px rgba(59,37,42,.28)}.ttl{letter-spacing:-.015em}.eb{display:inline-flex;align-items:center;gap:10px}.hair{height:1px;background:linear-gradient(90deg,transparent,rgba(59,37,42,.12),transparent)}.kw{font-family:${domine.style.fontFamily} !important;font-style:italic;color:#b93743;font-weight:400}`}</style>
 
-      <WarmHero hd={hd} />
+      <WarmHero hd={hd} tiles={[]} />
 
       {/* Story */}
       <section className="pb-12 pt-6 lg:pb-[64px] lg:pt-[32px]">
-        <div className="pw grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-[88px]">
-          <Reveal>
-            <div className="card rounded-[28px] border border-[#b93743]/10 p-6 lg:p-10" style={{ background: "linear-gradient(160deg,#ffffff 0%,#fdf0f1 100%)" }}>
-              <StepsSlider fluid />
-            </div>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <p className={EYEBROW} style={{ color: TEAL }}>Our story</p>
-            <h2 style={hd} className={`${H2} mt-3`}>It started with a <span className="kw">return to work.</span></h2>
-            <div className="mt-5 space-y-4 text-[17px] leading-[1.7]" style={{ color: SOFT }}>
+        <div className="pw">
+          <Reveal delay={0.06} className="mx-auto max-w-[1300px] text-center">
+            <h2 style={hd} className={H2}>It started with a <span className="kw">return to work.</span></h2>
+            <div className="mt-6 space-y-5 text-[19px] leading-[1.7] lg:text-[22px]" style={{ color: SOFT }}>
               <p>Hireginie began in 2021 with a simple conviction: talent is everywhere, but opportunity is not always within reach.</p>
               <p>Our founders knew this first-hand. Having taken career breaks themselves, they built a company where geography would not limit opportunity and career breaks would not define potential.</p>
               <p>Today it is a nationwide recruitment business, building great teams for clients and meaningful careers for others.</p>
@@ -94,105 +83,58 @@ export default function About() {
         </div>
       </section>
 
-      {/* Who we are */}
+      {/* Vision and mission */}
       <section className={`${SOFTBG} ${SEC}`}>
         <div className="pw">
           <Reveal>
-            <div className="mx-auto max-w-[860px] text-center">
-              <p className={EYEBROW} style={{ color: RED }}>Who we are</p>
-              <h2 style={hd} className={`${H2} mt-3`}>Building businesses. <span className="kw">Advancing careers.</span></h2>
+            <div className="mx-auto mb-14 max-w-[1300px] text-center">
+              <h2 style={hd} className={H2}>Building businesses. <span className="kw">Advancing careers.</span></h2>
             </div>
           </Reveal>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {DRIVES.map((d, i) => (
-              <Reveal key={d.t} delay={i * 0.06} className="h-full">
-                <div className={`${CARD} relative h-full overflow-hidden p-7 lg:p-8`}>
-                  <span aria-hidden className="absolute inset-x-0 top-0 h-[3px]" style={{ background: `linear-gradient(90deg,${d.c},transparent)` }} />
-                  <span style={{ ...hd, color: d.c }} className="text-[14.5px] tracking-[0.18em]">0{i + 1}</span>
-                  <h3 style={hd} className="ttl mt-4 text-[22px] font-medium">{d.t}</h3>
-                  <p className="mt-2 text-[16px] leading-[1.6]" style={{ color: SOFT }}>{d.d}</p>
+          <Reveal className="text-center">
+            <p className={EYEBROW} style={{ color: RED }}>Our vision</p>
+            <h2 style={hd} className="ttl mx-auto mt-3 max-w-[1300px] text-[28px] font-medium leading-[1.3]">To be the best tech-enabled talent management marketplace, <span className="kw">constantly disrupting and redefining the talent ecosystem.</span></h2>
+          </Reveal>
+          <Reveal className="text-center">
+            <p className={`${EYEBROW} mt-16`} style={{ color: RED }}>Our mission</p>
+          </Reveal>
+          <div className="mt-8 grid gap-10 md:grid-cols-3 md:gap-12">
+            {MISSION.map((m, i) => (
+              <Reveal key={m.t} delay={i * 0.06} className="text-center">
+                <div className="flex items-baseline justify-center gap-3">
+                  <span style={{ ...hd, color: RED }} className="text-[20px] tracking-[0.12em]">0{i + 1}</span>
+                  <h3 style={hd} className="ttl text-[28px] font-medium">{m.t}</h3>
                 </div>
+                <p className="mt-3 text-[19px] leading-[1.65] lg:text-[20px]" style={{ color: SOFT }}>{m.d}</p>
               </Reveal>
             ))}
           </div>
-          <Reveal>
-            <div className="mt-8 flex flex-col items-center gap-5 text-center">
-              <div className="flex flex-wrap justify-center gap-2">
-                {SERVICES.map((s) => (
-                  <span key={s} className="pm-chip rounded-full border border-[#3b252a]/[0.08] bg-white px-4 py-2 text-[15.5px] shadow-[0_1px_2px_rgba(59,37,42,.04)]">{s}</span>
-                ))}
-              </div>
-              <Link href="/services" className="group inline-flex items-center gap-1.5 text-[16px] font-medium text-[#b93743]">Explore our solutions <span className="transition group-hover:translate-x-1">&rarr;</span></Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Vision and mission */}
-      <section className={SEC}>
-        <div className="pw grid gap-4 lg:grid-cols-2 lg:gap-5">
-          <Reveal className="h-full">
-            <div className="card relative h-full overflow-hidden rounded-[28px] border border-[#3b252a]/[0.06] p-8 lg:p-12" style={{ background: "linear-gradient(160deg,#f5faf9 0%,#e2f0ec 100%)" }}>
-              <span aria-hidden style={{ ...hd, color: TEAL }} className="pointer-events-none absolute -right-2 -top-10 select-none text-[180px] leading-none opacity-[0.07]">&ldquo;</span>
-              <p className={EYEBROW} style={{ color: TEAL }}>Our vision</p>
-              <h3 style={hd} className="mt-4 text-[28px] font-medium leading-[1.2] lg:text-[34px]">A world where <span className="kw" style={{ color: TEAL }}>potential defines possibility.</span></h3>
-              <p className="mt-4 text-[16px] leading-[1.7]" style={{ color: SOFT }}>A trusted talent partner that helps businesses thrive while building a more inclusive, opportunity-rich workplace.</p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.08} className="h-full">
-            <div className="card relative h-full overflow-hidden rounded-[28px] border border-[#3b252a]/[0.06] p-8 lg:p-12" style={{ background: "linear-gradient(160deg,#fffaf0 0%,#f5e8cc 100%)" }}>
-              <span aria-hidden style={{ ...hd, color: GOLD }} className="pointer-events-none absolute -right-2 -top-10 select-none text-[180px] leading-none opacity-[0.07]">&ldquo;</span>
-              <p className={EYEBROW} style={{ color: GOLD }}>Our mission</p>
-              <h3 style={hd} className="mt-4 text-[28px] font-medium leading-[1.2] lg:text-[34px]">Creating value <span className="kw" style={{ color: GOLD }}>through people.</span></h3>
-              <p className="mt-4 text-[16px] leading-[1.7]" style={{ color: SOFT }}>High-impact talent solutions, and pathways to growth, financial independence and lasting careers for underrepresented talent.</p>
-            </div>
-          </Reveal>
         </div>
       </section>
 
       {/* Leaders */}
       <Leaders
         hd={hd}
-        eyebrow="The people behind our purpose"
-        className={`${SOFTBG} ${SEC}`}
+                className={`${SOFTBG} ${SEC}`}
         title={<>They returned to their careers. <span className="kw">Then built pathways for others.</span></>}
         sub=""
         footer={null}
-      />
-
-      {/* Team */}
-      <TeamMeeting
-        hd={hd}
-        eyebrow="Meet the Hireginie team"
-        className={SEC}
-        sides
-        speaker={false}
-        title="A team of 80+, working as one."
-        sub=""
-        sideLeft={<p className="mt-3 text-[15.5px] leading-[22px] text-[#5f6877]">From big cities to small towns.</p>}
-        footer={<p className="kw mt-5 text-center !text-[20px] lg:!text-[24px]">Connected by purpose, not proximity.</p>}
       />
 
       {/* Values */}
       <section className={`relative overflow-hidden ${SOFTBG} ${SEC}`}>
         <div className="pw relative">
           <Reveal>
-            <div className="mx-auto max-w-[860px] text-center">
-              <p className={EYEBROW} style={{ color: RED }}>What we stand for</p>
-              <h2 style={hd} className={`${H2} mt-3`}>Excellence in what we&nbsp;do. <span className="kw block">Integrity in how we do&nbsp;it.</span></h2>
+            <div className="mx-auto max-w-[1300px] text-center">
+              <h2 style={hd} className={H2}>Excellence in what we&nbsp;do. <span className="kw block">Integrity in how we do&nbsp;it.</span></h2>
             </div>
           </Reveal>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:mt-10 lg:grid-cols-5 lg:gap-4">
+          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
             {VALUES.map((v, i) => (
-              <Reveal key={v.t} delay={i * 0.05} className="h-full">
-                <div className="pm-tile pm-glow group relative flex h-full gap-4 rounded-[20px] p-5 lg:block lg:p-6">
-                  <span style={hd} className="pm-num shrink-0 text-[24px] leading-none lg:text-[32px]">0{i + 1}</span>
-                  <div className="hair my-4 hidden lg:block" />
-                  <div>
-                    <h3 style={hd} className="ttl text-[17px] font-medium leading-[1.3] lg:text-[18px]">{v.t}</h3>
-                    <p className="mt-1 text-[15.5px] leading-[1.6] lg:mt-2" style={{ color: SOFT }}>{v.d}</p>
-                  </div>
-                </div>
+              <Reveal key={v.t} delay={i * 0.05} className="text-center">
+                <span style={{ ...hd, color: RED }} className="text-[20px] tracking-[0.12em]">0{i + 1}</span>
+                <h3 style={hd} className="ttl mt-3 text-[24px] font-medium leading-[1.3]">{v.t}</h3>
+                <p className="mt-2 text-[18px] leading-[1.6]" style={{ color: SOFT }}>{v.d}</p>
               </Reveal>
             ))}
           </div>
@@ -203,26 +145,12 @@ export default function About() {
       <section className={SEC}>
         <div className="pw">
           <Reveal>
-            <div className="flex flex-col gap-6 rounded-3xl px-7 py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:px-12 shadow-[0_30px_60px_-30px_rgba(59,16,32,.55)]" style={{ background: "radial-gradient(45% 90% at 85% 40%,rgba(224,107,98,.45) 0%,rgba(224,107,98,0) 70%),radial-gradient(50% 90% at 10% 10%,rgba(185,55,67,.55) 0%,rgba(185,55,67,0) 70%),linear-gradient(135deg,#3b1020 0%,#5a1a2c 55%,#7a2434 100%)" }}>
-              <div className="max-w-[560px]">
-                <p className={EYEBROW} style={{ color: "#ffc9a8" }}>Recruiter Academy</p>
-                <h2 style={{ ...hd, color: "#fff" }} className="mt-3 text-[28px] font-medium leading-[1.2] lg:text-[34px]">Potential is everywhere. <span className="kw" style={{ color: "#ffc9a8" }}>Opportunity should be too.</span></h2>
-                <p className="mt-3 text-[16px] leading-[1.7] text-[#f6d9de]">Pathways into talent acquisition through learning, practice and mentorship.</p>
-              </div>
-              <div className="grid shrink-0 gap-3 sm:grid-cols-2 lg:w-[540px]">
-                {PROGRAMS.map((p) => (
-                  <div key={p.id} className="lift group relative flex flex-col overflow-hidden rounded-2xl p-4 shadow-[0_14px_30px_-18px_rgba(0,0,0,0.55)] lg:p-5" style={{ background: p.bg }}>
-                    <span aria-hidden className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full opacity-[0.12] transition duration-500 group-hover:scale-125" style={{ background: p.c }} />
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/80" style={{ color: p.c }}><HugeiconsIcon icon={p.icon} size={18} /></span>
-                      <span className="rounded-full bg-white/70 px-2.5 py-1 text-[13px] font-semibold" style={{ color: p.c }}>{p.tag}</span>
-                    </div>
-                    <h3 style={hd} className="mt-3 text-[17px] font-medium">{p.t}</h3>
-                    <p className="mt-1 text-[15px] leading-[1.5]" style={{ color: SOFT }}>{p.d}</p>
-                    <Link href={`/programs#${p.id}`} className="mt-3 inline-flex items-center gap-1 self-start rounded-full px-3 py-1.5 text-[14.5px] font-medium text-white transition hover:brightness-110" style={{ background: p.c }}>
-                      Know more <span className="transition group-hover:translate-x-1">&rarr;</span>
-                    </Link>
-                  </div>
+            <div className="mx-auto max-w-[1300px] text-center">
+              <h2 style={hd} className={H2}>Potential is everywhere. <span className="kw">Opportunity should be too.</span></h2>
+              <p className={SUB} style={{ color: SOFT }}>Pathways into talent acquisition through learning, practice and mentorship.</p>
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                {PROGRAMS.map((p, i) => (
+                  <Link key={p.id} href={`/programs#${p.id}`} className={i === 0 ? "rounded-lg bg-[#b93743] px-7 py-3.5 text-[17px] font-medium text-white transition hover:bg-[#9c2d39]" : "rounded-lg border border-[#3b252a]/20 bg-white px-7 py-3.5 text-[17px] font-medium transition hover:border-[#b93743] hover:text-[#b93743]"}>{p.t}</Link>
                 ))}
               </div>
             </div>
@@ -233,9 +161,8 @@ export default function About() {
       {/* Trust. 95% retention stays hidden until confirmed. */}
       <section className={`${SOFTBG} ${SEC}`}>
         <div className="pw">
-          <div className="mx-auto max-w-[860px] text-center">
-            <p className={EYEBROW} style={{ color: TEAL }}>Built on trust</p>
-            <h2 style={hd} className={`${H2} mt-3`}>Success is something we <span className="kw">build together.</span></h2>
+          <div className="mx-auto max-w-[1300px] text-center">
+            <h2 style={hd} className={H2}>Success is something we <span className="kw">build together.</span></h2>
           </div>
           <div className="mt-8"><LogoMarquee /></div>
         </div>

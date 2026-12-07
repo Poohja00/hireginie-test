@@ -25,7 +25,7 @@ const ROLES = [
   { r: "Volume Hiring", d: "Hires hundreds of people a month for large teams." },
 ];
 const CITIES = ["Pune", "Lucknow", "Kochi", "Jaipur", "Bhopal", "Bengaluru", "Hyderabad", "Indore", "Patna", "Kolkata", "Nagpur", "Surat", "Chennai", "Ranchi"];
-const TINTS = [["#fbe3e6", "#f6c9cf"], ["#fdeee6", "#f9d6c4"], ["#efe9f6", "#dccff0"], ["#e6f1ee", "#c9e3db"], ["#e7eef8", "#cfdcf0"]];
+const TINTS = [["#fbe3e6", "#f6c9cf"], ["#f4f4f5", "#dcdce0"], ["#fdeef0", "#f8d9dd"], ["#ececee", "#d2d2d7"], ["#fdf6f7", "#f3d5da"]];
 
 const PEOPLE = NAMES.map((n, i) => ({
   n,
@@ -38,7 +38,7 @@ const PEOPLE = NAMES.map((n, i) => ({
 // TODO-CLEANUP: drawn stand-in faces. Replace with each person's real webcam style photo.
 const SKIN = ["#f1c9a5", "#e0a97e", "#c98a5b", "#a96a3f", "#8a5232"];
 const HAIR = ["#2b1b17", "#3d2618", "#5a3a22", "#1c1c1f", "#6b4a2e"];
-const TOP = ["#5f6877", "#e58a94", "#5b7fa6", "#7aa28c", "#d9a066", "#8f6fb0", "#3b252a", "#f3d5da"];
+const TOP = ["#5f5a5d", "#e58a94", "#4b4548", "#8a7a7e", "#b93743", "#6b5a5d", "#3b252a", "#f3d5da"];
 
 function Face({ i, size = 100 }: { i: number; size?: number }) {
   const skin = SKIN[(i * 3) % SKIN.length], hair = HAIR[(i * 7) % HAIR.length], top = TOP[(i * 5) % TOP.length];
@@ -97,14 +97,14 @@ export default function TeamMeeting({ hd, title = "A team of 80+, working as one
               <div className="absolute left-[calc(100%+24px)] top-1/2 hidden w-[190px] -translate-y-1/2 min-[1200px]:block min-[1440px]:left-[calc(100%+36px)] min-[1440px]:w-[200px]">
                 <span className="block h-px w-10 bg-[#b93743]" />
                 <p style={hd} className="mt-4 text-[24px] font-semibold leading-[34px] text-[#3b252a]">We work towards the same thing.</p>
-                <p className="mt-3 text-[14px] leading-[22px] text-[#5f6877]">Creating someone&rsquo;s next opportunity.</p>
+                <p className="mt-3 text-[14px] leading-[22px] text-[#5f5a5d]">Creating someone&rsquo;s next opportunity.</p>
               </div>
             </>
           )}
         {/* Laptop lid */}
         <div className="relative rounded-t-[20px] rounded-b-[6px] bg-[#2b2e35] p-[10px] pt-[16px] shadow-[0_40px_70px_-36px_rgba(43,46,53,0.6)]">
         <span className="absolute left-1/2 top-[6px] h-[4px] w-[4px] -translate-x-1/2 rounded-full bg-[#555a64]" />
-        <div className="rounded-[8px] border border-[#dcdfe5] bg-[#f7f8fa] p-2.5 font-mono [background-image:linear-gradient(rgba(95,104,119,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(95,104,119,0.045)_1px,transparent_1px)] [background-size:16px_16px] sm:p-3">
+        <div className="rounded-[8px] border border-[#e4e4e7] bg-[#f6f6f7] p-2.5 font-mono [background-image:linear-gradient(rgba(95,104,119,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(95,104,119,0.045)_1px,transparent_1px)] [background-size:16px_16px] sm:p-3">
           <div className="flex items-center justify-between px-1 pb-2 text-[10px] uppercase tracking-[0.12em] text-[#6b5b5f]">
             <b className="font-medium text-[#3b252a]">Hireginie team</b>
             <span>80+ specialists</span>
@@ -114,8 +114,8 @@ export default function TeamMeeting({ hd, title = "A team of 80+, working as one
             {PEOPLE.map((p, i) => (
               <div key={p.n} tabIndex={0} aria-label={`${p.n}, ${p.r}, ${p.c}`} className="group/tile relative aspect-[16/9] outline-none hover:z-30 focus:z-30">
                 <div
-                  className={`absolute inset-0 overflow-hidden rounded-[4px] border [&_svg]:saturate-[.55] [&_svg]:brightness-[.97] transition-all duration-200 group-hover/tile:scale-[1.25] group-hover/tile:border-[#5f6877] group-hover/tile:shadow-[0_0_14px_rgba(95,104,119,0.55)] group-focus/tile:scale-[1.25] group-focus/tile:border-[#5f6877] ${speaker && i === 23 ? "border-[#5f6877] shadow-[0_0_0_1px_#5f6877,0_0_10px_rgba(95,104,119,0.5)]" : "border-white/70"}`}
-                  style={{ background: "linear-gradient(160deg,#f3f4f6,#dcdfe5)" }}
+                  className={`absolute inset-0 overflow-hidden rounded-[4px] border [&_svg]:saturate-[.55] [&_svg]:brightness-[.97] transition-all duration-200 group-hover/tile:scale-[1.25] group-hover/tile:border-[#5f5a5d] group-hover/tile:shadow-[0_0_14px_rgba(95,104,119,0.55)] group-focus/tile:scale-[1.25] group-focus/tile:border-[#5f5a5d] ${speaker && i === 23 ? "border-[#5f5a5d] shadow-[0_0_0_1px_#5f5a5d,0_0_10px_rgba(95,104,119,0.5)]" : "border-white/70"}`}
+                  style={{ background: "linear-gradient(160deg,#f3f4f6,#e4e4e7)" }}
                 >
                   <Face i={i} />
                   <span className="absolute bottom-[3px] left-[3px] hidden max-w-[calc(100%-6px)] items-center gap-[3px] truncate rounded-[2px] bg-[#3b252a]/60 px-[3px] text-[6px] leading-[8px] text-white backdrop-blur-sm sm:flex">
@@ -127,11 +127,11 @@ export default function TeamMeeting({ hd, title = "A team of 80+, working as one
                 </div>
 
                 {/* Opens on hover or tap: just who they are */}
-                <div className={`pointer-events-none invisible absolute z-40 flex w-[190px] items-center gap-3 rounded-xl border border-[#5f6877] bg-white p-3 opacity-0 shadow-[0_20px_40px_-16px_rgba(59,37,42,0.4)] transition-opacity duration-200 group-hover/tile:visible group-hover/tile:opacity-100 group-focus/tile:visible group-focus/tile:opacity-100 ${place(i)}`}>
+                <div className={`pointer-events-none invisible absolute z-40 flex w-[190px] items-center gap-3 rounded-xl border border-[#5f5a5d] bg-white p-3 opacity-0 shadow-[0_20px_40px_-16px_rgba(59,37,42,0.4)] transition-opacity duration-200 group-hover/tile:visible group-hover/tile:opacity-100 group-focus/tile:visible group-focus/tile:opacity-100 ${place(i)}`}>
                   <span className="relative h-[52px] w-[52px] shrink-0 overflow-hidden rounded-full" style={{ background: `linear-gradient(145deg, ${p.g[0]}, ${p.g[1]})` }}><Face i={i} /></span>
                   <div className="min-w-0">
                     <b className="block truncate text-[14px] leading-[18px] text-[#3b252a]">{p.n}</b>
-                    <span className="block text-[12px] leading-[16px] text-[#5f6877]">{p.r}</span>
+                    <span className="block text-[12px] leading-[16px] text-[#5f5a5d]">{p.r}</span>
                     <span className="block text-[12px] leading-[16px] text-[#6b5b5f]">{p.c}</span>
                   </div>
                 </div>
@@ -150,7 +150,7 @@ export default function TeamMeeting({ hd, title = "A team of 80+, working as one
               <><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 6-5.5 6S7 18 6 15l-1.5-3.5a1.4 1.4 0 0 1 2.4-1.2L8 12" /></>,
               <><circle cx="12" cy="5" r="1.2" /><circle cx="12" cy="12" r="1.2" /><circle cx="12" cy="19" r="1.2" /></>,
             ].map((p, k) => (
-              <span key={k} className="grid h-8 w-8 place-items-center rounded-full border border-[#dcdfe5] bg-white text-[#3b252a]">
+              <span key={k} className="grid h-8 w-8 place-items-center rounded-full border border-[#e4e4e7] bg-white text-[#3b252a]">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{p}</svg>
               </span>
             ))}
