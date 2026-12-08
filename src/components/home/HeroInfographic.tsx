@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Agreement01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
-import { INDIA_PATH } from "./indiaPath";
 
 // The hero infographic drawn in code, laid out exactly like the original picture: crisp at any size, every part animated.
 // Everything sits on the original 816 x 673 grid and scales with the box through --u.
@@ -19,16 +18,14 @@ const LINES = [
   "M449 392 C472 394 496 410 498 437", "M498 437 C496 490 470 530 433 561",
   "M557 95 C522 100 500 120 485 148", "M737 239 C705 214 650 204 612 224", "M433 561 C510 578 620 572 675 532", "M516 320 C478 322 453 350 449 392",
 ];
-// faint background web (arcs, polygons, grey nodes) traced from the original, drawn behind the map
-const WEBN: [number, number][] = [[129,93],[312,108],[219,147],[82,173],[106,187],[157,182],[133,218],[50,226],[94,253],[473,81],[537,78],[553,57],[481,137],[705,93],[723,148],[676,174],[639,187],[137,387],[202,384],[257,347],[233,359],[169,416],[226,421],[568,412],[756,360],[745,420],[715,462],[675,572],[514,536],[491,589],[477,599],[465,609],[538,651],[429,632],[473,482]];
-const WEBP = [
-  "M167 103 L135 117","M110 152 L82 173","M122 157 L106 187","M106 187 L94 253","M82 173 L94 253","M50 226 L94 253","M133 218 L94 253","M50 226 Q60 190 82 173 Q100 160 110 152",
-  "M94 253 Q130 200 219 147 Q270 120 312 108","M82 173 L106 187 L133 218","M157 182 L133 218","M157 182 Q190 165 219 147",
-  "M433 91 Q455 82 473 81 Q505 77 537 78 L575 78","M558 96 L481 137","M537 78 L558 96","M553 57 L537 78","M558 96 L520 148","M558 96 L545 148","M558 96 L575 147",
-  "M650 80 Q690 85 705 93 Q735 110 753 137","M676 174 L639 187","M639 187 L600 170",
-  "M137 387 L202 384 L233 359 L257 347","M137 387 L169 416 L202 384","M169 416 L226 421","M202 384 L226 421","M169 416 L128 440","M226 421 L213 440",
-  "M756 360 Q750 395 745 420 Q735 445 715 462 Q700 520 675 572 Q620 630 538 651","M678 430 L745 420","M432 559 Q470 540 514 536 Q600 528 676 532","M432 559 L491 589","M432 559 L477 599","M432 559 L465 609","M514 536 L491 589","M432 559 L429 632",
-];
+// faint background web: one even mesh of grey nodes and thin lines across the whole picture, so it also runs behind the map
+const rnd = (() => { let t = 7; return () => { t = (t + 0x6d2b79f5) | 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; })();
+const WEBN: [number, number][] = [];
+for (let y = 0; y <= 700; y += 78) for (let x = 0; x <= 840; x += 84) WEBN.push([x + (rnd() - 0.5) * 52 + (y / 78 % 2 ? 42 : 0), y + (rnd() - 0.5) * 52]);
+const WEBP: string[] = [];
+WEBN.forEach(([x, y], i) => WEBN.forEach(([x2, y2], j) => { if (j > i && Math.hypot(x - x2, y - y2) < 112) WEBP.push(`M${x.toFixed(0)} ${y.toFixed(0)} L${x2.toFixed(0)} ${y2.toFixed(0)}`); }));
+// a few long thin arcs, like the original
+WEBP.push("M94 253 Q130 200 219 147 Q270 120 312 108", "M433 91 Q455 82 473 81 Q505 77 537 78 L575 78", "M650 80 Q690 85 705 93 Q735 110 753 137", "M756 360 Q750 395 745 420 Q735 445 715 462 Q700 520 675 572 Q620 630 538 651", "M432 559 Q470 540 514 536 Q600 528 676 532");
 
 const sv = { viewBox: "0 0 24 24", width: "100%", height: "100%" };
 const IC = {
@@ -113,12 +110,16 @@ export default function HeroInfographic() {
       {/* map, web and network */}
       <svg viewBox="0 0 816 673" className="absolute inset-0 h-full w-full" aria-hidden>
         <defs>
-          <pattern id="hiDots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="2" fill="#dbb3ba" /></pattern>
-          <clipPath id="hiIndia"><path d={INDIA_PATH} /></clipPath>
+          <pattern id="hiDots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.7" fill="#c98d97" /></pattern>
+          <radialGradient id="hiFadeG" cx=".5" cy=".5" r=".62"><stop offset=".55" stopColor="#fff" /><stop offset="1" stopColor="#000" /></radialGradient>
+          <mask id="hiFade" maskUnits="userSpaceOnUse" x="0" y="0" width="816" height="673"><rect width="816" height="673" fill="url(#hiFadeG)" /></mask>
+          <mask id="hiIndia" maskUnits="userSpaceOnUse" x="0" y="0" width="816" height="673"><image href="/india-mask.png" x="190" y="12" width="570" height="590" preserveAspectRatio="none" /></mask>
         </defs>
-        {WEBP.map((d, i) => <path key={i} d={d} className="hi-web" />)}
-        {WEBN.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3.2" fill="#e6c6cb" />)}
-        <rect x="150" y="0" width="680" height="673" fill="url(#hiDots)" clipPath="url(#hiIndia)" />
+        <g mask="url(#hiFade)">
+          {WEBP.map((d, i) => <path key={i} d={d} className="hi-web" />)}
+          {WEBN.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3.2" fill="#e6c6cb" />)}
+        </g>
+        <rect x="150" y="0" width="680" height="673" fill="url(#hiDots)" mask="url(#hiIndia)" />
         {LINES.map((d, i) => <path key={i} d={d} className="hi-line" />)}
         {NODES.map(([x, y], i) => (
           <g key={i}>
