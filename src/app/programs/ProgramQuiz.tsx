@@ -20,8 +20,8 @@ export default function ProgramQuiz() {
   };
 
   return (
-    <div className="rounded-2xl bg-white p-4 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.5)]">
-      <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-accent">Not sure which one?</p>
+    <div className="max-md:hidden rounded-2xl bg-white p-4 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.5)]">
+      <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent">Not sure which one?</p>
       {QUIZ.map((q, qi) => (
         <div key={q.q} className="mt-3">
           <p className="text-[14px] font-semibold text-dark">{q.q}</p>

@@ -98,9 +98,9 @@ export default function ProgramTabs() {
           <p className="text-center text-[13px] font-semibold uppercase tracking-[0.14em] text-accent">{p.name}</p>
           <h2 className="mt-2 text-center text-[28px] font-semibold leading-[1.25] lg:text-[38px]">{p.title}</h2>
           <p className="mx-auto mt-3 max-w-[720px] text-center text-[17px] leading-[1.6] text-[#5a4a4d] lg:text-[19px]">{p.body}</p>
-          <ul className="mx-auto mt-6 flex flex-wrap justify-center gap-2 lg:flex-nowrap">
+          <ul className="mx-auto mt-6 grid max-w-[380px] grid-cols-2 gap-2 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center lg:flex-nowrap">
             {p.chips.map((c) => (
-              <li key={c} className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#fceced] px-3.5 py-2 text-[14px] font-semibold text-accent">
+              <li key={c} className="flex items-center gap-1.5 rounded-xl bg-[#fceced] px-3 py-2 text-[13px] font-semibold leading-tight text-accent sm:whitespace-nowrap sm:rounded-full sm:px-3.5 sm:text-[14px]">
                 <HugeiconsIcon icon={Tick02Icon} size={16} strokeWidth={2.6} />{c}
               </li>
             ))}
@@ -112,8 +112,8 @@ export default function ProgramTabs() {
             {/* right: who + apply, stays in view while reading */}
             <aside>
               <div className="pm-tile rounded-2xl p-6 shadow-[0_24px_50px_-34px_rgba(120,30,50,0.35)]">
-                <h3 className="text-[19px] font-semibold">Who can join</h3>
-                <ul className="mt-4 flex flex-wrap gap-2">
+                <h3 className="text-center text-[19px] font-semibold md:text-left">Who can join</h3>
+                <ul className="mt-4 flex flex-wrap justify-center gap-2 md:justify-start">
                   {p.who.map((w) => <li key={w} className="rounded-full bg-[#fceced] px-3.5 py-1.5 text-[14px] font-medium text-accent">{w}</li>)}
                 </ul>
                 <Link href="/contact?for=join" className="mt-6 flex h-[50px] items-center justify-center gap-2 rounded-xl bg-accent text-[16px] font-bold text-white transition-transform hover:-translate-y-0.5">

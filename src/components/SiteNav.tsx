@@ -66,7 +66,7 @@ export default function SiteNav() {
             >
               Book a Consultation
             </Link>
-            <button className="text-2xl leading-none text-[#3b252a] md:hidden" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu">
+            <button className="grid h-11 w-11 place-items-center text-2xl leading-none text-[#3b252a] md:hidden" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu">
               {open ? "✕" : "☰"}
             </button>
           </div>

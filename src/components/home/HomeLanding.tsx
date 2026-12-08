@@ -97,6 +97,9 @@ export const LOGOS = [
 ];
 
 // Hugeicons (free, stroke rounded) for each industry. List taken from the pitch deck.
+// phones and tablets have no hover, so a tap must open and close the list on its own
+const canHover = () => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (min-width: 1024px)").matches;
+const MOBILE_EXTRA = "Fintech"; // one more icon on phones so the grid fills 3 by 3
 const FEATURED = ["IT & Software", "Education", "Logistics", "E-commerce", "FMCG", "Jewellery", "BFSI"];
 const INDUSTRIES: { n: string; i: IconSvgObject }[] = [
   { n: "IT & Software", i: ComputerProgramming01Icon },
@@ -162,7 +165,7 @@ export default function HomeLanding() {
           <div className="mt-8 grid grid-cols-2 gap-y-5 rounded-2xl border border-white/80 bg-white/70 py-5 text-left backdrop-blur md:grid-cols-4">
             {STATS.map((x, i) => (
               <div key={x.l} className={`px-5 lg:px-7 ${i % 2 ? "border-l border-[#3b252a]/10" : ""} ${i === 2 ? "md:border-l md:border-[#3b252a]/10" : ""}`}>
-                <p className="pm-num text-[26px] font-extrabold leading-none tracking-[-0.02em] lg:text-[32px]"><CountUp value={x.n} /></p>
+                <p className="text-[#2f3236] text-[26px] font-extrabold leading-none tracking-[-0.02em] lg:text-[32px]"><CountUp value={x.n} /></p>
                 <p className="mt-1.5 text-[13px] font-medium text-[#6b5a5d] lg:text-[14px]">{x.l}</p>
               </div>
             ))}
@@ -192,28 +195,31 @@ export default function HomeLanding() {
       <section id="industries" className="hm-sec hm-gap hm-ind bg-white pb-12 pt-12">
         <div className="hm-wrap mx-auto max-w-[88rem] px-6 text-center lg:px-0">
           <h2 style={hd} className="hm-h2 mt-4 text-[clamp(26px,3vw,36px)] font-semibold">Industries We Hire For</h2>
-          <div onMouseLeave={() => setAllInd(false)}>
+          <div onMouseLeave={() => canHover() && setAllInd(false)}>
           <p className="hm-sub mt-3 text-[17px] text-[#5a4a4d]">18+ industries, from IT, BFSI and fintech to healthcare, D2C, FMCG and manufacturing.</p>
           <div className="hm-ind-row mt-14 grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-8">
-            {INDUSTRIES.filter((x) => FEATURED.includes(x.n)).sort((a, b) => FEATURED.indexOf(a.n) - FEATURED.indexOf(b.n)).map((x, k) => (
-              <motion.div key={x.n} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (k % 8) * 0.05, duration: 0.5 }} className="hm-ind-cell group">
+            {[...INDUSTRIES.filter((x) => FEATURED.includes(x.n)).sort((a, b) => FEATURED.indexOf(a.n) - FEATURED.indexOf(b.n)), INDUSTRIES.find((x) => x.n === MOBILE_EXTRA)!].map((x, k) => (
+              <motion.div key={x.n} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (k % 8) * 0.05, duration: 0.5 }} className={`hm-ind-cell group ${x.n === MOBILE_EXTRA ? "lg:hidden" : ""}`}>
                 <div className="hm-ind-circle mx-auto grid h-[68px] w-[68px] place-items-center rounded-full bg-[#fdf1f0] transition-all duration-300 group-hover:-translate-y-1.5">
                   <HugeiconsIcon icon={x.i} size={34} className="ind-grad" />
                 </div>
                 <p className="hm-ind-label mt-3 text-center text-[14px] font-semibold text-[#3b252a]">{x.n}</p>
               </motion.div>
             ))}
-            <button type="button" aria-expanded={allInd} onMouseEnter={() => setAllInd(true)} onFocus={() => setAllInd(true)} onClick={() => setAllInd((v) => !v)} className="flex items-center justify-center gap-1.5 self-start pt-[22px] text-[#3b252a]">
-              <span className="text-[22px] font-semibold">+ {INDUSTRIES.length - FEATURED.length}</span><span className="text-[13px] text-[#6b5a5d]">more</span>
+            <button type="button" aria-expanded={allInd} onMouseEnter={() => canHover() && setAllInd(true)} onClick={() => setAllInd((v) => !v)} className="flex items-center justify-center gap-1.5 self-start pt-[22px] text-[#3b252a]">
+              <span className="text-[22px] font-semibold">+ <span className="max-lg:hidden">{INDUSTRIES.length - FEATURED.length}</span><span className="lg:hidden">{INDUSTRIES.length - FEATURED.length - 1}</span></span><span className="text-[13px] text-[#6b5a5d]">more</span>
             </button>
             {allInd && INDUSTRIES.filter((x) => !FEATURED.includes(x.n)).map((x, k) => (
-              <motion.div key={x.n} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (k % 8) * 0.05, duration: 0.5 }} className="hm-ind-cell group">
+              <motion.div key={x.n} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (k % 8) * 0.05, duration: 0.5 }} className={`hm-ind-cell group ${x.n === MOBILE_EXTRA ? "max-lg:hidden" : ""}`}>
                 <div className="hm-ind-circle mx-auto grid h-[68px] w-[68px] place-items-center rounded-full bg-[#fdf1f0] transition-all duration-300 group-hover:-translate-y-1.5">
                   <HugeiconsIcon icon={x.i} size={34} className="ind-grad" />
                 </div>
                 <p className="hm-ind-label mt-3 text-center text-[14px] font-semibold text-[#3b252a]">{x.n}</p>
               </motion.div>
             ))}
+            {allInd && (
+              <button type="button" onClick={() => setAllInd(false)} className="col-span-full mt-2 justify-self-center rounded-full border border-[#efe6e8] px-6 py-2.5 text-[14px] font-semibold text-[#b93743] lg:hidden">Show less</button>
+            )}
           </div>
           </div>
         </div>

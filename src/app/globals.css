@@ -74,6 +74,10 @@ h1, h2, h3, h4 { letter-spacing: -0.025em; color: #2f3236; }
   .site-page, .page-scale { zoom: 0.9; }
   .pw { max-width: calc(var(--w) / 0.85); padding-left: calc(56 * var(--u) / 0.85); padding-right: calc(56 * var(--u) / 0.85); }
 }
+/* Phones: everything reads a little smaller so more fits on screen (desktop is untouched) */
+@media (max-width: 767px) {
+  main, footer { zoom: 0.84; }
+}
 /* Hugeicons drawn with the pink to red gradient (defined once as #indGrad on the home page) */
 .ind-grad * { stroke: url(#indGrad); }
 @media (min-width: 1024px) {

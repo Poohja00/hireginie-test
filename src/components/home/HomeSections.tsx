@@ -181,14 +181,14 @@ export function HomeProof() {
                   <div key={x.n} aria-hidden={x.n !== q.n} className={`col-start-1 row-start-1 flex flex-col gap-4 transition-opacity duration-500 ${x.n === q.n ? "opacity-100" : "pointer-events-none opacity-0"}`}>
                     <div className="flex items-center gap-4">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={x.img} alt="" className="h-[76px] w-[76px] shrink-0 rounded-full object-cover object-top ring-2 ring-white shadow-[0_6px_18px_rgba(120,30,50,0.22)]" />
+                      <img src={x.img} alt="" loading="lazy" decoding="async" className="h-[76px] w-[76px] shrink-0 rounded-full object-cover object-top ring-2 ring-white shadow-[0_6px_18px_rgba(120,30,50,0.22)]" />
                       <div className="min-w-0 flex-1">
                         <b className="block text-[18px] font-bold text-[#3b252a]">{x.n}</b>
                         <p className="text-[14px] leading-snug text-[#5a4a4d]">{x.r}</p>
                       </div>
                       <a href={x.li} target="_blank" rel="noopener noreferrer" aria-label={`${x.n} on LinkedIn`} tabIndex={x.n === q.n ? 0 : -1} className="shrink-0 transition-transform hover:-translate-y-0.5">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src="/logo/brands/linkedin.png" alt="" className="h-7 w-7" />
+                        <img src="/logo/brands/linkedin.png" alt="" loading="lazy" decoding="async" className="h-7 w-7" />
                       </a>
                     </div>
                     <div>
@@ -220,10 +220,10 @@ export function HomePrograms() {
         <div className="hm-prog-grid mx-auto mt-12 grid max-w-[1100px] gap-6 lg:grid-cols-2">
           {PROGRAMS.map((p, i) => (
             <motion.div key={p.tag} {...rise(i)}>
-              <div className={`hm-prog-card flex h-full overflow-hidden ${CARD}`}>
-                <div className="hm-prog-img hidden w-[38%] shrink-0 sm:block">
+              <div className={`hm-prog-card flex h-full flex-col overflow-hidden sm:flex-row ${CARD}`}>
+                <div className="hm-prog-img h-[230px] w-full shrink-0 bg-white sm:h-auto sm:w-[38%]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/programs/${p.id}.png`} alt="" className="h-full w-full object-cover object-[50%_75%]" />
+                  <img src={`/programs/${p.id}.png`} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain sm:object-cover sm:object-[50%_75%]" />
                 </div>
                 <div className="hm-prog-txt flex flex-1 flex-col justify-center p-7">
                   <h3 style={hd} className="text-[24px] font-medium text-[#3b252a]">{p.t}</h3>
