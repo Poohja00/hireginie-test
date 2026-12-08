@@ -77,7 +77,7 @@ const Dot = ({ x, y, r, children, d }: { x: number; y: number; r: number; childr
 export default function HeroInfographic() {
   const req = useCount(24, 1200, 700), sl = useCount(128, 1500, 900), pl = useCount(5426, 1900, 1000), tot = useCount(248, 1600, 900);
   // ring shares drawn like the original picture (about 35 / 27 / 25 / 13 percent)
-  const seg = [["#1c1c1e", 30], ["#c8303d", 21], ["#e9707e", 24], ["#f6c9cf", 25]] as const;
+  const seg = [["#ffffff", 30], ["#c8303d", 21], ["#e9707e", 24], ["#f6c9cf", 25]] as const;
   const sum = 100, R = 62, C = 2 * Math.PI * R;
   let acc = 0;
 
@@ -142,7 +142,7 @@ export default function HeroInfographic() {
       {/* Matched */}
       <Card x={203} y={186} w={127} h={56} d={0.5}>
         <div className="flex h-full items-center gap-[calc(10*var(--u))]">
-          <span className="grid shrink-0 place-items-center rounded-full" style={{ width: px(30), height: px(30), background: RED }}><HugeiconsIcon icon={Tick02Icon} size={16} color="#fff" strokeWidth={2.6} /></span>
+          <span className="grid shrink-0 place-items-center rounded-full" style={{ width: px(30), height: px(30), background: RED }}><span style={{ width: px(16), height: px(16), display: "block" }}><HugeiconsIcon icon={Tick02Icon} size="100%" color="#fff" strokeWidth={2.6} /></span></span>
           <b style={{ fontSize: px(16), fontWeight: 600 }}>Matched</b>
         </div>
       </Card>
@@ -155,7 +155,7 @@ export default function HeroInfographic() {
           <div className="flex-1">
             <div className="flex items-center justify-between">
               <svg viewBox="0 0 100 18" style={{ width: px(96), height: px(18) }}>{[0, 1, 2, 3, 4].map((k) => <path key={k} className="hi-star" style={{ animationDelay: `${1 + k * 0.15}s` }} fill={RED} d={star(10 + k * 20, 9, 8)} />)}</svg>
-              <span className="grid place-items-center rounded-full" style={{ width: px(22), height: px(22), background: "#fde8eb" }}><HugeiconsIcon icon={Tick02Icon} size={13} color={RED} strokeWidth={2.6} /></span>
+              <span className="grid place-items-center rounded-full" style={{ width: px(22), height: px(22), background: "#fde8eb" }}><span style={{ width: px(13), height: px(13), display: "block" }}><HugeiconsIcon icon={Tick02Icon} size="100%" color={RED} strokeWidth={2.6} /></span></span>
             </div>
             <div className="mt-[calc(8*var(--u))] h-[calc(5*var(--u))] w-[85%] rounded-full bg-[#ece4e6]" />
             <div className="mt-[calc(6*var(--u))] h-[calc(5*var(--u))] w-[60%] rounded-full bg-[#ece4e6]" />
@@ -211,8 +211,8 @@ export default function HeroInfographic() {
             <div className="absolute inset-0 grid place-items-center text-center"><div><b className="tabular-nums" style={{ fontSize: px(28), lineHeight: 1 }}>{tot}</b><p style={{ fontSize: px(11), color: SOFT }}>Total</p></div></div>
           </div>
           <ul className="flex-1" style={{ fontSize: px(13), display: "grid", gap: px(9) }}>
-            {[["Applied", 248, "#1c1c1e"], ["Screening", 128, "#c8303d"], ["Interview", 64, "#e9707e"], ["Offered", 32, "#f6c9cf"]].map(([l, n, c]) => (
-              <li key={l as string} className="flex items-center justify-between"><span className="flex items-center gap-[calc(8*var(--u))]"><i style={{ width: px(9), height: px(9), borderRadius: 99, background: c as string, display: "inline-block" }} />{l as string}</span><b className="tabular-nums">{n as number}</b></li>
+            {[["Applied", 248, "#ffffff"], ["Screening", 128, "#c8303d"], ["Interview", 64, "#e9707e"], ["Offered", 32, "#f6c9cf"]].map(([l, n, c]) => (
+              <li key={l as string} className="flex items-center justify-between"><span className="flex items-center gap-[calc(8*var(--u))]"><i style={{ width: px(9), height: px(9), borderRadius: 99, background: c as string, display: "inline-block", boxShadow: "inset 0 0 0 1px #e5d3d6" }} />{l as string}</span><b className="tabular-nums">{n as number}</b></li>
             ))}
           </ul>
         </div>
@@ -221,7 +221,7 @@ export default function HeroInfographic() {
       {/* Offer */}
       <Card x={517} y={420} w={161} h={74} d={1.1}>
         <div className="flex h-full items-center gap-[calc(12*var(--u))]">
-          <span className="grid shrink-0 place-items-center rounded-full" style={{ width: px(40), height: px(40), background: RED }}><HugeiconsIcon icon={Agreement01Icon} size={20} color="#fff" /></span>
+          <span className="grid shrink-0 place-items-center rounded-full" style={{ width: px(40), height: px(40), background: RED }}><span style={{ width: px(20), height: px(20), display: "block" }}><HugeiconsIcon icon={Agreement01Icon} size="100%" color="#fff" /></span></span>
           <b style={{ fontSize: px(15), fontWeight: 500, lineHeight: 1.25 }}>Offer<br />Extended</b>
         </div>
       </Card>
