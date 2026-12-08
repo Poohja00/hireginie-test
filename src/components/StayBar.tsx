@@ -9,9 +9,9 @@ import { ArrowUp02Icon, Home01Icon, Briefcase01Icon, UserGroup02Icon, UserSearch
 
 const TABS = [
   { href: "/", l: "Home", i: Home01Icon },
+  { href: "/about", l: "Company", i: Building03Icon },
   { href: "/services", l: "Solutions", i: Briefcase01Icon },
   { href: "/programs", l: "Programs", i: UserGroup02Icon },
-  { href: "/about", l: "Company", i: Building03Icon },
   { href: "/contact?for=hire", l: "Hire", i: UserSearch01Icon, cta: true },
 ];
 
@@ -23,7 +23,7 @@ export default function StayBar() {
   useMotionValueEvent(scrollY, "change", (y) => setDown(y > 600));
 
   if (["/admin", "/unauthorized", "/login"].some((p) => pathname?.startsWith(p))) return null;
-  const bar = !pathname?.startsWith("/contact");
+  const bar = true;
 
   return (
     <>
