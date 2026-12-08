@@ -221,9 +221,9 @@ export function HomePrograms() {
           {PROGRAMS.map((p, i) => (
             <motion.div key={p.tag} {...rise(i)}>
               <div className={`hm-prog-card flex h-full flex-col overflow-hidden sm:flex-row ${CARD}`}>
-                <div className="hm-prog-img h-[230px] w-full shrink-0 bg-white sm:h-auto sm:w-[38%]">
+                <div className="hm-prog-img h-[230px] w-full shrink-0 overflow-hidden bg-white sm:h-auto sm:w-[38%]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/programs/${p.id}.webp`} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain sm:object-cover sm:object-[50%_75%]" />
+                  <img src={`/programs/${p.id}.webp`} alt="" loading="lazy" decoding="async" className="h-full w-full origin-[50%_60%] scale-[1.3] object-contain sm:scale-100 sm:object-cover sm:object-[50%_75%]" />
                 </div>
                 <div className="hm-prog-txt flex flex-1 flex-col justify-center p-7">
                   <h3 style={hd} className="text-[24px] font-medium text-[#3b252a]">{p.t}</h3>

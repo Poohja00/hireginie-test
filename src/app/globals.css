@@ -76,7 +76,7 @@ h1, h2, h3, h4 { letter-spacing: -0.025em; color: #2f3236; }
 }
 /* Phones: everything reads a little smaller so more fits on screen (desktop is untouched) */
 @media (max-width: 767px) {
-  main, footer { zoom: 0.84; }
+  main, footer { zoom: 0.92; }
 }
 /* Hugeicons drawn with the pink to red gradient (defined once as #indGrad on the home page) */
 .ind-grad * { stroke: url(#indGrad); }

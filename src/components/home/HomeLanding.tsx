@@ -145,7 +145,7 @@ export default function HomeLanding() {
         <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-b from-transparent to-white" />
         <div className="pw relative pb-10 pt-[100px] lg:pb-8 lg:pt-[112px]">
           <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-6">
-          <div className="flex flex-col items-start">
+          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
           <motion.h1 initial={false} className="relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-[#b93743]/20 bg-white/75 px-4 py-2 text-[13px] font-semibold text-[#3b252a] lg:text-[14px]">
             <span aria-hidden className="h-2 w-2 rounded-full bg-[#b93743]" />IT and Non-IT Recruitment for Growing Teams
           </motion.h1>
@@ -155,7 +155,7 @@ export default function HomeLanding() {
           <motion.p initial={false} className="mt-6 max-w-[620px] text-[17px] leading-[1.6] text-[#4a3a3d] lg:text-[19px]">
             We help startups and enterprises across India hire for IT, non-IT, leadership and volume roles, with recruiters who know your industry.
           </motion.p>
-          <motion.div initial={false} className="mt-8 flex flex-wrap gap-3">
+          <motion.div initial={false} className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
             <Link href="/contact" className="rounded-lg bg-[#b93743] px-14 py-2 text-[16px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#9c2d39]">Start Hiring</Link>
             <Link href="/contact?for=join" className="rounded-lg border border-[#b93743] bg-transparent px-14 py-2 text-[16px] font-semibold text-[#b93743] transition hover:-translate-y-0.5 hover:bg-white">Join Us</Link>
           </motion.div>

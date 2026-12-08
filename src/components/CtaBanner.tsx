@@ -18,8 +18,8 @@ export default function CtaBanner() {
           </div>
           <div className="flex w-full flex-col items-stretch gap-2 lg:w-fit">
             <Link href="/contact?for=hire" className="inline-flex h-[52px] w-full items-center justify-center rounded-xl px-6 lg:px-10 bg-white text-[18px] font-semibold text-[#b93743] shadow-[0_8px_18px_-8px_rgba(0,0,0,0.35)] transition-colors hover:bg-[#ffe9ed]">Start hiring</Link>
-            <p className="text-center text-[14px] leading-7 text-[#fde3e7] sm:whitespace-nowrap">
-              Want to work with us? <Link href="/contact?for=join" className="inline-block py-1 font-medium text-white underline underline-offset-4">Join Hireginie</Link>
+            <p className="text-center text-[14px] leading-7 max-sm:[&>a]:whitespace-nowrap max-sm:[&>span]:whitespace-nowrap text-[#fde3e7] sm:whitespace-nowrap">
+              Want to work with us?<br className="sm:hidden" /> <Link href="/contact?for=join" className="inline-block py-1 font-medium text-white underline underline-offset-4">Join Hireginie</Link>
               <span className="mx-2 text-[#e8a0aa]">or</span>
               <Link href="/contact?for=job" className="inline-block py-1 font-medium text-white underline underline-offset-4">Partner with us</Link>
             </p>
