@@ -5,12 +5,13 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowUp02Icon, Home01Icon, Briefcase01Icon, UserGroup02Icon, UserSearch01Icon } from "@hugeicons/core-free-icons";
+import { ArrowUp02Icon, Home01Icon, Briefcase01Icon, UserGroup02Icon, UserSearch01Icon, Building03Icon } from "@hugeicons/core-free-icons";
 
 const TABS = [
   { href: "/", l: "Home", i: Home01Icon },
   { href: "/services", l: "Solutions", i: Briefcase01Icon },
   { href: "/programs", l: "Programs", i: UserGroup02Icon },
+  { href: "/about", l: "Company", i: Building03Icon },
   { href: "/contact?for=hire", l: "Hire", i: UserSearch01Icon, cta: true },
 ];
 
@@ -42,11 +43,11 @@ export default function StayBar() {
         <>
           {/* keeps the bar from covering the last lines of the footer on phones */}
           <div className="h-[72px] md:hidden" />
-          <nav aria-label="Quick navigation" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 items-center gap-1 border-t border-[#efe6e8] bg-white/95 px-2 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 backdrop-blur md:hidden">
+          <nav aria-label="Quick navigation" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 items-center gap-1 border-t border-[#efe6e8] bg-white/95 px-2 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 backdrop-blur md:hidden">
             {TABS.map((t) => {
               const on = t.href === "/" ? pathname === "/" : pathname?.startsWith(t.href);
               return (
-                <Link key={t.href} href={t.href} className={`flex h-12 flex-col items-center justify-center gap-0.5 rounded-xl text-[11.5px] font-semibold ${t.cta ? "bg-[#b93743] text-white" : on ? "bg-[#fff1f3] text-[#b93743]" : "text-[#6b5a5d]"}`}>
+                <Link key={t.href} href={t.href} className={`flex h-12 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold ${t.cta ? "bg-[#b93743] text-white" : on ? "bg-[#fff1f3] text-[#b93743]" : "text-[#6b5a5d]"}`}>
                   <HugeiconsIcon icon={t.i} size={20} strokeWidth={1.7} />{t.l}
                 </Link>
               );
