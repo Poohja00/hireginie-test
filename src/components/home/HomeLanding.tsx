@@ -162,7 +162,7 @@ export default function HomeLanding() {
           </div>
           <div className="relative ml-auto aspect-[816/673] w-full lg:h-[clamp(380px,calc(100svh-260px),660px)] lg:w-auto" style={{ maskImage: "linear-gradient(90deg,transparent,#000 22%,#000 80%,transparent),linear-gradient(transparent,#000 18%,#000 82%,transparent)", maskComposite: "intersect", WebkitMaskComposite: "source-in" }}><Image src="/hero-illustration-red-v4.webp" alt="Hiring across India: matched candidates, shortlists, placements and a live hiring pipeline" fill priority unoptimized className="object-cover mix-blend-multiply" /></div>
           </div>
-          <div className="mt-8 grid grid-cols-2 gap-y-5 rounded-2xl border border-white/80 bg-white/70 py-5 text-left backdrop-blur md:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-y-5 rounded-2xl border border-white/80 bg-white/70 py-5 text-center backdrop-blur md:grid-cols-4 md:text-left">
             {STATS.map((x, i) => (
               <div key={x.l} className={`px-5 lg:px-7 ${i % 2 ? "border-l border-[#3b252a]/10" : ""} ${i === 2 ? "md:border-l md:border-[#3b252a]/10" : ""}`}>
                 <p className="text-[#2f3236] text-[26px] font-extrabold leading-none tracking-[-0.02em] lg:text-[32px]"><CountUp value={x.n} /></p>

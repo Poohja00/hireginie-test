@@ -57,3 +57,4 @@ next-env.d.ts
 /src/app/services-options/
 /src/app/services-warm/
 /src/app/stats-options/
+/src/app/hero-animated/
