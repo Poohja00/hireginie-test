@@ -11,6 +11,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HomeServices, HomeProof, HomePrograms } from "@/components/home/HomeSections";
 import { HomeInsights } from "@/components/home/HomeMore";
+import HeroInfographic from "@/components/home/HeroInfographic";
 import CountUp from "@/components/CountUp";
 
 const domine = Domine({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -160,7 +161,7 @@ export default function HomeLanding() {
             <Link href="/contact?for=join" className="rounded-lg border border-[#b93743] bg-transparent px-14 py-2 text-[16px] font-semibold text-[#b93743] transition hover:-translate-y-0.5 hover:bg-white">Join Us</Link>
           </motion.div>
           </div>
-          <div className="relative ml-auto aspect-[816/673] w-full lg:h-[clamp(380px,calc(100svh-260px),660px)] lg:w-auto" style={{ maskImage: "linear-gradient(90deg,transparent,#000 22%,#000 80%,transparent),linear-gradient(transparent,#000 18%,#000 82%,transparent)", maskComposite: "intersect", WebkitMaskComposite: "source-in" }}><Image src="/hero-illustration-red-v4.webp" alt="Hiring across India: matched candidates, shortlists, placements and a live hiring pipeline" fill priority unoptimized className="object-cover mix-blend-multiply" /></div>
+          <div className="relative ml-auto aspect-[816/673] w-full max-w-full lg:w-[calc(clamp(380px,calc(100svh-260px),660px)*816/673)]"><HeroInfographic /></div>
           </div>
           <div className="mt-8 grid grid-cols-2 gap-y-5 rounded-2xl border border-white/80 bg-white/70 py-5 text-center backdrop-blur md:grid-cols-4 md:text-left">
             {STATS.map((x, i) => (
