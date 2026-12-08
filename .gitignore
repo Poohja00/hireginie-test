@@ -45,3 +45,15 @@ next-env.d.ts
 
 # Claude Code local settings
 .claude/
+
+# local design previews, never deploy
+/src/app/about-main/
+/src/app/about-new/
+/src/app/about-warm/
+/src/app/contact-old/
+/src/app/headline-options/
+/src/app/hero-options/
+/src/app/hero-premium/
+/src/app/services-options/
+/src/app/services-warm/
+/src/app/stats-options/
