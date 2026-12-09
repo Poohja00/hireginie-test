@@ -52,8 +52,8 @@ export default function Contact() {
             <div className="mt-8 flex flex-wrap gap-2 xl:flex-nowrap">
               {[
                 { n: "LinkedIn", v: "281k", l: "Followers", href: "https://www.linkedin.com/company/hireginie-pvt-ltd/", star: "" },
-                { n: "AmbitionBox", v: "4.8 / 5", l: "", href: "https://www.ambitionbox.com/overview/hireginie-talent-cloud-overview", star: "text-[#b93743]" },
-                { n: "Glassdoor", v: "4.9 / 5", l: "", href: "https://www.glassdoor.co.in/Overview/Working-at-Hireginie-Talent-Cloud-EI_IE8635305.11,33.htm", star: "text-[#b93743]" },
+                { n: "AmbitionBox", v: "4.8 / 5", l: "", href: "https://www.ambitionbox.com/overview/hireginie-talent-cloud-overview", star: "text-[#f5b301]" },
+                { n: "Glassdoor", v: "4.9 / 5", l: "", href: "https://www.glassdoor.co.in/Overview/Working-at-Hireginie-Talent-Cloud-EI_IE8635305.11,33.htm", star: "text-[#f5b301]" },
               ].map((r) => (
                 <a key={r.n} href={r.href} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-x-2 whitespace-nowrap rounded-full bg-[#f7f3f4] px-3.5 py-2.5 text-center text-[14.5px] font-medium leading-tight text-[#5a4a4d] transition-colors hover:bg-[#f2e9eb]">
                   <b className="flex items-center gap-1.5 text-[15.5px] font-bold text-dark">
