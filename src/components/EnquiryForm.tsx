@@ -141,15 +141,15 @@ export default function EnquiryForm({ onPath }: { onPath?: (p: "hire" | "job" | 
 
   const shown = more ? p.fields : p.fields.slice(0, p.primary);
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-[#efe6e8] bg-white p-7 shadow-[0_28px_70px_-28px_rgba(120,30,50,0.30)] lg:p-9">
-      <div className="grid grid-cols-3 gap-1 rounded-xl bg-[#f7f1f2] p-1.5" role="group" aria-label="Choose what you need">
+    <form onSubmit={submit} className="rounded-2xl border border-[#efe6e8] bg-white p-7 max-sm:p-4 shadow-[0_28px_70px_-28px_rgba(120,30,50,0.30)] lg:p-9">
+      <div className="grid grid-cols-3 gap-1 rounded-xl bg-[#f7f1f2] p-1.5 max-sm:p-1" role="group" aria-label="Choose what you need">
         {(["hire", "join", "job"] as Path[]).map((k) => (
           <button
             key={k}
             type="button"
             aria-pressed={path === k}
             onClick={() => { setPath(k); setStatus("idle"); setError(""); setMore(false); }}
-            className={`rounded-lg px-2 py-3 text-[15px] font-semibold transition-all ${path === k ? "bg-white text-accent shadow-sm" : "text-[#6b5b5f] hover:text-dark"}`}
+            className={`rounded-lg px-2 py-3 text-[15px] font-semibold transition-all max-sm:whitespace-nowrap max-sm:px-0.5 max-sm:py-2 max-sm:text-[clamp(11px,3.3vw,12.5px)] ${path === k ? "bg-white text-accent shadow-sm" : "text-[#6b5b5f] hover:text-dark"}`}
           >
             {PATHS[k].tab}
           </button>

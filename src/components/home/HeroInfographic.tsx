@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Agreement01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 
@@ -34,26 +33,7 @@ const IC = {
   caseFill: <svg {...sv}><path d="M9 8V6.6c0-.9.7-1.6 1.6-1.6h2.8c.9 0 1.6.7 1.6 1.6V8" fill="none" stroke="#fff" strokeWidth="1.8" /><rect x="3" y="8" width="18" height="12" rx="2.2" fill="#fff" /><path d="M3 13.4h18" stroke={RED} strokeWidth="1.4" /><rect x="10.3" y="12" width="3.4" height="3" rx=".6" fill={RED} /></svg>,
   group: <svg {...sv} fill={RED}><circle cx="9" cy="7.6" r="3.2" /><path d="M2.6 19c0-3.6 2.9-5.6 6.4-5.6s6.4 2 6.4 5.6z" /><circle cx="17" cy="9" r="2.5" /><path d="M16.4 13.2c3.2-.2 5.2 1.6 5.2 4.4v1.4h-4.4c0-2.2-.3-4.2-.8-5.8z" /></svg>,
   bars: <svg {...sv} fill="#fff"><rect x="3" y="13" width="4" height="8" rx="2" /><rect x="10" y="9" width="4" height="12" rx="2" /><rect x="17" y="11" width="4" height="10" rx="2" /><circle cx="5" cy="9" r="2" /><circle cx="12" cy="5" r="2" /><circle cx="19" cy="7" r="2" /></svg>,
-  spark: <svg {...sv} fill="#fff"><path d="M10.5 4c.8 4.6 3.9 7.7 8.5 8.5-4.6.8-7.7 3.9-8.5 8.5-.8-4.6-3.9-7.7-8.5-8.5C6.6 11.7 9.7 8.6 10.5 4z" /><path d="M19 2.5c.3 1.6 1 2.3 2.5 2.5-1.5.3-2.200.9-2.5 2.500-.3-1.600-1-2.200-2.500-2.500 1.500-.2 2.200-.9 2.500-2.500z" /></svg>,
 };
-
-function useCount(to: number, ms = 1600, delay = 500) {
-  const [v, setV] = useState(to);
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setV(0);
-    let raf = 0;
-    const t0 = performance.now() + delay;
-    const tick = (t: number) => {
-      const k = Math.max(0, Math.min((t - t0) / ms, 1));
-      setV(Math.round(to * (1 - Math.pow(1 - k, 3))));
-      if (k < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [to, ms, delay]);
-  return v;
-}
 
 const Card = ({ x, y, w, h, d = 0, children, className = "" }: { x: number; y: number; w: number; h: number; d?: number; children: React.ReactNode; className?: string }) => (
   <div style={{ ...pos(x, y, w, h), animationDelay: `${d}s` }} className={`hi-card ${className}`}>
@@ -75,7 +55,7 @@ const Dot = ({ x, y, r, children, d }: { x: number; y: number; r: number; childr
 );
 
 export default function HeroInfographic() {
-  const req = useCount(24, 1200, 700), sl = useCount(128, 1500, 900), pl = useCount(5426, 1900, 1000), tot = useCount(248, 1600, 900);
+  const req = 24, sl = 128, pl = 5426, tot = 248;
   // ring shares drawn like the original picture (about 35 / 27 / 25 / 13 percent)
   const seg = [["#ffffff", 30], ["#c8303d", 21], ["#e9707e", 24], ["#f6c9cf", 25]] as const;
   const sum = 100, R = 62, C = 2 * Math.PI * R;
@@ -232,13 +212,6 @@ export default function HeroInfographic() {
           <span style={{ width: "58%", height: "58%", display: "block" }}>{IC.bars}</span>
         </span>
         <span style={{ fontSize: px(16), fontWeight: 500 }}>Analytics</span>
-      </div>
-
-      {/* sparkle button, right edge */}
-      <div style={{ ...pos(776, 306, 38, 38), animationDelay: "0.7s" }} className="hi-card">
-        <div className="hi-float grid place-items-center" style={{ borderRadius: "999px", background: "linear-gradient(145deg,#f4a3ab,#e57f8b)" }}>
-          <span style={{ width: "56%", height: "56%", display: "block" }}>{IC.spark}</span>
-        </div>
       </div>
     </div>
   );

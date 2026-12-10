@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { FlashIcon, Rocket01Icon, UserMultiple02Icon } from "@hugeicons/core-free-icons";
 import { Domine } from "next/font/google";
 import Reveal from "@/components/Reveal";
 import Leaders from "@/components/about/Leaders";
@@ -26,9 +28,9 @@ const SOFTBG = "bg-white";
 const CARD = "card rounded-[20px] border border-[#3b252a]/[0.07] bg-white";
 
 const MISSION = [
-  { t: "Business excellence", d: "To deliver strategic, high-impact talent solutions that empower organizations to achieve sustainable growth, by combining deep market insights, trusted advisory, and a relentless focus on quality." },
-  { t: "Intelligent recruitment", d: "To revolutionize talent acquisition through an AI-first marketplace, connecting businesses, talent, and partners in real time for unmatched speed, precision, and quality in hiring." },
-  { t: "Human potential", d: "To enable and empower underrepresented talent, including women, the specially abled, and those impacted by bias or personal circumstances, through skills, opportunities, and pathways to lasting careers." },
+  { i: Rocket01Icon, t: "Business excellence", d: "To deliver strategic, high-impact talent solutions that empower organizations to achieve sustainable growth, by combining deep market insights, trusted advisory, and a relentless focus on quality." },
+  { i: FlashIcon, t: "Intelligent recruitment", d: "To revolutionize talent acquisition through an AI-first marketplace, connecting businesses, talent, and partners in real time for unmatched speed, precision, and quality in hiring." },
+  { i: UserMultiple02Icon, t: "Human potential", d: "To enable and empower underrepresented talent, including women, the specially abled, and those impacted by bias or personal circumstances, through skills, opportunities, and pathways to lasting careers." },
 ];
 
 const VALUES = [
@@ -98,14 +100,16 @@ export default function About() {
           <Reveal className="text-center">
             <p className={`${EYEBROW} mt-16`} style={{ color: RED }}>Our mission</p>
           </Reveal>
-          <div className="mt-8 grid gap-10 md:grid-cols-3 md:gap-12">
+          <div className="mt-8 grid gap-5 md:grid-cols-3 lg:gap-7">
             {MISSION.map((m, i) => (
-              <Reveal key={m.t} delay={i * 0.06} className="text-center">
-                <div className="flex items-baseline justify-center gap-3">
-                  <span style={{ ...hd, color: RED }} className="text-[20px] tracking-[0.12em]">0{i + 1}</span>
-                  <h3 style={hd} className="ttl text-[28px] font-medium">{m.t}</h3>
+              <Reveal key={m.t} delay={i * 0.06}>
+                <div className="pm-tile flex h-full gap-4 rounded-2xl p-5">
+                  <span className="pm-ico pm-ico-soft grid h-11 w-11 shrink-0 place-items-center rounded-xl"><HugeiconsIcon icon={m.i} size={21} strokeWidth={1.6} /></span>
+                  <div>
+                    <h3 className="text-[19px] font-semibold leading-snug">{m.t}</h3>
+                    <p className="mt-1.5 text-[16px] leading-[1.6] text-[#4a3a3d]">{m.d}</p>
+                  </div>
                 </div>
-                <p className="mt-3 text-[19px] leading-[1.65] lg:text-[20px]" style={{ color: SOFT }}>{m.d}</p>
               </Reveal>
             ))}
           </div>

@@ -179,6 +179,7 @@ h1, h2, h3, h4 { letter-spacing: -0.025em; color: #2f3236; }
 
 /* PREMIUM ACCENTS (same touches as the Solutions page): crimson gradient icons, gold numbers and ticks, rose and gold tinted tiles with a gold glow that moves card to card (set animation-delay inline), soft drifting glows. */
 .pm-ico { background: #b93743; color: #fff; box-shadow: 0 10px 22px -10px rgba(185,55,67,.6); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.pm-ico.pm-ico-soft { background: #fbe4e7; color: #b93743; box-shadow: none; }
 .pm-num { background: linear-gradient(180deg, #b93743, #b93743); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .pm-tick { background: linear-gradient(135deg, #b93743, #b93743); color: #fff; }
 .pm-tile { position: relative; overflow: hidden; background: radial-gradient(90% 70% at 0% 0%, rgba(185,55,67,.16) 0%, rgba(185,55,67,0) 60%), linear-gradient(160deg, #fff 0%, #fff 50%, #fcefef 100%); border: 1px solid rgba(185,55,67,.10); box-shadow: 0 1px 2px rgba(59,37,42,.04); transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease; }
@@ -192,3 +193,16 @@ h1, h2, h3, h4 { letter-spacing: -0.025em; color: #2f3236; }
 .pm-blob { position: absolute; border-radius: 9999px; filter: blur(80px); pointer-events: none; animation: pm-drift 16s ease-in-out infinite alternate; }
 @keyframes pm-drift { to { transform: translate(40px, 24px) scale(1.12); } }
 @media (prefers-reduced-motion: reduce) { .pm-blob { animation: none; } }
+
+/* Phones: smaller type across the site (desktop is untouched) */
+@media (max-width: 767px) {
+  :is(main, footer) .text-\[42px\] { font-size: 32px !important; }
+  :is(main, footer) .text-\[34px\] { font-size: 26px !important; }
+  :is(main, footer) .text-\[28px\] { font-size: 22px !important; }
+  :is(main, footer) .text-\[26px\] { font-size: 21px !important; }
+  :is(main, footer) .text-\[24px\] { font-size: 19px !important; }
+  :is(main, footer) .text-\[22px\] { font-size: 18px !important; }
+  :is(main, footer) :is(.text-\[21px\], .text-\[20px\]) { font-size: 17px !important; }
+  :is(main, footer) .text-\[19px\] { font-size: 15.5px !important; }
+  :is(main, footer) :is(.text-\[18px\], .text-\[17px\]) { font-size: 15px !important; }
+}

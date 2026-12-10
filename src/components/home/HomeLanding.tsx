@@ -150,15 +150,15 @@ export default function HomeLanding() {
           <motion.h1 initial={false} className="relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-[#b93743]/20 bg-white/75 px-4 py-2 text-[13px] font-semibold text-[#3b252a] lg:text-[14px]">
             <span aria-hidden className="h-2 w-2 rounded-full bg-[#b93743]" />IT and Non-IT Recruitment for Growing Teams
           </motion.h1>
-          <motion.p initial={false} className="mt-6 text-[42px] font-bold leading-[1.05] tracking-[-0.04em] text-[#3b252a] lg:text-[68px]">
+          <motion.p initial={false} className="mt-6 text-[42px] max-md:!text-[39px] font-bold leading-[1.05] tracking-[-0.04em] text-[#3b252a] lg:text-[68px]">
             Your next great hire <span style={{ whiteSpace: "nowrap", color: "#b93743" }}>starts here.</span>
           </motion.p>
-          <motion.p initial={false} className="mt-6 max-w-[620px] text-[17px] leading-[1.6] text-[#4a3a3d] lg:text-[19px]">
+          <motion.p initial={false} className="mt-6 max-w-[620px] text-[17px] max-md:!text-[17px] leading-[1.6] text-[#4a3a3d] lg:text-[19px]">
             We help startups and enterprises across India hire for IT, non-IT, leadership and volume roles, with recruiters who know your industry.
           </motion.p>
-          <motion.div initial={false} className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-            <Link href="/contact" className="rounded-lg bg-[#b93743] px-14 py-2 text-[16px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#9c2d39]">Start Hiring</Link>
-            <Link href="/contact?for=join" className="rounded-lg border border-[#b93743] bg-transparent px-14 py-2 text-[16px] font-semibold text-[#b93743] transition hover:-translate-y-0.5 hover:bg-white">Join Us</Link>
+          <motion.div initial={false} className="mt-8 flex flex-wrap justify-center gap-3 max-sm:w-full max-sm:flex-nowrap lg:justify-start">
+            <Link href="/contact" className="rounded-lg bg-[#b93743] px-14 py-2 text-[16px] font-semibold text-white max-sm:flex-1 max-sm:whitespace-nowrap max-sm:px-2 max-sm:py-2.5 max-sm:text-center transition hover:-translate-y-0.5 hover:bg-[#9c2d39]">Start Hiring</Link>
+            <Link href="/contact?for=join" className="rounded-lg border border-[#b93743] bg-transparent px-14 py-2 text-[16px] font-semibold text-[#b93743] max-sm:flex-1 max-sm:whitespace-nowrap max-sm:px-2 max-sm:py-2.5 max-sm:text-center transition hover:-translate-y-0.5 hover:bg-white">Join Us</Link>
           </motion.div>
           </div>
           <div className="relative ml-auto aspect-[816/673] w-full max-w-full lg:w-[calc(clamp(380px,calc(100svh-260px),660px)*816/673)]"><HeroInfographic /></div>
@@ -207,7 +207,7 @@ export default function HomeLanding() {
                 <p className="hm-ind-label mt-3 text-center text-[14px] font-semibold text-[#3b252a]">{x.n}</p>
               </motion.div>
             ))}
-            <button type="button" aria-expanded={allInd} onMouseEnter={() => canHover() && setAllInd(true)} onClick={() => setAllInd((v) => !v)} className="flex items-center justify-center gap-1.5 self-start pt-[22px] text-[#3b252a]">
+            <button type="button" aria-expanded={allInd} onMouseEnter={() => canHover() && setAllInd(true)} onClick={() => setAllInd((v) => !v)} className={`flex items-center justify-center gap-1.5 self-start pt-[22px] text-[#3b252a] ${allInd ? "max-lg:hidden" : ""}`}>
               <span className="text-[22px] font-semibold">+ <span className="max-lg:hidden">{INDUSTRIES.length - FEATURED.length}</span><span className="lg:hidden">{INDUSTRIES.length - FEATURED.length - 1}</span></span><span className="text-[13px] text-[#6b5a5d]">more</span>
             </button>
             {allInd && INDUSTRIES.filter((x) => !FEATURED.includes(x.n)).map((x, k) => (
@@ -219,7 +219,7 @@ export default function HomeLanding() {
               </motion.div>
             ))}
             {allInd && (
-              <button type="button" onClick={() => setAllInd(false)} className="col-span-full mt-2 justify-self-center rounded-full border border-[#efe6e8] px-6 py-2.5 text-[14px] font-semibold text-[#b93743] lg:hidden">Show less</button>
+              <button type="button" onClick={() => setAllInd(false)} className="mt-[17px] self-start justify-self-center whitespace-nowrap rounded-full border border-[#efe6e8] px-4 py-2 text-[13px] font-semibold text-[#b93743] lg:hidden">Show less</button>
             )}
           </div>
           </div>

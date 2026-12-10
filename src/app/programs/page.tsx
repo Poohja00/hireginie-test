@@ -40,8 +40,8 @@ export default function Programs() {
           <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {DETAILS.map((d, idx) => (
               <Reveal key={d.t} delay={idx * 0.05}>
-                <div className="pm-tile pm-glow flex h-full gap-4 rounded-2xl p-5">
-                  <span className="pm-ico grid h-11 w-11 shrink-0 place-items-center rounded-xl"><HugeiconsIcon icon={d.i} size={21} strokeWidth={1.6} /></span>
+                <div className="pm-tile flex h-full gap-4 rounded-2xl p-5">
+                  <span className="pm-ico pm-ico-soft grid h-11 w-11 shrink-0 place-items-center rounded-xl"><HugeiconsIcon icon={d.i} size={21} strokeWidth={1.6} /></span>
                   <div>
                     <h3 className="text-[17px] font-semibold leading-snug">{d.t}</h3>
                     <p className="mt-1 text-[14px] leading-[21px] text-[#4a3a3d]">{d.d}</p>

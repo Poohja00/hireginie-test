@@ -135,7 +135,7 @@ export default function Solutions() {
       {/* Hero: quiet, centred, generous whitespace */}
 
       {/* Solutions explorer */}
-      <Verticals hero className="pb-12 pt-[96px] lg:pb-[64px] lg:pt-[120px]" />
+      <Verticals hero className="pb-12 pt-8 md:pt-[96px] lg:pb-[64px] lg:pt-[120px]" />
 
       <section id="solutions" className={`svc border-t ${LINE} bg-white ${SEC_LG}`}>
         <div className="pw">
