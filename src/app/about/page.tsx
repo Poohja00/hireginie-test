@@ -3,7 +3,6 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { FlashIcon, Rocket01Icon, UserMultiple02Icon } from "@hugeicons/core-free-icons";
 import { Domine } from "next/font/google";
 import Reveal from "@/components/Reveal";
-import Leaders from "@/components/about/Leaders";
 import LogoMarquee from "@/components/LogoMarquee";
 import WarmHero from "@/components/about/WarmHero";
 
@@ -115,15 +114,6 @@ export default function About() {
           </div>
         </div>
       </section>
-
-      {/* Leaders */}
-      <Leaders
-        hd={hd}
-                className={`${SOFTBG} ${SEC}`}
-        title={<>They returned to their careers. <span className="kw">Then built pathways for others.</span></>}
-        sub=""
-        footer={null}
-      />
 
       {/* Values */}
       <section className={`relative overflow-hidden ${SOFTBG} ${SEC}`}>
