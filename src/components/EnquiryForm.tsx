@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabase";
 // contact_messages; every other answer is written into "message" so it reads easily in Supabase.
 // CVs go to the private "cvs" storage bucket. Database setup: supabase-setup.sql.
 
-type Field = { name: string; label: string; type?: "email" | "tel" | "area" | "select"; need?: boolean; options?: string[] };
+type Field = { name: string; label: string; type?: "email" | "tel" | "area" | "select" | "multi"; need?: boolean; wide?: boolean; options?: string[] };
 
 const NAME: Field = { name: "name", label: "Your name", need: true };
 const PHONE: Field = { name: "phone", label: "Phone", type: "tel", need: true };
@@ -21,6 +21,7 @@ const PATHS = {
     button: "Send my requirement",
     done: "Thank you. We have your requirement, and our team will contact you.",
     cv: false,
+    cvOptional: false,
     fields: [
       NAME,
       { ...EMAIL, label: "Work email" },
@@ -40,6 +41,7 @@ const PATHS = {
     button: "Share my details",
     done: "Thank you. We have your details, and someone from our team will contact you about partnering.",
     cv: true,
+    cvOptional: false,
     fields: [
       NAME,
       EMAIL,
@@ -53,21 +55,25 @@ const PATHS = {
   },
   join: {
     tab: "Join Hireginie",
-    primary: 4,
+    primary: 12,
     hint: "Want to work with us? Tell us a little about you.",
     button: "Apply to Hireginie",
     done: "We have received your application. If there is a fit, someone from our team will contact you personally.",
     cv: true,
+    cvOptional: true,
     fields: [
       NAME,
       EMAIL,
-      PHONE,
+      { ...PHONE, label: "Contact number" },
+      { name: "city", label: "City/Town", need: true },
       { name: "looking_for", label: "Choose a mode", type: "select", need: true, options: ["Beyond Bias Program", "Accelerator Program", "Freelance recruiter"] },
-      { name: "current", label: "Current role" },
-      { name: "experience", label: "Years of experience" },
-      { name: "city", label: "Preferred city" },
-      { name: "linkedin", label: "LinkedIn link" },
-      { name: "why", label: "Why Hireginie?", type: "area" },
+      { name: "qualification", label: "Highest qualification", type: "select", need: true, options: ["MBA", "B.Tech/BE", "Other Graduate"] },
+      { name: "institute", label: "Institute/University", need: true },
+      { name: "passing_year", label: "Year of passing", need: true },
+      { name: "english", label: "Proficiency in English", type: "select", need: true, options: ["Learner (Read, Write & Speak)", "Intermediate (Read, Write & Speak)", "Proficient (Read, Write & Speak)"] },
+      { name: "languages", label: "Any other language you can speak fluently? (select all that apply)", type: "multi", need: true, options: ["Tamil", "Telugu", "Kannada", "Marathi", "Bangla", "Hindi", "Malayalam", "Punjabi", "Other"] },
+      { name: "device", label: "Do you have a PC/laptop with high speed broadband for work from home?", type: "select", need: true, wide: true, options: ["Yes", "No, but I will arrange before starting the internship."] },
+      { name: "eligible", label: "I am aware this is a full-time remote internship in HR/Recruitment only, and I am not a full-time student or working anywhere in any capacity", type: "select", need: true, wide: true, options: ["Yes I confirm", "No I am not eligible."] },
     ] as Field[],
   },
 };
@@ -111,22 +117,25 @@ export default function EnquiryForm({ onPath }: { onPath?: (p: "hire" | "job" | 
     if (text("website")) { form.reset(); return setStatus("sent"); }
 
     const cv = data.get("cv") as File | null;
+    const needLangs = p.fields.find((f) => f.type === "multi" && f.need);
+    if (needLangs && !data.getAll(needLangs.name).length) return fail("Please select at least one language.");
     if (p.cv) {
-      if (!cv?.size) return fail("Please attach your CV.");
-      if (!/\.(pdf|docx?)$/i.test(cv.name)) return fail("Please attach a PDF or Word file.");
-      if (cv.size > MAX_CV) return fail("Your CV must be 5 MB or smaller.");
+      if (!cv?.size && !p.cvOptional) return fail("Please attach your CV.");
+      if (cv?.size && !/\.(pdf|docx?)$/i.test(cv.name)) return fail("Please attach a PDF or Word file.");
+      if (cv && cv.size > MAX_CV) return fail("Your CV must be 5 MB or smaller.");
     }
     if (!supabase) return fail(generic);
     setStatus("sending");
 
     let cv_path: string | null = null;
-    if (p.cv && cv) {
+    if (p.cv && cv?.size) {
       cv_path = `${path}/${crypto.randomUUID()}${cv.name.slice(cv.name.lastIndexOf(".")).toLowerCase()}`;
       const up = await supabase.storage.from("cvs").upload(cv_path, cv);
       if (up.error) return fail(generic);
     }
 
-    const extra = p.fields.filter((f) => !COLUMNS.includes(f.name) && text(f.name)).map((f) => `${f.label}: ${text(f.name)}`);
+    const value = (f: Field) => (f.type === "multi" ? data.getAll(f.name).join(", ") : text(f.name));
+    const extra = p.fields.filter((f) => !COLUMNS.includes(f.name) && value(f)).map((f) => `${f.label}: ${value(f)}`);
     const row = {
       enquiry_type: path,
       cv_path,
@@ -170,14 +179,29 @@ export default function EnquiryForm({ onPath }: { onPath?: (p: "hire" | "job" | 
           <p className="mb-5 mt-5 text-[16px] text-[#6b5b5f]">{p.hint}</p>
           <div className="grid gap-3.5 sm:grid-cols-2">
             {shown.map((f, i) =>
-              f.type === "area" ? (
+              f.type === "multi" ? (
+                <fieldset key={f.name} className="sm:col-span-2">
+                  <legend className="mb-2 text-[14px] text-[#6b5b5f]">{f.label}</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {f.options!.map((o) => (
+                      <label key={o} className="cursor-pointer rounded-full border border-[#e7dfe1] px-3.5 py-1.5 text-[14px] text-dark has-[:checked]:border-accent has-[:checked]:bg-[#fff1f3] has-[:checked]:text-accent">
+                        <input type="checkbox" name={f.name} value={o} className="sr-only" />
+                        {o}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              ) : f.type === "area" ? (
                 <textarea key={f.name} name={f.name} rows={4} maxLength={2000} placeholder={f.label} aria-label={f.label} className={`${field} resize-none sm:col-span-2`} />
               ) : f.type === "select" ? (
-                <select key={f.name} name={f.name} aria-label={f.label} required={f.need} defaultValue={f.name === "looking_for" ? role : ""} className={`${field} [&:has(option[value='']:checked)]:text-[#8a7a7e] [&>option]:text-dark ${f.name === "looking_for" ? "sm:col-span-2" : ""}`}>
-                  <option value="">{f.label}</option>
+                <div key={f.name} className={f.wide || f.name === "looking_for" ? "sm:col-span-2" : ""}>
+                {f.wide && <p className="mb-2 text-[14px] leading-snug text-[#6b5b5f]">{f.label}</p>}
+                <select name={f.name} aria-label={f.label} required={f.need} defaultValue={f.name === "looking_for" ? role : ""} className={`${field} [&:has(option[value='']:checked)]:text-[#8a7a7e] [&>option]:text-dark`}>
+                  <option value="">{f.wide ? "Select" : f.label}</option>
                   {f.options!.map((o) => <option key={o}>{o}</option>)}
                   {f.name === "looking_for" && role && !f.options!.includes(role) && <option>{role}</option>}
                 </select>
+                </div>
               ) : (
                 <input key={f.name} name={f.name} defaultValue={f.name === "looking_for" ? role : undefined} type={f.type ?? "text"} required={f.need} maxLength={f.type === "tel" ? 40 : 200} placeholder={f.label} aria-label={f.label} className={`${field} ${f.name === "looking_for" || (p.primary === 5 && i === 4) ? "sm:col-span-2" : ""}`} />
               ),
@@ -192,8 +216,8 @@ export default function EnquiryForm({ onPath }: { onPath?: (p: "hire" | "job" | 
 
           {p.cv && (
             <label className="mt-4 block rounded-xl border border-dashed border-[#e3c4ca] bg-[#fffafa] px-4 py-3 text-[14px] text-[#6b5b5f]">
-              Upload your CV (PDF or Word, up to 5 MB)
-              <input name="cv" type="file" required accept=".pdf,.doc,.docx" className="mt-2 block w-full text-[13px] text-dark file:mr-3 file:rounded-full file:border-0 file:bg-accent file:px-4 file:py-1.5 file:font-semibold file:text-white" />
+              Upload your CV{p.cvOptional ? " (optional)" : ""} (PDF or Word, up to 5 MB)
+              <input name="cv" type="file" required={!p.cvOptional} accept=".pdf,.doc,.docx" className="mt-2 block w-full text-[13px] text-dark file:mr-3 file:rounded-full file:border-0 file:bg-accent file:px-4 file:py-1.5 file:font-semibold file:text-white" />
             </label>
           )}
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />

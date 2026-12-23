@@ -41,16 +41,16 @@ export default function SolutionExplorer({ hd }: { hd: React.CSSProperties }) {
   return (
     <div className="grid gap-4 md:grid-cols-2">
       {SOLUTIONS.map((x) => (
-        <Link key={x.id} id={x.id} href="/contact" className="svc group flex items-center gap-4 rounded-xl border border-[#efe6e8] bg-white p-5 transition hover:-translate-y-1 hover:border-[#e8c7cc]">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#fff1f3] text-[#b93743]"><HugeiconsIcon icon={x.icon} size={24} strokeWidth={1.6} /></span>
+        <Link key={x.id} id={x.id} href="/contact" className="svc group flex items-center gap-4 rounded-xl border border-[#efe6e8] bg-white p-4 transition hover:-translate-y-1 hover:border-[#e8c7cc]">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#fff1f3] text-[#b93743]"><HugeiconsIcon icon={x.icon} size={20} strokeWidth={1.6} /></span>
           <div>
-            <h3 style={hd} className="text-[19px] font-medium leading-snug text-[#3b252a]">{x.t}</h3>
-            <p className="mt-1 text-[15px] leading-snug" style={{ color: SOFT }}>{x.tag}</p>
+            <h3 className="text-[16px] font-normal leading-snug text-[#3b252a]">{x.t}</h3>
+            <p className="mt-1 text-[13px] leading-snug" style={{ color: SOFT }}>{x.tag}</p>
           </div>
         </Link>
       ))}
-      <Link href="/contact" className="group flex items-center justify-between gap-4 rounded-xl bg-[#b93743] p-5 text-white transition hover:-translate-y-1 hover:bg-[#9c2d39]">
-        <h3 style={{ ...hd, color: "#fff" }} className="!text-white text-[19px] font-medium leading-snug">Not sure which fits? Tell us the goal and we will suggest an approach</h3>
+      <Link href="/contact" className="group flex items-center justify-between gap-4 rounded-xl bg-[#b93743] p-4 text-white transition hover:-translate-y-1 hover:bg-[#9c2d39]">
+        <h3 style={{ color: "#fff" }} className="!text-white text-[16px] font-normal leading-snug">Not sure which fits? Tell us the goal and we will suggest an approach</h3>
         <span className="!text-white text-[22px]">&rarr;</span>
       </Link>
     </div>

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Verticals from "@/components/Verticals";
 import { Domine } from "next/font/google";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -38,6 +37,12 @@ const NEEDS = [
   { t: "a whole team", h: "#volume-hiring" },
   { t: "payroll support", h: "#employer-of-record" },
   { t: "a reference check", h: "#reference-checks" },
+];
+
+const HERO_CARDS = [
+  { t: "Strategic talent search", d: "Finding and engaging the right people for the roles that matter most to your business." },
+  { t: "Hiring advisory", d: "Guidance on the role, the talent available and the best approach to hiring for it." },
+  { t: "Recruitment solutions", d: "High-impact recruitment support, shaped around what your organization needs." },
 ];
 
 const STEPS = [
@@ -102,6 +107,7 @@ export default function Solutions() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <style>{`
         .ttl{letter-spacing:-.02em}
+        .kwb{font-family:${domine.style.fontFamily} !important;font-style:normal;color:#4D6D8A;font-weight:400}
         .kw{font-family:${domine.style.fontFamily} !important;font-style:italic;color:#b93743;font-weight:400}
         .eb{display:inline-flex;align-items:center;gap:12px;color:${RED}}
                 .svc{scroll-margin-top:110px}
@@ -134,17 +140,45 @@ export default function Solutions() {
 
       {/* Hero: quiet, centred, generous whitespace */}
 
-      {/* Solutions explorer */}
-      <Verticals hero className="pb-12 pt-8 md:pt-[96px] lg:pb-[64px] lg:pt-[120px]" />
+      {/* Hero */}
+      <section className="pb-6 pt-10 md:pt-[72px] lg:pt-[96px]">
+        <div className="pw text-center">
+          <Reveal>
+            <h1 className="mx-auto max-w-[1000px] text-[36px] font-bold leading-[1.1] tracking-[-0.02em] !text-[#555] lg:text-[56px]">Hire people who stay &amp; grow.</h1>
+            <p className="mx-auto mt-5 max-w-[680px] text-[17px] leading-[1.6] text-[#555] lg:text-[20px]">Anyone can send you resumes. We find the people who fit your role, your team and your next stage of growth.</p>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-[16px] font-medium">
+              <a href="#talent-search-advisory" className="text-[#b93743] hover:underline">Talent Search &amp; Advisory &rarr;</a>
+              <a href="#hireginie-ai" className="text-[#555] hover:underline">Hireginie.ai &rarr;</a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
-      <section id="solutions" className={`svc border-t ${LINE} bg-white ${SEC_LG}`}>
+      {/* Talent Search & Advisory */}
+      <section id="talent-search-advisory" className="svc pb-10 pt-12 lg:pb-[56px] lg:pt-[72px]">
         <div className="pw">
           <Reveal>
-            <div className="mb-12 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-              <div>
-                <p className={EYEBROW}>Seven solutions</p>
-                <h2 style={hd} className={`${H2} mt-4`}>Different hiring needs. <span className="kw">Dedicated solutions.</span></h2>
-              </div>
+            <h2 style={hd} className="mx-auto max-w-[900px] text-center text-[28px] font-medium leading-[1.15] text-[#3b252a] lg:text-[40px]">Talent Search &amp; Advisory</h2>
+            <p className="mx-auto mt-4 max-w-[640px] text-center text-[16px] leading-[1.6] text-[#555] lg:text-[19px]">Strategic search and high-impact recruitment that drives growth, innovation and long-term success.</p>
+          </Reveal>
+          <div className="mt-10 grid gap-4 md:grid-cols-3 lg:gap-8">
+            {HERO_CARDS.map((c, i) => (
+              <Reveal key={c.t} delay={i * 0.06} className="h-full">
+                <div className="h-full rounded-t-2xl border-t-2 border-[#b93743]/70 bg-[#fdfcfc] p-6 shadow-[0_18px_30px_-26px_rgba(59,37,42,0.25)]">
+                  <h3 style={hd} className="text-[20px] font-medium leading-snug text-[#3b252a] lg:text-[22px]">{c.t}</h3>
+                  <p className="mt-4 text-[16px] leading-[1.6] text-[#555] lg:text-[17px]">{c.d}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="solutions" className={`svc bg-white ${SEC}`}>
+        <div className="pw">
+          <Reveal>
+            <div className="mb-12 flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+              <h2 className={H2}>Different hiring needs. <span className="kwb">Dedicated solutions.</span></h2>
               <p className="max-w-[400px] text-[16px] leading-[1.75]" style={{ color: SOFT }}>We understand your business before we search for your people. Reach out and we will walk you through the rest.</p>
             </div>
           </Reveal>
@@ -152,28 +186,21 @@ export default function Solutions() {
         </div>
       </section>
 
-      {/* Industries: centred heading, full-width 5 x 2 grid of small cards */}
+      {/* The other two businesses */}
       <section className={SEC}>
         <div className="pw">
-          <Reveal>
-            <div className="mx-auto max-w-[760px] text-center">
-              <p className={EYEBROW}>Industries we hire for</p>
-              <h2 style={hd} className={`${H2} mt-4`}>Every industry is different. <span className="kw">We hire accordingly.</span></h2>
-              <p className="mx-auto mt-4 max-w-[520px] text-[16px] leading-[1.7]" style={{ color: SOFT }}>Recruiters who know the language, the talent pools and the pace of your sector.</p>
+          <div className="grid gap-4 md:grid-cols-2 lg:gap-8">
+            <div id="hireginie-ai" className="svc rounded-2xl bg-gradient-to-b from-white to-[#fff6f7] p-7 text-center lg:p-10">
+              <span className="inline-block rounded-lg border border-[#b93743]/40 px-4 py-1.5 text-[13px] font-semibold text-[#b93743]">Coming Soon</span>
+              <h2 style={hd} className="mt-5 text-[26px] font-medium text-[#3b252a] lg:text-[32px]">Hireginie.ai</h2>
+              <p className="mx-auto mt-3 max-w-[460px] text-[16px] leading-[1.65] text-[#555]">Our AI First Talent Marketplace. An AI-powered platform that brings businesses, talent and partners together for faster hiring and seamless collaboration.</p>
             </div>
-          </Reveal>
-          <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-3">
-            {INDUSTRIES.map((x, i) => (
-              <Reveal key={x.t} delay={i * 0.03}>
-                <div className="h-full rounded-xl border border-[#efe6e8] bg-white p-4">
-                  <div className="flex items-center gap-3">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#fff1f3] text-[#b93743]"><HugeiconsIcon icon={x.icon} size={22} strokeWidth={1.6} /></span>
-                    <h3 className="text-[16px] font-medium leading-tight text-[#3b252a]">{x.t}</h3>
-                  </div>
-                  <p className="mt-2.5 text-[14px] leading-snug" style={{ color: SOFT }}>{x.d}</p>
-                </div>
-              </Reveal>
-            ))}
+            <div className="rounded-2xl bg-gradient-to-b from-white to-[#fff6f7] p-7 text-center lg:p-10">
+              <span className="inline-block rounded-lg border border-[#4D6D8A]/40 px-4 py-1.5 text-[13px] font-semibold text-[#4D6D8A]">Programs</span>
+              <h2 style={hd} className="mt-5 text-[26px] font-medium text-[#3b252a] lg:text-[32px]">Recruiter Academy</h2>
+              <p className="mx-auto mt-3 max-w-[460px] text-[16px] leading-[1.65] text-[#555]">Empowering underrepresented talent, including women and the specially abled, to build recruitment careers.</p>
+              <Link href="/programs" className="mt-4 inline-block text-[15px] font-medium text-[#b93743] hover:underline">Explore programs &rarr;</Link>
+            </div>
           </div>
         </div>
       </section>
@@ -183,7 +210,7 @@ export default function Solutions() {
         <div className="pw">
           <div className="mx-auto max-w-[860px] text-center">
             <p className={EYEBROW}>Trusted across industries</p>
-            <h2 style={hd} className={`${H2} mt-4`}>Great partnerships are built <span className="kw">on shared success.</span></h2>
+            <h2 className={`${H2} mt-4`}>Great partnerships are built <span className="kw">on shared success.</span></h2>
           </div>
           <div className="mt-8"><LogoMarquee /></div>
         </div>
