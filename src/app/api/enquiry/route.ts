@@ -18,7 +18,7 @@ const transport = () =>
   });
 
 async function send(mail: { to: string; replyTo: string; subject: string; html: string }) {
-  try { await transport().sendMail({ from: FROM, ...mail }); return true; } catch { return false; }
+  try { await transport().sendMail({ from: FROM, ...mail }); return true; } catch (e) { console.error("enquiry mail failed:", (e as Error).message); return false; }
 }
 
 export async function POST(req: Request) {
