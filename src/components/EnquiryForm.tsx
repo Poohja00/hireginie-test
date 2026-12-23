@@ -135,6 +135,12 @@ export default function EnquiryForm({ onPath }: { onPath?: (p: "hire" | "job" | 
     };
     const { error: saveError } = await supabase.from("contact_messages").insert(row);
     if (saveError) return fail(generic); // what they typed stays on screen
+    // team alert + auto-reply; the enquiry is already saved, so a mail failure is ignored
+    fetch("/api/enquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type: p.tab, ...Object.fromEntries(["name", "email", "phone", "company"].map((k) => [k, text(k)])), message: row.message }),
+    }).catch(() => {});
     form.reset();
     setStatus("sent");
   }
