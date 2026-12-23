@@ -54,7 +54,7 @@ export default function Blogs() {
                     <div className="aspect-video" style={{ background: "radial-gradient(60% 70% at 85% 15%,rgba(185,55,67,.55) 0%,rgba(185,55,67,0) 60%),linear-gradient(135deg,#fcd9df,#fdf1f0)" }} />
                   )}
                   <div className="p-6 max-sm:p-5">
-                    <span className="text-[11px] font-semibold uppercase tracking-wide text-accent">{p.tag ?? "Insights"}</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-wide text-[#4D6D8A]">{p.tag ?? "Insights"}</span>
                     <h3 className="mb-2 mt-3 text-[17px] font-normal leading-[1.45]">{p.title}</h3>
                     <p className="text-muted text-[13px] leading-[1.6]">{p.excerpt}</p>
                     <p className="text-muted mt-4 text-[12px]">

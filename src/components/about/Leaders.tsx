@@ -29,7 +29,7 @@ export default function Leaders({ hd, eyebrow, className = "pb-24 pt-14 lg:pb-[1
   return (
     <section id="team" className={className}>
       <div className="pw">
-        {eyebrow && <p className="mb-3 text-center text-[15px] font-semibold uppercase tracking-[0.18em] text-[#b93743]">{eyebrow}</p>}
+        {eyebrow && <p className="mb-3 text-center text-[15px] font-semibold uppercase tracking-[0.18em] text-[#4D6D8A]">{eyebrow}</p>}
         <h2 style={hd} className={`mx-auto max-w-[1300px] text-center font-medium text-[34px] leading-[1.15] lg:text-[50px]`}>{title}</h2>
         <p className="mx-auto mt-[22px] max-w-[680px] text-center text-[17px] text-[#333] lg:text-[19px] lg:leading-[30px]">
           {sub}

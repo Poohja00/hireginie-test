@@ -76,7 +76,7 @@ export default function TeamMeeting({ hd, title = "A team of 80+, working as one
   return (
     <section className={className}>
       <div className="pw">
-        {eyebrow && <p className="mb-3 text-center font-mono text-[12px] uppercase tracking-[0.16em] text-[#b93743]">{eyebrow}</p>}
+        {eyebrow && <p className="mb-3 text-center font-mono text-[12px] uppercase tracking-[0.16em] text-[#4D6D8A]">{eyebrow}</p>}
         <h2 style={hd} className={`text-center font-semibold ${eyebrow ? "text-[30px] leading-[40px] lg:text-[42px] lg:leading-[54px]" : "text-[28px] leading-[44px] lg:text-[34px]"}`}>
           {title}
         </h2>

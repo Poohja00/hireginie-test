@@ -70,7 +70,7 @@ export default function HomeFooter() {
         <div className="hm-foot-cols grid grid-cols-2 gap-8 sm:grid-cols-4">
           {COLS.map((c) => (
             <div key={c.h}>
-              <h4 className="text-[17px] font-medium">{c.h}</h4>
+              <h4 className="text-[17px] font-medium !text-[#4D6D8A]">{c.h}</h4>
               <ul className="mt-4 space-y-2 text-[14px] text-[#222]">
                 {c.items.map((i) => (
                   <li key={i.t}>{i.href.includes("#") ? <a href={i.href} className={LINK}>{i.t}</a> : <Link href={i.href} className={LINK}>{i.t}</Link>}</li>

@@ -29,7 +29,7 @@ export default function Contact() {
         <div className={`${wrap} relative z-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14`}>
           {/* Left: a clear promise, then proof */}
           <Reveal className="max-sm:text-center">
-            <p className="lg:pt-10 text-[15.5px] font-semibold uppercase tracking-[0.16em] text-accent">{c.eyebrow}</p>
+            <p className="lg:pt-10 text-[15.5px] font-semibold uppercase tracking-[0.16em] text-[#4D6D8A]">{c.eyebrow}</p>
             <h1 className="mt-3 text-[42px] font-semibold leading-[1.08] tracking-[-0.03em] text-dark lg:text-[68px]">
               {c.a}<br />
               <span className="text-accent">{c.b}</span>

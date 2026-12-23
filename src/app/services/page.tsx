@@ -9,6 +9,7 @@ import {
 import Reveal from "@/components/Reveal";
 import LogoMarquee from "@/components/LogoMarquee";
 import SolutionExplorer from "@/components/services/SolutionExplorer";
+import HireginieAI from "@/components/services/HireginieAI";
 
 // Local preview only. Solutions rebuilt with its own look (explorer, maroon process band, editorial rows). Live /services is untouched.
 export const metadata = {
@@ -109,7 +110,7 @@ export default function Solutions() {
         .ttl{letter-spacing:-.02em}
         .kwb{font-family:${domine.style.fontFamily} !important;font-style:normal;color:#4D6D8A;font-weight:400}
         .kw{font-family:${domine.style.fontFamily} !important;font-style:italic;color:#b93743;font-weight:400}
-        .eb{display:inline-flex;align-items:center;gap:12px;color:${RED}}
+        .eb{display:inline-flex;align-items:center;gap:12px;color:#4D6D8A}
                 .svc{scroll-margin-top:110px}
         .sv-in{opacity:0;transform:translateY(14px);animation:sv-in .9s cubic-bezier(.2,.7,.2,1) forwards}
         @keyframes sv-in{to{opacity:1;transform:none}}
@@ -186,21 +187,16 @@ export default function Solutions() {
         </div>
       </section>
 
-      {/* The other two businesses */}
+      <HireginieAI serif={domine.style.fontFamily} />
+
+      {/* Recruiter Academy */}
       <section className={SEC}>
         <div className="pw">
-          <div className="grid gap-4 md:grid-cols-2 lg:gap-8">
-            <div id="hireginie-ai" className="svc rounded-2xl bg-gradient-to-b from-white to-[#fff6f7] p-7 text-center lg:p-10">
-              <span className="inline-block rounded-lg border border-[#b93743]/40 px-4 py-1.5 text-[13px] font-semibold text-[#b93743]">Coming Soon</span>
-              <h2 style={hd} className="mt-5 text-[26px] font-medium text-[#3b252a] lg:text-[32px]">Hireginie.ai</h2>
-              <p className="mx-auto mt-3 max-w-[460px] text-[16px] leading-[1.65] text-[#555]">Our AI First Talent Marketplace. An AI-powered platform that brings businesses, talent and partners together for faster hiring and seamless collaboration.</p>
-            </div>
-            <div className="rounded-2xl bg-gradient-to-b from-white to-[#fff6f7] p-7 text-center lg:p-10">
-              <span className="inline-block rounded-lg border border-[#4D6D8A]/40 px-4 py-1.5 text-[13px] font-semibold text-[#4D6D8A]">Programs</span>
-              <h2 style={hd} className="mt-5 text-[26px] font-medium text-[#3b252a] lg:text-[32px]">Recruiter Academy</h2>
-              <p className="mx-auto mt-3 max-w-[460px] text-[16px] leading-[1.65] text-[#555]">Empowering underrepresented talent, including women and the specially abled, to build recruitment careers.</p>
-              <Link href="/programs" className="mt-4 inline-block text-[15px] font-medium text-[#b93743] hover:underline">Explore programs &rarr;</Link>
-            </div>
+          <div className="rounded-2xl bg-gradient-to-b from-white to-[#fff6f7] p-7 text-center lg:p-10">
+            <span className="inline-block rounded-lg border border-[#4D6D8A]/40 px-4 py-1.5 text-[13px] font-semibold text-[#4D6D8A]">Programs</span>
+            <h2 style={hd} className="mt-5 text-[26px] font-medium text-[#3b252a] lg:text-[32px]">Recruiter Academy</h2>
+            <p className="mx-auto mt-3 max-w-[560px] text-[16px] leading-[1.65] text-[#555]">Empowering underrepresented talent, including women and the specially abled, to build recruitment careers.</p>
+            <Link href="/programs" className="mt-4 inline-block text-[15px] font-medium text-[#b93743] hover:underline">Explore programs &rarr;</Link>
           </div>
         </div>
       </section>

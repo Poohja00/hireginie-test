@@ -8,7 +8,7 @@ export default function PostBody({ post, backHref = "/blogs", more = [] }: { pos
     <SitePage crumb="Insights">
     <article className="max-w-[760px] mx-auto px-6 pt-14">
       <Link href={backHref} className="inline-flex items-center gap-1.5 text-accent font-semibold text-sm">← Back to Blogs</Link>
-      <span className="block mt-5 text-xs font-semibold text-accent uppercase tracking-wide">{post.tag ?? "Insights"}</span>
+      <span className="block mt-5 text-xs font-semibold text-[#4D6D8A] uppercase tracking-wide">{post.tag ?? "Insights"}</span>
       <h1 className="text-[clamp(30px,3.6vw,44px)] font-semibold leading-tight mt-3 mb-4">{post.title || "Untitled Post"}</h1>
       <p className="text-muted text-sm mb-7">
         By {post.author ?? "Hireginie Team"}
@@ -22,7 +22,7 @@ export default function PostBody({ post, backHref = "/blogs", more = [] }: { pos
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             {more.map((m) => (
               <Link key={m.slug} href={`/blogs/${m.slug}`} className="pm-tile block rounded-2xl p-6">
-                <span className="text-xs font-semibold uppercase tracking-wide text-accent">{m.tag ?? "Insights"} · {readTime(m.content)}</span>
+                <span className="text-xs font-semibold uppercase tracking-wide text-[#4D6D8A]">{m.tag ?? "Insights"} · {readTime(m.content)}</span>
                 <h3 className="mt-2 text-[18px] font-semibold leading-snug">{m.title}</h3>
                 <p className="mt-2 text-sm text-muted">{m.excerpt}</p>
               </Link>

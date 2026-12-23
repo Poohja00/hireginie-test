@@ -180,7 +180,7 @@ h1, h2, h3, h4 { letter-spacing: -0.025em; color: #2f3236; }
 /* PREMIUM ACCENTS (same touches as the Solutions page): crimson gradient icons, gold numbers and ticks, rose and gold tinted tiles with a gold glow that moves card to card (set animation-delay inline), soft drifting glows. */
 .pm-ico { background: #b93743; color: #fff; box-shadow: 0 10px 22px -10px rgba(185,55,67,.6); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
 .pm-ico.pm-ico-soft { background: #fbe4e7; color: #b93743; box-shadow: none; }
-.pm-num { background: linear-gradient(180deg, #b93743, #b93743); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pm-num { background: linear-gradient(180deg, #4D6D8A, #4D6D8A); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .pm-tick { background: linear-gradient(135deg, #b93743, #b93743); color: #fff; }
 .pm-tile { position: relative; overflow: hidden; background: radial-gradient(90% 70% at 0% 0%, rgba(185,55,67,.16) 0%, rgba(185,55,67,0) 60%), linear-gradient(160deg, #fff 0%, #fff 50%, #fcefef 100%); border: 1px solid rgba(185,55,67,.10); box-shadow: 0 1px 2px rgba(59,37,42,.04); transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease; }
 .pm-tile:hover { transform: translateY(-4px); box-shadow: 0 24px 46px -28px rgba(185,55,67,.4); }

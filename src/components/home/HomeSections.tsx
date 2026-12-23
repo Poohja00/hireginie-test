@@ -76,7 +76,7 @@ export function HomeServices() {
   return (
     <section className="hm-sec bg-white pb-12 pt-12">
       <div className={WRAP}>
-        <p className="text-center text-[13px] font-medium uppercase tracking-[0.14em] text-[#b93743]">What we do</p>
+        <p className="text-center text-[13px] font-medium uppercase tracking-[0.14em] text-[#4D6D8A]">What we do</p>
         <h2 style={{ ...hd, color: "#2f3236" }} className={`${TITLE} mt-3`}>One team for every kind of hire</h2>
         <p className={SUB}>Pick a service, or tell us the role and we will suggest the right way to hire it.</p>
         <div className="hm-pad mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
