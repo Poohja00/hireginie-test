@@ -35,23 +35,38 @@ export async function POST(req: Request) {
   const message = clip(b.message, 4000);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return Response.json({ ok: false }, { status: 400 });
 
-  const rows = [["Type", type], ["Name", name], ["Email", email], ["Phone", phone], ["Company", company]]
+  const SITE = "https://hireginie.com";
+  const first = name.split(" ")[0] || "there";
+  const kind = type === "Hire talent" ? "hire" : type === "Join Hireginie" ? "join" : "partner";
+  const copy = {
+    hire: { subject: "We have received your hiring requirement", body: "Thank you for reaching out to Hireginie. We have received your requirement, and a member of our team will contact you within one working day.", extra: "Meanwhile, here is a short look at how we work.", btn: ["Explore our services", `${SITE}/services`] },
+    partner: { subject: "We have received your details", body: "Thank you for sharing your profile with Hireginie. Our team reviews every profile against the work we have, and someone will contact you personally if there is a fit.", extra: "", btn: null },
+    join: { subject: "We have received your application", body: "Thank you for your interest in joining Hireginie. Our team will review your application and contact you personally if there is a fit.", extra: "", btn: ["See our programs", `${SITE}/programs`] },
+  }[kind];
+
+  const red = "#b8333f";
+  const frame = (inner: string) => `<div style="background:#f4f4f5;padding:24px 12px;font:15px/1.6 Arial,sans-serif;color:#2f3236"><div style="max-width:560px;margin:auto;background:#fff;border:1px solid #e6e6e8;border-radius:12px;padding:28px">
+<img src="https://hireginie-test.vercel.app/logo/hireginiemasterlogos/logo-b.png" alt="Hireginie" height="36" style="display:block;height:36px;border:0"><div style="border-top:2px solid ${red};margin:14px 0 22px"></div>${inner}
+<div style="border-top:1px solid #eee;margin-top:26px;padding-top:12px;font-size:12px;color:#8a8a90">Hireginie Talent Cloud &nbsp;|&nbsp; hireginie.com &nbsp;|&nbsp; contactus@hireginie.com</div></div></div>`;
+  const button = (label: string, href: string) => `<p style="margin:20px 0 0"><a href="${href}" style="background:${red};color:#fff;text-decoration:none;font-weight:bold;padding:11px 22px;border-radius:999px;display:inline-block">${label}</a></p>`;
+
+  const rows = [["Name", name], ["Email", email], ["Phone", phone], ["Company", company], ["Looking for", type], ["Received", new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST"]]
     .filter(([, v]) => v)
-    .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#6b5a5e">${k}</td><td>${esc(v)}</td></tr>`)
+    .map(([k, v]) => `${k}: ${esc(v)}<br>`)
     .join("");
 
   const alert = send({
     to: TO,
     replyTo: email,
-    subject: `New enquiry: ${type || "Contact"}${name ? ` from ${name}` : ""}`,
-    html: `<table style="font:15px Arial,sans-serif">${rows}</table><p style="font:15px Arial,sans-serif;white-space:pre-wrap">${esc(message)}</p>`,
+    subject: `New enquiry: ${type || "Contact"}${name ? `, from ${name}` : ""}`,
+    html: frame(`<p style="margin:0 0 14px">${rows}</p><p style="white-space:pre-wrap;margin:0 0 14px">${esc(message)}</p><p style="margin:0">CVs, when sent, are saved in the admin area for admins only. Please reply within one working day.</p>${button("Open in admin area", `${SITE}/admin`)}`),
   });
 
   const reply = send({
     to: email,
     replyTo: TO,
-    subject: "We got your message | Hireginie",
-    html: `<div style="font:15px/1.6 Arial,sans-serif;color:#2f3236"><p>Hi${name ? ` ${esc(name.split(" ")[0])}` : ""},</p><p>Thanks for reaching out to Hireginie. We have received your enquiry and a member of our team will get back to you within one working day.</p><p>If it is urgent, just reply to this email.</p><p>Team Hireginie<br>contactus@hireginie.com</p></div>`,
+    subject: copy.subject,
+    html: frame(`<p style="margin:0 0 12px">Hello ${esc(first)},</p><p style="margin:0 0 12px">${copy.body}</p>${copy.extra ? `<p style="margin:0 0 12px">${copy.extra}</p>` : ""}<p style="margin:0">Warm regards,<br>Team Hireginie</p>${copy.btn ? button(copy.btn[0], copy.btn[1]) : ""}`),
   });
 
   const [a, r] = await Promise.all([alert, reply]);
