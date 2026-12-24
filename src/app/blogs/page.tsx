@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { titleAccent } from "@/lib/titleFonts";
 import Link from "next/link";
 import Image from "next/image";
 import SitePage, { wrap } from "@/components/SitePage";
@@ -29,7 +30,7 @@ export default function Blogs() {
   }, []);
 
   return (
-    <SitePage crumb="Insights" title="Hiring Insights & Recruitment Guides" intro="Practical reading on IT and non-IT hiring, leadership search, inclusive hiring and careers after a break.">
+    <SitePage crumb="Insights" title={<>Hiring Insights &amp; <span className={titleAccent.className} style={{ color: "#2f3236", fontWeight: 700, fontStyle: "italic" }}>Recruitment Guides</span></>} intro="Practical reading on IT and non-IT hiring, leadership search, inclusive hiring and careers after a break.">
       <section className="relative overflow-hidden pb-24 pt-14 lg:pt-[48px]">
         <div className={`${wrap} relative`}>
           <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter articles by topic">

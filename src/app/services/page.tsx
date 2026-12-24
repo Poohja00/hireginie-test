@@ -189,18 +189,6 @@ export default function Solutions() {
 
       <HireginieAI serif={domine.style.fontFamily} />
 
-      {/* Recruiter Academy */}
-      <section className={SEC}>
-        <div className="pw">
-          <div className="rounded-2xl bg-gradient-to-b from-white to-[#fff6f7] p-7 text-center lg:p-10">
-            <span className="inline-block rounded-lg border border-[#4D6D8A]/40 px-4 py-1.5 text-[13px] font-semibold text-[#4D6D8A]">Programs</span>
-            <h2 style={hd} className="mt-5 text-[26px] font-medium text-[#3b252a] lg:text-[32px]">Recruiter Academy</h2>
-            <p className="mx-auto mt-3 max-w-[560px] text-[16px] leading-[1.65] text-[#555]">Empowering underrepresented talent, including women and the specially abled, to build recruitment careers.</p>
-            <Link href="/programs" className="mt-4 inline-block text-[15px] font-medium text-[#b93743] hover:underline">Explore programs &rarr;</Link>
-          </div>
-        </div>
-      </section>
-
       {/* Trust. 95% retention stays hidden until confirmed. */}
       <section className={`border-t ${LINE} bg-white ${SEC}`}>
         <div className="pw">

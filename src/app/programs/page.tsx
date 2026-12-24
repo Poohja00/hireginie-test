@@ -3,6 +3,7 @@ import { Certificate01Icon, Home01Icon, Rocket01Icon, UserGroup02Icon, UserMulti
 import SitePage, { wrap } from "@/components/SitePage";
 import Reveal from "@/components/Reveal";
 import ProgramTabs from "./ProgramTabs";
+import { titleSans, titleAccent } from "@/lib/titleFonts";
 
 export const metadata = {
   title: "Women Returnship and Recruiter Training Programs | Hireginie",
@@ -23,10 +24,10 @@ export default function Programs() {
     <SitePage crumb="Programs">
       {/* hero: headline on the left, the quick quiz beside it so the programs stay in view */}
       <div className="relative overflow-hidden">
-        <section className={`${wrap} relative grid items-center gap-8 pb-8 pt-8 lg:grid-cols-1 lg:gap-14 text-center lg:pb-9 lg:pt-10`}>
+        <section className={`${wrap} relative grid items-center gap-8 pb-4 pt-6 lg:grid-cols-1 lg:gap-14 text-center lg:pb-4 lg:pt-8`}>
           <Reveal>
-            <h1 style={{ color: "#3b252a" }} className="text-[42px] font-semibold leading-[1.08] tracking-[-0.035em] lg:text-[68px]">A <span className="italic text-[#b93743]">career in recruitment</span>, built around <span className="italic text-[#b93743]">your life</span></h1>
-            <p className="mx-auto mt-5 max-w-[700px] text-[19px] leading-[1.55] text-[#6b5a5d] lg:text-[22px]">Hireginie Recruiter Academy trains people left out of the job market to build careers in recruitment, fully from home.</p>
+            <h1 className={`${titleSans.className} !text-[#555] text-[36px] font-normal leading-[1.1] tracking-[-0.02em] lg:text-[56px]`}>A <span className={titleAccent.className} style={{ color: "#2f3236", fontWeight: 700, fontStyle: "italic" }}>career in recruitment</span>, built around <span className={titleAccent.className} style={{ color: "#2f3236", fontWeight: 700, fontStyle: "italic" }}>your life</span></h1>
+            <p className="mx-auto mt-3 max-w-[700px] text-[19px] leading-[1.55] text-[#6b5a5d] lg:text-[22px]">Hireginie Recruiter Academy trains people left out of the job market to build careers in recruitment, fully from home.</p>
             <p className="mx-auto mt-3 max-w-[700px] text-[19px] leading-[1.55] text-[#6b5a5d] lg:text-[22px]"><span className="italic text-[#b93743]">Value what you value more.</span> We value your priorities.</p>
           </Reveal>
         </section>
@@ -34,14 +35,15 @@ export default function Programs() {
 
       <ProgramTabs />
 
-      <section className="relative overflow-hidden bg-white py-10 lg:py-12">
+      <section className="relative overflow-hidden bg-white py-6 lg:py-8">
         <div className={`${wrap} relative`}>
-          <h2 className="text-center text-[26px] font-semibold leading-tight lg:text-[32px]">What you get with us</h2>
-          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <p className="text-center text-[13px] font-semibold uppercase tracking-[0.18em] text-[#4D6D8A]">What you get</p>
+          <h2 className="mt-2 text-center text-[26px] font-medium leading-tight !text-[#555] lg:text-[34px]">What you get with us</h2>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {DETAILS.map((d, idx) => (
               <Reveal key={d.t} delay={idx * 0.05}>
-                <div className="pm-tile flex h-full gap-4 rounded-2xl p-5">
-                  <span className="pm-ico pm-ico-soft grid h-11 w-11 shrink-0 place-items-center rounded-xl"><HugeiconsIcon icon={d.i} size={21} strokeWidth={1.6} /></span>
+                <div className="flex h-full gap-4 rounded-xl border border-[#3b252a]/10 bg-white p-5 transition hover:-translate-y-1 hover:shadow-[0_24px_48px_-28px_rgba(59,37,42,.3)]">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#fdecee] text-[#b93743]"><HugeiconsIcon icon={d.i} size={21} strokeWidth={1.6} /></span>
                   <div>
                     <h3 className="text-[17px] font-semibold leading-snug">{d.t}</h3>
                     <p className="mt-1 text-[14px] leading-[21px] text-[#4a3a3d]">{d.d}</p>

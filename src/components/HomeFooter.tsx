@@ -26,16 +26,16 @@ const RATINGS = [
 const LINK = "transition-colors hover:text-[#b93743]";
 
 const COLS: { h: string; items: { t: string; href: string }[] }[] = [
-  { h: "Company", items: [{ t: "About us", href: "/about" }, { t: "Our team", href: "/about#team" }, { t: "Careers", href: "/contact" }, { t: "Insights", href: "/blogs" }] },
+  { h: "Company", items: [{ t: "About us", href: "/about" }, { t: "Insights", href: "/blogs" }] },
   {
     h: "Solutions",
     items: [
-      { t: "Executive Search", href: "/services" },
-      { t: "Talent Acquisition", href: "/services" },
-      { t: "Employer of Record", href: "/services" },
-      { t: "POSH Compliance", href: "/services" },
-      { t: "Recruiter on Demand (RPO)", href: "/services" },
-      { t: "Reference Check", href: "/services" },
+      { t: "Executive Search", href: "/services#executive-search" },
+      { t: "Talent Search & Advisory", href: "/services#talent-search-advisory" },
+      { t: "Employer of Record", href: "/services#employer-of-record" },
+      { t: "POSH Compliance", href: "/services#posh" },
+      { t: "Recruiter on Demand (RPO)", href: "/services#recruiter-on-demand" },
+      { t: "Reference Checks", href: "/services#reference-checks" },
     ],
   },
   { h: "Programs", items: [{ t: "Beyond Bias", href: "/programs#beyond-bias" }, { t: "Accelerator", href: "/programs#accelerator" }, { t: "Industries we serve", href: "/#industries" }] },

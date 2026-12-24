@@ -1,5 +1,6 @@
 import { Domine } from "next/font/google";
 import Reveal from "@/components/Reveal";
+import { titleSans } from "@/lib/titleFonts";
 
 const domine = Domine({ variable: "--font-domine", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
@@ -26,12 +27,10 @@ export default function SitePage({
       {/* page header: same soft glow and centred title as the home page */}
       {title && (
         <div className="relative overflow-hidden">
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[340px] bg-[radial-gradient(60%_70%_at_50%_0%,#fde8eb_0%,rgba(255,255,255,0)_70%)]" />
-          <div aria-hidden className="pt-10" />
-          <section className={`${wrap} relative pt-5 text-center`}>
+          <section className={`${wrap} relative pb-4 pt-6 text-center lg:pt-8`}>
             <Reveal>
-              <h1 className="mx-auto max-w-[820px] text-[42px] font-semibold leading-[1.08] tracking-[-0.035em] lg:text-[68px]">{title}</h1>
-              {intro && <p className="mx-auto mt-5 max-w-[620px] text-[17px] leading-[1.6] text-[#6b5b5f] lg:text-[18px]">{intro}</p>}
+              <h1 className={`${titleSans.className} mx-auto max-w-[1000px] !text-[#555] text-[36px] font-normal leading-[1.1] tracking-[-0.02em] lg:text-[56px]`}>{title}</h1>
+              {intro && <p className="mx-auto mt-3 max-w-[700px] text-[19px] leading-[1.55] text-[#6b5a5d] lg:text-[22px]">{intro}</p>}
             </Reveal>
           </section>
         </div>

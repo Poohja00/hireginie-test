@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useLayoutEffect, useState } from "react";
+import { titleSans, titleAccent } from "@/lib/titleFonts";
 
 const RED = "#b93743", GOLD = "#b93743", TEAL = "#b93743", SOFT = "#6b5a5d";
 const WORDS = ["a small town.", "a career break.", "a home office.", "every corner of India."];
@@ -67,8 +68,8 @@ export default function WarmHero({
 
       <div className="pw relative grid items-center gap-10 text-center">
         <div className="mx-auto max-w-[1300px]">
-          <h1 style={{ ...hd, animationDelay: ".1s" }} className="wh-in text-[42px] font-medium leading-[1.08] lg:text-[68px]">
-            {title ?? <>Talent has no single <span className="kw">address.</span></>}
+          <h1 style={{ ...hd, animationDelay: ".1s" }} className={`wh-in ${titleSans.className} !text-[#555] text-[36px] font-normal leading-[1.1] tracking-[-0.02em] lg:text-[56px]`}>
+            {title ?? <>Talent has no single <span className={titleAccent.className} style={{ color: "#2f3236", fontWeight: 700, fontStyle: "italic" }}>address.</span></>}
           </h1>
           <p style={{ color: SOFT, animationDelay: ".3s" }} className="wh-in mx-auto mt-5 max-w-[1200px] text-[19px] leading-[1.7] lg:text-[22px]">
             {sub}
