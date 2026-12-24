@@ -77,7 +77,7 @@ export function HomeServices() {
     <section className="hm-sec bg-white pb-12 pt-12">
       <div className={WRAP}>
         <p className="text-center text-[13px] font-medium uppercase tracking-[0.14em] text-[#4D6D8A]">What we do</p>
-        <h2 style={{ ...hd, color: "#2f3236" }} className={`${TITLE} mt-3`}>One team for every kind of hire</h2>
+        <h2 style={{ ...hd, color: "#555" }} className={`${TITLE} mt-3`}>One team for every kind of hire</h2>
         <p className={SUB}>Pick a service, or tell us the role and we will suggest the right way to hire it.</p>
         <div className="hm-pad mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
@@ -85,7 +85,7 @@ export function HomeServices() {
               <Link href="/services" className="group flex h-full items-stretch gap-4 rounded-xl border border-[#efe6e8] bg-white p-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#e8c7cc] hover:shadow-[0_24px_50px_-30px_rgba(120,30,50,0.35)]">
                 <span className="grid w-[72px] shrink-0 place-items-center self-stretch rounded-lg bg-[#fff1f3] text-[#b93743]" aria-hidden><HugeiconsIcon icon={s.i} size={28} /></span>
                 <div className="flex-1 py-1 pr-2">
-                  <h3 style={hd} className="flex items-center justify-between text-[19px] font-semibold tracking-[-0.01em] text-[#3b252a]">
+                  <h3 style={hd} className="flex items-center justify-between text-[19px] font-semibold tracking-[-0.01em] !text-[#555]">
                     {s.t}
                     <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="text-[#b93743] opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
                   </h3>
@@ -109,7 +109,7 @@ export function HomeSteps() {
   return (
     <section className="hm-sec bg-white pb-12 pt-12">
       <div className={WRAP}>
-        <h2 style={{ ...hd, color: "#2f3236" }} className={TITLE}>How It Works</h2>
+        <h2 style={{ ...hd, color: "#555" }} className={TITLE}>How It Works</h2>
         <p className={SUB}>From your first call to their first day, in four steps.</p>
         <ol ref={ref} className="relative mx-auto mt-12 grid max-w-[1000px] gap-8 md:grid-cols-4 md:gap-6">
           {/* line behind the circles, grey track with a crimson fill */}
@@ -130,7 +130,7 @@ export function HomeSteps() {
                 <motion.span initial={{ scale: 0 }} animate={{ scale: seen ? 1 : 0 }} transition={{ delay: i * gap + 0.3, type: "spring", stiffness: 400, damping: 14 }} className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full bg-white text-[#b93743] ring-2 ring-[#b93743]"><HugeiconsIcon icon={Tick02Icon} size={12} strokeWidth={3} /></motion.span>
               </motion.span>
               <div className="md:mt-5">
-                <h3 style={hd} className="text-[19px] font-semibold text-[#3b252a]">{s.t}</h3>
+                <h3 style={hd} className="text-[19px] font-semibold !text-[#555]">{s.t}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-[#6b5b5f]">{s.d}</p>
               </div>
             </li>
@@ -156,7 +156,7 @@ export function HomeProof() {
       <div className={WRAP}>
         <div className="mx-auto grid max-w-[1200px] gap-10 px-6 lg:grid-cols-2 lg:gap-14 lg:px-8">
           <div className="flex flex-col">
-            <h2 style={{ ...hd, color: "#2f3236" }} className="text-[clamp(22px,2.1vw,28px)] font-semibold leading-tight text-[#3b252a]">Why Companies Choose Hireginie</h2>
+            <h2 style={{ ...hd, color: "#555" }} className="text-[clamp(22px,2.1vw,28px)] font-semibold leading-tight !text-[#555]">Why Companies Choose Hireginie</h2>
             <p className="mt-2 text-[17px] text-[#5a4a4d]">Domain recruiters, working remotely across India.</p>
             <div className="mt-5 flex flex-1 flex-col divide-y divide-[#f0e3e5] rounded-2xl border border-[#f0e3e5]">
               {PROOF.map((x, k) => (
@@ -171,7 +171,7 @@ export function HomeProof() {
             </div>
           </div>
           <div className="flex flex-col">
-          <h2 style={{ ...hd, color: "#2f3236" }} className="text-[clamp(22px,2.1vw,28px)] font-semibold leading-tight text-[#3b252a]">What Our Clients Say</h2>
+          <h2 style={{ ...hd, color: "#555" }} className="text-[clamp(22px,2.1vw,28px)] font-semibold leading-tight !text-[#555]">What Our Clients Say</h2>
           <p className="mt-2 text-[17px] text-[#5a4a4d]">Hiring leaders on working with Hireginie.</p>
           <div className="mt-5 grid flex-1 overflow-hidden rounded-2xl border border-[#f2d3d8] bg-[#fff8f8]">
             <div className="flex flex-col p-6 lg:p-7">
@@ -215,18 +215,18 @@ export function HomePrograms() {
   return (
     <section className="hm-sec hm-prog bg-white pb-12 pt-12">
       <div className={WRAP}>
-        <h2 style={{ ...hd, color: "#2f3236" }} className={TITLE}>Hireginie Recruiter Academy</h2>
+        <h2 style={{ ...hd, color: "#555" }} className={TITLE}>Hireginie Recruiter Academy</h2>
         <p className={SUB}>Remote careers in recruitment for women returning to work, homemakers, freshers and specially abled people.</p>
         <div className="hm-prog-grid mx-auto mt-12 grid max-w-[1100px] gap-6 lg:grid-cols-2">
           {PROGRAMS.map((p, i) => (
             <motion.div key={p.tag} {...rise(i)}>
               <div className={`hm-prog-card flex h-full flex-col overflow-hidden sm:flex-row ${CARD}`}>
-                <div className="hm-prog-img h-[230px] w-full shrink-0 overflow-hidden bg-white sm:h-auto sm:w-[38%]">
+                <div className="hm-prog-img h-[230px] w-full shrink-0 overflow-hidden bg-white p-3 sm:h-auto sm:w-[38%] sm:p-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/programs/${p.id}.webp`} alt="" loading="lazy" decoding="async" className="h-full w-full origin-[50%_60%] scale-[1.3] object-contain sm:scale-100 sm:object-cover sm:object-[50%_75%]" />
+                  <img src={`/programs/${p.id}.webp`} alt="" loading="lazy" decoding="async" className="h-full w-full rounded-xl origin-[50%_60%] scale-[1.3] object-contain sm:scale-100 sm:object-cover sm:object-[50%_75%]" />
                 </div>
                 <div className="hm-prog-txt flex flex-1 flex-col justify-center p-7">
-                  <h3 style={hd} className="text-[24px] font-medium text-[#3b252a]">{p.t}</h3>
+                  <h3 style={hd} className="text-[24px] font-medium !text-[#555]">{p.t}</h3>
                   <p className="hm-prog-d mt-3 text-[14px] leading-relaxed text-[#333]">{p.d}</p>
                   {/* plain link so the programs page opens at this section */}
                   <a href={`/programs#${p.id}`} style={{ color: RED }} className="hm-prog-a mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium transition-all hover:gap-3">

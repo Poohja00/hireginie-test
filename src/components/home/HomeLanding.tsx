@@ -21,11 +21,11 @@ type IconSvgObject = React.ComponentProps<typeof HugeiconsIcon>["icon"];
 // where each stage sits on the hero picture, in percent
 
 const STATS = [
-  // TODO-CLEANUP: 750+ is a stand-in number, replace with the real count before launch
-  { n: "750+", l: "Successful hires", i: UserCheck01Icon },
+  // TODO-CLEANUP: 12,000+ hires: confirm the real count before launch
+  { n: "12,000+", l: "Successful hires", i: UserCheck01Icon },
   { n: "18+", l: "Industries served", i: CorporateIcon },
   { n: "Pan India", l: "Talent network", i: Location01Icon },
-  { n: "50+", l: "Specialised recruiters", i: UserGroupIcon },
+  { n: "100+", l: "Specialised recruiters", i: UserGroupIcon },
 ];
 
 // per-logo heights for the carousel: normalised so every logo has about the same visual area (scaled 0.88 from a 190px width / 64px height cap)
@@ -142,14 +142,14 @@ export default function HomeLanding() {
       {/* Hero: cinematic. Centred headline, the hiring journey wide underneath and blended into the background, numbers below */}
       <section className="relative overflow-hidden bg-[#feedf0]">
         <span aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(45% 50% at 15% 10%,rgba(252,217,223,.9) 0%,rgba(252,217,223,0) 70%)" }} />
-        <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-b from-transparent to-white" />
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-white" />
         <div className="pw relative pb-10 pt-[100px] lg:pb-8 lg:pt-[112px]">
           <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-6">
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-          <motion.h1 initial={false} className="relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-[#b93743]/20 bg-white/75 px-4 py-2 text-[13px] font-semibold text-[#3b252a] lg:text-[14px]">
+          <motion.h1 initial={false} className="relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-[#b93743]/20 bg-white/75 px-4 py-2 text-[13px] font-semibold !text-[#555] lg:text-[14px]">
             <span aria-hidden className="h-2 w-2 rounded-full bg-[#b93743]" />IT and Non-IT Recruitment for Growing Teams
           </motion.h1>
-          <motion.p initial={false} className="mt-6 text-[42px] max-md:!text-[39px] font-bold leading-[1.05] tracking-[-0.04em] text-[#3b252a] lg:text-[68px]">
+          <motion.p initial={false} className="mt-6 text-[42px] max-md:!text-[39px] font-bold leading-[1.05] tracking-[-0.04em] !text-[#555] lg:text-[68px]">
             Your next great hire <span style={{ whiteSpace: "nowrap", color: "#b93743" }}>starts here.</span>
           </motion.p>
           <motion.p initial={false} className="mt-6 max-w-[620px] text-[17px] max-md:!text-[17px] leading-[1.6] text-[#4a3a3d] lg:text-[19px]">
@@ -162,10 +162,10 @@ export default function HomeLanding() {
           </div>
           <div className="relative ml-auto aspect-[816/673] w-full max-w-full lg:w-[calc(clamp(380px,calc(100svh-260px),660px)*816/673)]"><HeroInfographic /></div>
           </div>
-          <div className="mt-8 grid grid-cols-2 gap-y-5 rounded-2xl border border-white/80 bg-white/70 py-5 text-center backdrop-blur md:grid-cols-4 md:text-left">
+          <div className="mt-8 grid grid-cols-2 gap-y-5 py-5 text-center md:grid-cols-4">
             {STATS.map((x, i) => (
-              <div key={x.l} className={`px-5 lg:px-7 ${i % 2 ? "border-l border-[#3b252a]/10" : ""} ${i === 2 ? "md:border-l md:border-[#3b252a]/10" : ""}`}>
-                <p className="text-[#4D6D8A] text-[26px] font-extrabold leading-none tracking-[-0.02em] lg:text-[32px]"><CountUp value={x.n} /></p>
+              <div key={x.l} className={`px-5 text-center lg:px-7 ${i % 2 ? "border-l border-[#3b252a]/10" : ""} ${i === 2 ? "md:border-l md:border-[#3b252a]/10" : ""}`}>
+                <p className="text-[#555] text-[26px] font-extrabold leading-none tracking-[-0.02em] lg:text-[32px]"><CountUp value={x.n} /></p>
                 <p className="mt-1.5 text-[13px] font-medium text-[#6b5a5d] lg:text-[14px]">{x.l}</p>
               </div>
             ))}

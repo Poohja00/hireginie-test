@@ -10,12 +10,12 @@ export default function CountUp({ value }: { value: string }) {
   const still = useReducedMotion();
 
   useEffect(() => {
-    const m = value.match(/^(\d+)(.*)$/);
+    const m = value.match(/^([\d,]+)(.*)$/);
     if (!seen || !m || still) return;
-    const run = animate(0, Number(m[1]), {
+    const run = animate(0, Number(m[1].replace(/,/g, "")), {
       duration: 1.4,
       ease: "easeOut",
-      onUpdate: (v) => { if (ref.current) ref.current.textContent = Math.round(v) + m[2]; },
+      onUpdate: (v) => { if (ref.current) ref.current.textContent = Math.round(v).toLocaleString("en-IN") + m[2]; },
     });
     return () => run.stop();
   }, [seen, still, value]);

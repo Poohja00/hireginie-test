@@ -47,7 +47,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* one typeface across the site (Inter Tight), tight headings, calm colour */
 body, body * { font-family: var(--font-ui), system-ui, sans-serif !important; }
-h1, h2, h3, h4 { letter-spacing: -0.025em; color: #2f3236; }
+h1, h2, h3, h4 { letter-spacing: -0.025em; color: #555; }
 .site-page :is(h1, h2) , .page-scale :is(h1, h2) { font-weight: 600 !important; }
 
 /* Inner pages: same type as Home and About */

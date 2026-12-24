@@ -55,7 +55,7 @@ const Dot = ({ x, y, r, children, d }: { x: number; y: number; r: number; childr
 );
 
 export default function HeroInfographic() {
-  const req = 24, sl = 128, pl = 5426, tot = 248;
+  const req = 64, sl = 320, pl = 5426, tot = 1240;
   // ring shares drawn like the original picture (about 35 / 27 / 25 / 13 percent)
   const seg = [["#ffffff", 30], ["#c8303d", 21], ["#e9707e", 24], ["#f6c9cf", 25]] as const;
   const sum = 100, R = 62, C = 2 * Math.PI * R;
@@ -167,7 +167,7 @@ export default function HeroInfographic() {
       <Card x={265} y={351} w={180} h={82} d={0.8}>
         <div className="flex h-full items-center gap-[calc(14*var(--u))]">
           <span className="grid shrink-0 place-items-center rounded-full" style={{ width: px(42), height: px(42), background: "#fde8eb" }}><span style={{ width: "56%", height: "56%", display: "block" }}>{IC.group}</span></span>
-          <div><p style={{ fontSize: px(12), color: SOFT }}>Shortlisted</p><b className="tabular-nums" style={{ fontSize: px(30), color: INK, lineHeight: 1 }}>{sl}</b></div>
+          <div><p style={{ fontSize: px(12), color: SOFT }}>Shortlisted</p><b className="tabular-nums" style={{ fontSize: px(30), color: INK, lineHeight: 1 }}>{sl.toLocaleString("en-IN")}</b></div>
         </div>
       </Card>
 
@@ -188,11 +188,11 @@ export default function HeroInfographic() {
               <circle cx="75" cy="75" r={R} fill="none" stroke="#f6eaec" strokeWidth="26" />
               {seg.map(([c, n], i) => { const len = (n / sum) * C; const off = acc; acc += len; return <circle key={i} cx="75" cy="75" r={R} fill="none" stroke={c} strokeWidth="26" className="hi-seg" style={{ ["--len" as string]: len - 2, strokeDashoffset: -off, animationDelay: `${1.2 + i * 0.25}s`, strokeDasharray: `0 ${C}` }} />; })}
             </svg>
-            <div className="absolute inset-0 grid place-items-center text-center"><div><b className="tabular-nums" style={{ fontSize: px(28), lineHeight: 1 }}>{tot}</b><p style={{ fontSize: px(11), color: SOFT }}>Total</p></div></div>
+            <div className="absolute inset-0 grid place-items-center text-center"><div><b className="tabular-nums" style={{ fontSize: px(22), lineHeight: 1 }}>{tot.toLocaleString("en-IN")}</b><p style={{ fontSize: px(11), color: SOFT }}>Total</p></div></div>
           </div>
           <ul className="flex-1" style={{ fontSize: px(13), display: "grid", gap: px(9) }}>
-            {[["Applied", 248, "#ffffff"], ["Screening", 128, "#c8303d"], ["Interview", 64, "#e9707e"], ["Offered", 32, "#f6c9cf"]].map(([l, n, c]) => (
-              <li key={l as string} className="flex items-center justify-between"><span className="flex items-center gap-[calc(8*var(--u))]"><i style={{ width: px(9), height: px(9), borderRadius: 99, background: c as string, display: "inline-block", boxShadow: "inset 0 0 0 1px #e5d3d6" }} />{l as string}</span><b className="tabular-nums">{n as number}</b></li>
+            {[["Applied", 1240, "#ffffff"], ["Screening", 640, "#c8303d"], ["Interview", 320, "#e9707e"], ["Offered", 160, "#f6c9cf"]].map(([l, n, c]) => (
+              <li key={l as string} className="flex items-center justify-between"><span className="flex items-center gap-[calc(8*var(--u))]"><i style={{ width: px(9), height: px(9), borderRadius: 99, background: c as string, display: "inline-block", boxShadow: "inset 0 0 0 1px #e5d3d6" }} />{l as string}</span><b className="tabular-nums">{(n as number).toLocaleString("en-IN")}</b></li>
             ))}
           </ul>
         </div>

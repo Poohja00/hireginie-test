@@ -13,7 +13,7 @@ export default function HireginieAI({ serif }: { serif: string }) {
       <div className="hai-orb b" aria-hidden />
       <div className="pw relative text-center">
         <span className="inline-block rounded-lg border border-[#b93743]/40 bg-white px-4 py-1.5 text-[13px] font-semibold text-[#b93743]">Coming Soon</span>
-        <h2 className="mt-5 text-[34px] font-medium leading-[1.1] text-[#3b252a] lg:text-[48px]" style={{ fontFamily: serif }}>
+        <h2 className="mt-5 text-[34px] font-medium leading-[1.1] !text-[#555] lg:text-[48px]" style={{ fontFamily: serif }}>
           Hireginie<span style={{ color: "#4D6D8A" }}>.ai</span>
         </h2>
         <p className="mt-3 text-[18px] font-medium text-[#4D6D8A]">Our AI First Talent Marketplace</p>

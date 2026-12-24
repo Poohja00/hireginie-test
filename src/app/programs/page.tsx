@@ -26,7 +26,7 @@ export default function Programs() {
       <div className="relative overflow-hidden">
         <section className={`${wrap} relative grid items-center gap-8 pb-4 pt-6 lg:grid-cols-1 lg:gap-14 text-center lg:pb-4 lg:pt-8`}>
           <Reveal>
-            <h1 className={`${titleSans.className} !text-[#555] text-[36px] font-normal leading-[1.1] tracking-[-0.02em] lg:text-[56px]`}>A <span className={titleAccent.className} style={{ color: "#2f3236", fontWeight: 700, fontStyle: "italic" }}>career in recruitment</span>, built around <span className={titleAccent.className} style={{ color: "#2f3236", fontWeight: 700, fontStyle: "italic" }}>your life</span></h1>
+            <h1 className={`${titleSans.className} !text-[#555] text-[36px] font-normal leading-[1.1] tracking-[-0.02em] lg:text-[56px]`}>A <span className={titleAccent.className} style={{ color: "#555", fontWeight: 700 }}>career in recruitment</span>, built around <span className={titleAccent.className} style={{ color: "#555", fontWeight: 700 }}>your life</span></h1>
             <p className="mx-auto mt-3 max-w-[700px] text-[19px] leading-[1.55] text-[#6b5a5d] lg:text-[22px]">Hireginie Recruiter Academy trains people left out of the job market to build careers in recruitment, fully from home.</p>
             <p className="mx-auto mt-3 max-w-[700px] text-[19px] leading-[1.55] text-[#6b5a5d] lg:text-[22px]"><span className="italic text-[#b93743]">Value what you value more.</span> We value your priorities.</p>
           </Reveal>

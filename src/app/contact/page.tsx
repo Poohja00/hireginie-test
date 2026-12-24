@@ -30,7 +30,7 @@ export default function Contact() {
           {/* Left: a clear promise, then proof */}
           <Reveal className="max-sm:text-center">
             <p className="lg:pt-10 text-[15.5px] font-semibold uppercase tracking-[0.16em] text-[#4D6D8A]">{c.eyebrow}</p>
-            <h1 className="mt-3 text-[42px] font-semibold leading-[1.08] tracking-[-0.03em] text-dark lg:text-[68px]">
+            <h1 className="mt-3 text-[42px] font-semibold leading-[1.08] tracking-[-0.03em] !text-[#555] lg:text-[68px]">
               {c.a}<br />
               <span className="text-accent">{c.b}</span>
             </h1>

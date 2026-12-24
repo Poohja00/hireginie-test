@@ -101,7 +101,7 @@ export default function ProgramTabs() {
               <li key={s.t} className="border-t border-[#3b252a]/10 pt-4">
                 <span className="text-[14px] tracking-[0.12em] text-[#4D6D8A]">0{i + 1}</span>
                 <p className="mt-1 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#8a7a7e]">{s.when}</p>
-                <h3 className="mt-2 text-[18px] font-medium leading-snug text-[#2f3236]">{s.t}</h3>
+                <h3 className="mt-2 text-[18px] font-medium leading-snug !text-[#555]">{s.t}</h3>
                 <p className="mt-1.5 text-[15px] leading-[1.6] text-[#6b5a5d]">{s.d}</p>
               </li>
             ))}

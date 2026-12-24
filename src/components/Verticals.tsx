@@ -17,10 +17,10 @@ export default function Verticals({ className = "py-8 lg:py-[40px]", hero = fals
   const H = hero ? "h1" : "h2";
   return (
     <section className={className}>
-      <style>{`.vt-kw{font-family:${domine.style.fontFamily} !important;font-style:italic;color:#b93743;font-weight:400}`}</style>
+      <style>{`.vt-kw{font-family:${domine.style.fontFamily} !important;font-style:normal;color:#555;font-weight:400}`}</style>
       <div className="pw">
         <Reveal>
-          <H className={`mx-auto max-w-[1300px] text-center font-medium tracking-[-0.025em] text-[#3b252a] ${hero ? "text-[42px] leading-[1.08] lg:text-[68px]" : "text-[34px] leading-[1.15] lg:text-[50px]"}`}>
+          <H className={`mx-auto max-w-[1300px] text-center font-medium tracking-[-0.025em] !text-[#555] ${hero ? "text-[42px] leading-[1.08] lg:text-[68px]" : "text-[34px] leading-[1.15] lg:text-[50px]"}`}>
             Three businesses. <span className="vt-kw">One talent cloud.</span>
           </H>
         </Reveal>
@@ -31,7 +31,7 @@ export default function Verticals({ className = "py-8 lg:py-[40px]", hero = fals
                 <div className="pm-tile flex h-full gap-4 rounded-2xl p-5">
                   <span className="pm-ico pm-ico-soft grid h-11 w-11 shrink-0 place-items-center rounded-xl"><HugeiconsIcon icon={v.i} size={21} strokeWidth={1.6} /></span>
                   <div className="flex flex-col">
-                    <h3 className="text-[19px] font-semibold leading-snug text-[#3b252a]">{v.t}</h3>
+                    <h3 className="text-[19px] font-semibold leading-snug !text-[#555]">{v.t}</h3>
                     <p className="mt-1.5 text-[16px] leading-[1.6] text-[#4a3a3d]">{v.d}</p>
                     <Link href={v.href} className="mt-auto pt-4 text-[15px] font-medium text-[#b93743] hover:underline">{v.cta} &rarr;</Link>
                   </div>
@@ -40,7 +40,7 @@ export default function Verticals({ className = "py-8 lg:py-[40px]", hero = fals
                 <div className="flex h-full flex-col border-t border-[#3b252a]/15 pt-6">
                   <div className="flex items-center gap-4">
                     <span className="vt-kw text-[44px] leading-none">0{i + 1}</span>
-                    <h3 className="text-[24px] font-medium leading-[1.2] tracking-[-0.015em] text-[#3b252a]">{v.t}</h3>
+                    <h3 className="text-[24px] font-medium leading-[1.2] tracking-[-0.015em] !text-[#555]">{v.t}</h3>
                   </div>
                   <p className="mt-4 text-[17px] leading-[1.7] text-[#6b5a5d]">{v.d}</p>
                   <Link href={v.href} className="mt-auto pt-5 text-[16px] font-medium text-[#b93743] hover:underline">{v.cta} &rarr;</Link>

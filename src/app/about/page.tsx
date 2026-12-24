@@ -73,7 +73,7 @@ export default function About() {
   return (
     <div className="page-scale bg-white" style={{ fontFamily: "Satoshi, sans-serif", color: INK }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <style>{`.abt-card{background:#fff;border:1px solid rgba(59,37,42,.1);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease}.abt-card:hover{transform:translateY(-4px);border-color:rgba(185,55,67,.18);box-shadow:0 1px 2px rgba(59,37,42,.04),0 24px 48px -28px rgba(59,37,42,.3)}.lift,.card{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease}.card{box-shadow:0 1px 2px rgba(59,37,42,.04),0 10px 30px -18px rgba(59,37,42,.16)}.lift:hover,.card:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(59,37,42,.05),0 24px 44px -22px rgba(59,37,42,.28)}.ttl{letter-spacing:-.015em}.eb{display:inline-flex;align-items:center;gap:10px}.hair{height:1px;background:linear-gradient(90deg,transparent,rgba(59,37,42,.12),transparent)}.kw{font-family:${domine.style.fontFamily} !important;font-style:italic;color:#b93743;font-weight:400}`}</style>
+      <style>{`.abt-card{background:#fff;border:1px solid rgba(59,37,42,.1);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease}.abt-card:hover{transform:translateY(-4px);border-color:rgba(185,55,67,.18);box-shadow:0 1px 2px rgba(59,37,42,.04),0 24px 48px -28px rgba(59,37,42,.3)}.lift,.card{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease}.card{box-shadow:0 1px 2px rgba(59,37,42,.04),0 10px 30px -18px rgba(59,37,42,.16)}.lift:hover,.card:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(59,37,42,.05),0 24px 44px -22px rgba(59,37,42,.28)}.ttl{letter-spacing:-.015em}.eb{display:inline-flex;align-items:center;gap:10px}.hair{height:1px;background:linear-gradient(90deg,transparent,rgba(59,37,42,.12),transparent)}.kw{font-family:${domine.style.fontFamily} !important;font-style:normal;color:#555;font-weight:400}`}</style>
 
       <WarmHero hd={hd} tiles={[]} />
 
@@ -84,13 +84,10 @@ export default function About() {
             {EB("Our story")}
             <h2 style={hd} className={H2}>It started with a <span className="kw">return to work.</span></h2>
           </Reveal>
-          <div className="mx-auto mt-10 grid max-w-[1100px] gap-4 md:grid-cols-3 lg:gap-6">
+          <div className="mx-auto mt-8 max-w-[760px] space-y-5">
             {STORY.map((t, i) => (
               <Reveal key={i} delay={i * 0.06}>
-                <div className="abt-card h-full rounded-xl p-5">
-                  <span style={{ ...hd, color: "#4D6D8A" }} className="text-[15px] tracking-[0.14em]">{t.k}</span>
-                  <p className="mt-3 text-[16px] leading-[1.65] text-[#4a3a3d]">{t.d}</p>
-                </div>
+                <p className="text-justify text-[17px] leading-[1.75] text-[#4a3a3d] lg:text-[18px]">{t.d}</p>
               </Reveal>
             ))}
           </div>
@@ -105,12 +102,14 @@ export default function About() {
               <h2 style={hd} className={H2}>Building businesses. <span className="kw">Advancing careers.</span></h2>
             </div>
           </Reveal>
-          <Reveal className="text-center">
-            <div className="mx-auto max-w-[1000px] py-6 text-center">
+          <div className="text-center">
+            <div className="relative mx-auto overflow-hidden rounded-2xl border border-[rgba(59,37,42,.1)] bg-white px-6 py-8 text-center lg:px-12">
+            <span aria-hidden className="pointer-events-none absolute left-5 top-0 select-none text-[110px] leading-none text-[#b93743]/15">&ldquo;</span>
+            <span aria-hidden className="pointer-events-none absolute bottom-[-44px] right-5 select-none text-[110px] leading-none text-[#b93743]/15">&rdquo;</span>
             <p className={EYEBROW} style={{ color: "#4D6D8A" }}>Our vision</p>
-            <h2 style={hd} className="ttl !text-[#555] mx-auto mt-3 max-w-[1300px] text-[26px] font-medium leading-[1.35] lg:text-[28px]">To be the best tech-enabled talent management marketplace, <span className="kw">constantly disrupting and redefining the talent ecosystem.</span></h2>
+            <h2 style={hd} className="ttl !text-[#555] relative mx-auto mt-3 text-[22px] font-medium leading-[1.4] lg:whitespace-nowrap lg:text-[clamp(16px,1.45vw,20px)]">To be the best tech-enabled talent management marketplace, <span className="kw">constantly disrupting and redefining the talent ecosystem.</span></h2>
             </div>
-          </Reveal>
+          </div>
           <Reveal className="text-center">
             <p className={`${EYEBROW} mt-12`} style={{ color: "#4D6D8A" }}>Our mission</p>
           </Reveal>

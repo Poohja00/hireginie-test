@@ -109,7 +109,7 @@ export default function Solutions() {
       <style>{`
         .ttl{letter-spacing:-.02em}
         .kwb{font-family:${domine.style.fontFamily} !important;font-style:normal;color:#4D6D8A;font-weight:400}
-        .kw{font-family:${domine.style.fontFamily} !important;font-style:italic;color:#b93743;font-weight:400}
+        .kw{font-family:${domine.style.fontFamily} !important;font-style:normal;color:#555;font-weight:400}
         .eb{display:inline-flex;align-items:center;gap:12px;color:#4D6D8A}
                 .svc{scroll-margin-top:110px}
         .sv-in{opacity:0;transform:translateY(14px);animation:sv-in .9s cubic-bezier(.2,.7,.2,1) forwards}
@@ -159,14 +159,14 @@ export default function Solutions() {
       <section id="talent-search-advisory" className="svc pb-10 pt-12 lg:pb-[56px] lg:pt-[72px]">
         <div className="pw">
           <Reveal>
-            <h2 style={hd} className="mx-auto max-w-[900px] text-center text-[28px] font-medium leading-[1.15] text-[#3b252a] lg:text-[40px]">Talent Search &amp; Advisory</h2>
+            <h2 style={hd} className="mx-auto max-w-[900px] text-center text-[28px] font-medium leading-[1.15] !text-[#555] lg:text-[40px]">Talent Search &amp; Advisory</h2>
             <p className="mx-auto mt-4 max-w-[640px] text-center text-[16px] leading-[1.6] text-[#555] lg:text-[19px]">Strategic search and high-impact recruitment that drives growth, innovation and long-term success.</p>
           </Reveal>
           <div className="mt-10 grid gap-4 md:grid-cols-3 lg:gap-8">
             {HERO_CARDS.map((c, i) => (
               <Reveal key={c.t} delay={i * 0.06} className="h-full">
                 <div className="h-full rounded-t-2xl border-t-2 border-[#b93743]/70 bg-[#fdfcfc] p-6 shadow-[0_18px_30px_-26px_rgba(59,37,42,0.25)]">
-                  <h3 style={hd} className="text-[20px] font-medium leading-snug text-[#3b252a] lg:text-[22px]">{c.t}</h3>
+                  <h3 style={hd} className="text-[20px] font-medium leading-snug !text-[#555] lg:text-[22px]">{c.t}</h3>
                   <p className="mt-4 text-[16px] leading-[1.6] text-[#555] lg:text-[17px]">{c.d}</p>
                 </div>
               </Reveal>

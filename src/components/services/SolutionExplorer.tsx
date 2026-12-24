@@ -44,7 +44,7 @@ export default function SolutionExplorer({ hd }: { hd: React.CSSProperties }) {
         <Link key={x.id} id={x.id} href="/contact" className="svc group flex items-center gap-4 rounded-xl border border-[#efe6e8] bg-white p-4 transition hover:-translate-y-1 hover:border-[#e8c7cc]">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#fff1f3] text-[#b93743]"><HugeiconsIcon icon={x.icon} size={20} strokeWidth={1.6} /></span>
           <div>
-            <h3 className="text-[16px] font-normal leading-snug text-[#3b252a]">{x.t}</h3>
+            <h3 className="text-[16px] font-normal leading-snug !text-[#555]">{x.t}</h3>
             <p className="mt-1 text-[13px] leading-snug" style={{ color: SOFT }}>{x.tag}</p>
           </div>
         </Link>
