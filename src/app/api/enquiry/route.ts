@@ -4,7 +4,7 @@ import nodemailer from "nodemailer";
 
 const USER = process.env.SMTP_USER || "contactus@hireginie.com";
 const TO = process.env.ENQUIRY_TO || USER;
-const FROM = `Hireginie <${USER}>`;
+const FROM = `Hireginie Talent Cloud <${USER}>`;
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 const clip = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
@@ -39,9 +39,9 @@ export async function POST(req: Request) {
   const first = name.split(" ")[0] || "there";
   const kind = type === "Hire talent" ? "hire" : type === "Join Hireginie" ? "join" : "partner";
   const copy = {
-    hire: { subject: "We have received your hiring requirement", body: "Thank you for reaching out to Hireginie. We have received your requirement, and a member of our team will contact you within one working day.", extra: "Meanwhile, here is a short look at how we work.", btn: ["Explore our services", `${SITE}/services`] },
-    partner: { subject: "We have received your details", body: "Thank you for sharing your profile with Hireginie. Our team reviews every profile against the work we have, and someone will contact you personally if there is a fit.", extra: "", btn: null },
-    join: { subject: "We have received your application", body: "Thank you for your interest in joining Hireginie. Our team will review your application and contact you personally if there is a fit.", extra: "", btn: ["See our programs", `${SITE}/programs`] },
+    hire: { subject: "Your hiring requirement has been received | Hireginie Talent Cloud", body: "Thank you for reaching out to Hireginie. We have received your requirement, and a member of our team will contact you within one working day.", extra: "Meanwhile, here is a short look at how we work.", btn: ["Explore our services", `${SITE}/services`] },
+    partner: { subject: "Your profile has been received | Hireginie Talent Cloud", body: "Thank you for sharing your profile with Hireginie. Our team reviews every profile against the work we have, and someone will contact you personally if there is a fit.", extra: "", btn: null },
+    join: { subject: "Your application has been received | Hireginie Talent Cloud", body: "Thank you for your interest in joining Hireginie. Our team will review your application and contact you personally if there is a fit.", extra: "", btn: ["See our programs", `${SITE}/programs`] },
   }[kind];
 
   const red = "#b8333f";
@@ -58,7 +58,7 @@ export async function POST(req: Request) {
   const alert = send({
     to: TO,
     replyTo: email,
-    subject: `New enquiry: ${type || "Contact"}${name ? `, from ${name}` : ""}`,
+    subject: `${{ hire: "New hiring enquiry", partner: "New partner enquiry", join: "New application" }[kind]}: ${name || email}${company ? `, ${company}` : ""}`,
     html: frame(`<p style="margin:0 0 14px">${rows}</p><p style="white-space:pre-wrap;margin:0 0 14px">${esc(message)}</p><p style="margin:0">CVs, when sent, are saved in the admin area for admins only. Please reply within one working day.</p>${button("Open in admin area", `${SITE}/admin`)}`),
   });
 
