@@ -66,7 +66,7 @@ const PATHS = {
       EMAIL,
       { ...PHONE, label: "Contact number" },
       { name: "city", label: "City/Town", need: true },
-      { name: "looking_for", label: "Choose a mode", type: "select", need: true, options: ["Beyond Bias Program", "Accelerator Program", "Freelance recruiter"] },
+      { name: "looking_for", label: "Choose a mode", type: "select", need: true, options: ["Beyond Bias Program", "Accelerator Program"] },
       { name: "qualification", label: "Highest qualification", type: "select", need: true, options: ["MBA", "B.Tech/BE", "Other Graduate"] },
       { name: "institute", label: "Institute/University", need: true },
       { name: "passing_year", label: "Year of passing", need: true },
